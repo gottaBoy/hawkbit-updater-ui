@@ -19,6 +19,7 @@ import { useNavigate } from 'react-router-dom';
 import { useGetAction1 } from '@/api/generated/actions/actions';
 import { useGetActionStatusList } from '@/api/generated/targets/targets';
 import { getStatusLabel, translateStatusMessage } from '@/utils/statusUtils';
+import { DATE_FORMATS } from '@/constants/config';
 import { isActionErrored } from '@/entities';
 import { WidgetContainer, HeaderRow, ActivityCard } from './WidgetStyles';
 
@@ -125,7 +126,9 @@ const FinishedActionItem: React.FC<FinishedActionItemProps> = ({ item }) => {
                                         {getStatusLabel(s.type, t)}
                                     </Tag>
                                     <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>
-                                        {s.reportedAt ? dayjs(s.reportedAt).format('HH:mm:ss') : '-'}
+                                        {s.reportedAt || s.timestamp
+                                            ? dayjs(s.reportedAt || s.timestamp).format(DATE_FORMATS.DATETIME)
+                                            : '-'}
                                     </Text>
                                 </Flex>
                                 {s.messages?.[0] && (

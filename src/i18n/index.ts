@@ -40,16 +40,16 @@ import zhActions from './locales/zh/actions.json';
 
 
 const resources = {
-    ko: {
-        common: koCommon,
-        targets: koTargets,
-        auth: koAuth,
-        distributions: koDistributions,
-        rollouts: koRollouts,
-        dashboard: koDashboard,
-        system: koSystem,
-        actions: koActions,
-    },
+    // ko: {
+    //     common: koCommon,
+    //     targets: koTargets,
+    //     auth: koAuth,
+    //     distributions: koDistributions,
+    //     rollouts: koRollouts,
+    //     dashboard: koDashboard,
+    //     system: koSystem,
+    //     actions: koActions,
+    // },
     en: {
         common: enCommon,
         targets: enTargets,

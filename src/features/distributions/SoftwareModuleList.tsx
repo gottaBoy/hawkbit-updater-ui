@@ -7,7 +7,7 @@ import CreateModuleWizard from './components/CreateModuleWizard';
 import dayjs from 'dayjs';
 import { StandardListLayout } from '@/components/layout/StandardListLayout';
 import { DataView, EnhancedTable, FilterBuilder, type ToolbarAction } from '@/components/patterns';
-import type { ColumnsType } from 'antd/es/table';
+import type { ColumnsType } from '@/types/rc-table';
 import { useSoftwareModuleListModel } from './hooks/useSoftwareModuleListModel';
 
 const { Text } = Typography;

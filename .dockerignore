@@ -1,6 +1,6 @@
 # .dockerignore
 node_modules
-dist
+# dist/ must be in build context — Dockerfile copies ./dist after `npm run build` (see build.sh).
 .git
 .gitignore
 *.log

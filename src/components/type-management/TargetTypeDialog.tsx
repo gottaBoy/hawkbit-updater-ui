@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Form, Input, Select, Spin, Typography, Divider, Tag, Space } from 'antd';
+import type { Color } from 'antd/es/color-picker';
 import { PresetColorPicker } from '@/components/common/PresetColorPicker';
 import { useTranslation } from 'react-i18next';
 import type { MgmtTargetType, MgmtTargetTypeRequestBodyPost, MgmtTargetTypeRequestBodyPut, MgmtDistributionSetType } from '@/api/generated/model';
@@ -158,6 +159,11 @@ const TargetTypeDialog: React.FC<TargetTypeDialogProps> = ({
                 <Form.Item
                     name="colour"
                     label={t('typeManagement.colour')}
+                    getValueFromEvent={(color: Color | string, hex?: string) => {
+                        if (typeof color === 'string') return color;
+                        if (hex) return hex;
+                        return color?.toHexString?.() ?? '';
+                    }}
                 >
                     <PresetColorPicker />
                 </Form.Item>

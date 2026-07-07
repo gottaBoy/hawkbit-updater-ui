@@ -36,7 +36,7 @@ import {
 } from '@/api/generated/software-modules/software-modules';
 import { useGetTypes } from '@/api/generated/software-module-types/software-module-types';
 import type { MgmtSoftwareModuleRequestBodyPost, MgmtSoftwareModuleMetadata } from '@/api/generated/model';
-import type { RcFile } from 'antd/es/upload';
+import type { RcFile } from '@/types/rc-upload';
 import { useQueryClient } from '@tanstack/react-query';
 
 interface CreateModuleWizardProps {

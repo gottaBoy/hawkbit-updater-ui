@@ -16,7 +16,7 @@ import type { TagFormValues } from '@/components/common';
 import { EnhancedTable, FilterBuilder, DataView, type FilterField, type FilterValue } from '@/components/patterns';
 import { StandardListLayout } from '@/components/layout/StandardListLayout';
 import { createActionsColumn, createIdColumn, createDescriptionColumn, createColorColumn, createTagNameColumn } from '@/utils/columnFactory';
-import type { ColumnsType } from 'antd/es/table';
+import type { ColumnsType } from '@/types/rc-table';
 import { useListFilterStore } from '@/stores/useListFilterStore';
 import { useServerTable } from '@/hooks/useServerTable';
 import { buildQueryFromFilterValues, buildWildcardSearch } from '@/utils/fiql';

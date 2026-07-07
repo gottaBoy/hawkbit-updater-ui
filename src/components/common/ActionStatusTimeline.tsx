@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { IconBadge } from '../shared/CommonStyles';
 import type { MgmtActionStatus } from '@/api/generated/model';
 import { getStatusLabel, translateStatusMessage } from '@/utils/statusUtils';
+import { DATE_FORMATS } from '@/constants/config';
 
 const { Text } = Typography;
 
@@ -120,6 +121,11 @@ export const ActionStatusTimeline: React.FC<ActionStatusTimelineProps> = ({ stat
         return translateStatusMessage(message, t);
     }, [t]);
 
+    const formatStatusDateTime = useCallback((reportedAt?: number, timestamp?: number) => {
+        const ts = reportedAt ?? timestamp;
+        return ts ? dayjs(ts).format(DATE_FORMATS.DATETIME) : '';
+    }, []);
+
     const timelineItems = useMemo(() => {
         if (!statuses?.length) return [];
 
@@ -131,6 +137,8 @@ export const ActionStatusTimeline: React.FC<ActionStatusTimelineProps> = ({ stat
                 const icon = tone === 'error' ? <CloseCircleOutlined /> :
                     tone === 'success' ? <CheckCircleOutlined /> :
                         tone === 'processing' ? <SyncOutlined spin /> : <ClockCircleOutlined />;
+
+                const dateTimeStr = formatStatusDateTime(status.reportedAt, status.timestamp);
 
                 return {
                     dot: (
@@ -151,17 +159,14 @@ export const ActionStatusTimeline: React.FC<ActionStatusTimelineProps> = ({ stat
                                         <StatusCodeTag bordered={false}>{t('actions:statusCode', { code: status.code })}</StatusCodeTag>
                                     )}
                                 </Space>
-                                <StepTime>
-                                    {status.reportedAt || status.timestamp
-                                        ? dayjs(status.reportedAt || status.timestamp).format('HH:mm:ss')
-                                        : '-'}
-                                </StepTime>
+                                <StepTime>{dateTimeStr || '-'}</StepTime>
                             </StepHeader>
 
                             {status.messages?.length ? (
                                 <LogContainer>
                                     {status.messages.map((message, index) => (
                                         <LogLine key={`${status.id}-${index}`}>
+                                            {dateTimeStr ? `[${dateTimeStr}] ` : ''}
                                             {translateMessage(message)}
                                         </LogLine>
                                     ))}
@@ -171,7 +176,7 @@ export const ActionStatusTimeline: React.FC<ActionStatusTimelineProps> = ({ stat
                     ),
                 };
             });
-    }, [statuses, t, getStatusLabel, translateStatusMessage]);
+    }, [statuses, t, getStatusLabel, translateStatusMessage, formatStatusDateTime]);
 
     if (!statuses?.length) {
         return <Empty description={emptyText || t('actions:statusHistoryEmpty')} />;

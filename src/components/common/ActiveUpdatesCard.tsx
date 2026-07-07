@@ -15,6 +15,7 @@ import {
 import { useGetActionStatusList } from '@/api/generated/targets/targets';
 import type { MgmtAction } from '@/api/generated/model';
 import { ActionTimeline } from './ActionTimeline';
+import { DATE_FORMATS } from '@/constants/config';
 
 dayjs.extend(relativeTime);
 
@@ -385,6 +386,8 @@ const ActiveUpdateRowComponent: React.FC<{
                         {statusHistory.slice(0, 6).map((entry, idx) => {
                             const statusKey = entry.type?.toLowerCase() || 'unknown';
                             const statusLabelText = t(`common:status.${statusKey}`, { defaultValue: entry.type || '-' });
+                            const ts = entry.reportedAt ?? entry.timestamp;
+                            const timePrefix = ts ? `[${dayjs(ts).format(DATE_FORMATS.DATETIME)}] ` : '';
                             const messageText = entry.messages?.[0] || statusLabelText;
                             return (
                                 <PopoverRow key={`${entry.id ?? idx}`} gap={8} align="flex-start" $withDivider={idx < 5 && idx < statusHistory.length - 1}>
@@ -392,7 +395,7 @@ const ActiveUpdateRowComponent: React.FC<{
                                         {statusLabelText}
                                     </PopoverTag>
                                     <PopoverMessage type={idx === 0 ? undefined : 'secondary'}>
-                                        {messageText}
+                                        {timePrefix}{messageText}
                                     </PopoverMessage>
                                 </PopoverRow>
                             );

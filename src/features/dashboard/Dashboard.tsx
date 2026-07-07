@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Tabs, theme } from 'antd';
@@ -28,6 +28,7 @@ import { RolloutQueueChart } from './components/widgets/RolloutQueueChart';
 import RolloutCreateModal from '@/components/modals/RolloutCreateModal';
 import { DashboardErrorBoundary } from '@/components/error/DashboardErrorBoundary';
 import { LiveActivityFeed } from '@/components/shared/LiveActivityFeed';
+import { UISettingsModal } from '@/components/modals/UISettingsModal';
 
 const { useToken } = theme;
 
@@ -36,11 +37,29 @@ const Dashboard: React.FC = () => {
     const metrics = useDashboardMetrics();
     const navigate = useNavigate();
     const { token } = useToken();
+    const containerRef = useRef<HTMLDivElement>(null);
     const [activeTab, setActiveTab] = useState('overview');
     const [isFailureModalVisible, setIsFailureModalVisible] = useState(false);
     const [isCreateRolloutVisible, setIsCreateRolloutVisible] = useState(false);
     const [actionRequiredType, setActionRequiredType] = useState<'DELAYED' | 'APPROVAL_PENDING' | null>(null);
     const [isFullscreen, setIsFullscreen] = useState(false);
+    const [isSettingsVisible, setIsSettingsVisible] = useState(false);
+
+    useEffect(() => {
+        const onFullscreenChange = () => {
+            setIsFullscreen(!!document.fullscreenElement);
+        };
+        document.addEventListener('fullscreenchange', onFullscreenChange);
+        return () => document.removeEventListener('fullscreenchange', onFullscreenChange);
+    }, []);
+
+    const toggleFullscreen = useCallback(() => {
+        if (!document.fullscreenElement) {
+            containerRef.current?.requestFullscreen?.().catch(() => {});
+        } else {
+            document.exitFullscreen?.().catch(() => {});
+        }
+    }, []);
 
     useWebSocketNotifications();
 
@@ -259,15 +278,24 @@ const Dashboard: React.FC = () => {
     ];
 
     return (
-        <div style={{ 
-            padding: '0 24px 32px', 
-            display: 'flex', 
-            flexDirection: 'column', 
-            gap: 20,
-            maxWidth: '1920px',
-            margin: '0 auto',
-            width: '100%'
-        }}>
+        <div
+            ref={containerRef}
+            style={{
+                padding: '0 24px 32px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 20,
+                maxWidth: '1920px',
+                margin: '0 auto',
+                width: '100%',
+                ...(isFullscreen ? {
+                    maxWidth: '100%',
+                    background: 'var(--ant-color-bg-layout)',
+                    overflow: 'auto',
+                    padding: '16px 24px 32px',
+                } : {}),
+            }}
+        >
             <DashboardHeader
                 lastUpdated={metrics.lastUpdated}
                 isActivePolling={metrics.isActivePolling}
@@ -307,10 +335,10 @@ const Dashboard: React.FC = () => {
                         onClick: () => navigate('/rollouts/list?status=running'),
                     },
                 ]}
-                onFullscreenToggle={() => setIsFullscreen(!isFullscreen)}
+                onFullscreenToggle={toggleFullscreen}
                 isFullscreen={isFullscreen}
                 notificationCount={metrics.errorActions1hCount > 0 ? 1 : 0}
-                onSettingsClick={() => {/* Future: Open settings */}}
+                onSettingsClick={() => setIsSettingsVisible(true)}
             />
 
             <Tabs
@@ -348,6 +376,10 @@ const Dashboard: React.FC = () => {
                     setIsCreateRolloutVisible(false);
                     metrics.refetch();
                 }}
+            />
+            <UISettingsModal
+                open={isSettingsVisible}
+                onClose={() => setIsSettingsVisible(false)}
             />
         </div>
     );

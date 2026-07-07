@@ -285,18 +285,20 @@ const RolloutDetail: React.FC = () => {
         );
     }
 
-    const canStart = rolloutData?.status === 'ready';
-    const canPause = rolloutData?.status === 'running';
-    const canResume = rolloutData?.status === 'paused';
-    const canApprove = rolloutData?.status === 'waiting_for_approval';
-    const canRetry = rolloutData?.status === 'error';
-    const canDelete = ['ready', 'finished', 'error'].includes(rolloutData?.status || '');
-
-    // Calculate overall progress
     const totalTargets = rolloutData?.totalTargets || 0;
     const statusPerTarget = rolloutData?.totalTargetsPerStatus as Record<string, number> || {};
     const finishedTargets = statusPerTarget.finished || 0;
     const errorTargets = statusPerTarget.error || 0;
+
+    const canStart = rolloutData?.status === 'ready';
+    const canPause = rolloutData?.status === 'running';
+    const canResume = rolloutData?.status === 'paused';
+    const canApprove = rolloutData?.status === 'waiting_for_approval';
+    // hawkBit only allows POST …/retry when rollout status is FINISHED; API has no rollout "error" state (failed targets are in totalTargetsPerStatus.error).
+    const canRetry = rolloutData?.status === 'finished' && errorTargets > 0;
+    const canDelete = ['ready', 'finished', 'error'].includes(rolloutData?.status || '');
+
+    // Calculate overall progress
     // If rollout is finished, always show 100%
     const overallProgress = rolloutData?.status === 'finished'
         ? 100

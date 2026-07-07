@@ -3,7 +3,8 @@ import { Input, Typography, Spin, message, type InputRef } from 'antd';
 import { EditOutlined, CheckOutlined, CloseOutlined } from '@ant-design/icons';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
-import type { TextAreaRef } from 'antd/es/input/TextArea';
+
+type TextAreaComponentRef = React.ComponentRef<typeof Input.TextArea>;
 
 const { Text } = Typography;
 
@@ -111,7 +112,7 @@ export const EditableCell: React.FC<EditableCellProps> = ({
     const [editing, setEditing] = useState(false);
     const [loading, setLoading] = useState(false);
     const [editValue, setEditValue] = useState(value);
-    const inputRef = useRef<InputRef | TextAreaRef>(null);
+    const inputRef = useRef<InputRef | TextAreaComponentRef>(null);
 
     useEffect(() => {
         if (editing && inputRef.current) {

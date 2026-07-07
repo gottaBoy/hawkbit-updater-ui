@@ -1,30 +1,22 @@
-# Build stage
-FROM node:22-alpine AS builder
+# Runtime image: pre-built static assets (same pattern as jetlinks-ui-vue).
+# Build artifacts first: npm ci && npm run build  →  ./dist
+#
+# Optional registry mirror (internal):
+ARG NGINX_IMAGE=harbor.intra.zeron.ai/library/nginx:1.20.2
+FROM ${NGINX_IMAGE}
 
-WORKDIR /app
+# Default timezone (`docker build --build-arg TZ=UTC` / `docker run -e TZ=Asia/Shanghai` also work).
+ARG TZ=Asia/Shanghai
+ENV TZ=${TZ}
 
-# Copy package files
-COPY package*.json ./
-
-# Install dependencies
-RUN npm ci
-
-# Copy source code
-COPY . .
-
-# Build the application
-RUN npm run build
-
-# Production stage
-FROM nginx:alpine
-
-# Copy built files
-COPY --from=builder /app/dist /usr/share/nginx/html
-
-# Copy nginx configuration
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY docker/docker-entrypoint.sh /docker-entrypoint.sh
+RUN chmod +x /docker-entrypoint.sh
 
-# Expose port 80 (internal)
+COPY dist /usr/share/nginx/html
+
 EXPOSE 80
 
-CMD ["nginx", "-g", "daemon off;"]
+# Same-origin API: leave VITE_API_BASE_URL empty at build time; nginx proxies /rest, /ws to hawkBit.
+# Example: docker run -p 9000:80 -e HAWKBIT_BACKEND=http://10.10.4.131:8080 …
+CMD ["sh", "/docker-entrypoint.sh"]

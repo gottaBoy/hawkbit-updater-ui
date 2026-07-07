@@ -13,7 +13,7 @@ import dayjs from 'dayjs';
 import { buildQueryFromFilterValues, buildWildcardSearch } from '@/utils/fiql';
 import RolloutCreateModal from '@/components/modals/RolloutCreateModal';
 import { StatusTag, ListSummary, Highlighter } from '@/components/common';
-import type { ColumnsType } from 'antd/es/table';
+import type { ColumnsType } from '@/types/rc-table';
 import { useListFilterStore } from '@/stores/useListFilterStore';
 import { axiosInstance } from '@/api/axios-instance';
 

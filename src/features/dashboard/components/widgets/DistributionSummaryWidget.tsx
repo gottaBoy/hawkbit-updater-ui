@@ -52,6 +52,7 @@ const RecentListContainer = styled.div`
     display: flex;
     flex-direction: column;
     gap: 8px;
+    overflow: hidden;
 `;
 
 const ListItem = styled.div`
@@ -141,7 +142,7 @@ export const DistributionSummaryWidget: React.FC<DistributionSummaryWidgetProps>
                         <HistoryOutlined style={{ color: 'var(--ant-color-text-tertiary)' }} />
                         <Text strong style={{ fontSize: 'var(--ant-font-size-sm)' }}>{t('distributions:overview.recentSets')}</Text>
                     </Flex>
-                    <div style={{ flex: 1, overflowY: 'auto', maxHeight: 150 }}>
+                    <div style={{ flex: 1, overflowY: 'auto' }}>
                         {recentSets.length > 0 ? (
                             recentSets.map(set => (
                                 <ListItem

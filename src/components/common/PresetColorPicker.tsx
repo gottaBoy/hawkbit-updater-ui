@@ -1,12 +1,8 @@
 import React, { useMemo } from 'react';
 import { ColorPicker, type ColorPickerProps, theme, Tooltip } from 'antd';
-import type { Color } from 'antd/es/color-picker';
-import { generateColor } from 'antd/es/color-picker/util';
+import { AggregationColor } from 'antd/es/color-picker/color';
 
-export interface PresetColorPickerProps extends Omit<ColorPickerProps, 'presets'> {
-    value?: string | Color;
-    onChange?: (value: Color, hex: string) => void;
-}
+export type PresetColorPickerProps = Omit<ColorPickerProps, 'presets'>;
 
 const RECOMMENDED_COLORS = [
     '#1677ff', // Blue (Primary)
@@ -22,34 +18,25 @@ const RECOMMENDED_COLORS = [
 export const PresetColorPicker: React.FC<PresetColorPickerProps> = ({ value, onChange, ...props }) => {
     const { token } = theme.useToken();
 
-    // Normalize current value to hex string for comparison
     const currentValue = useMemo(() => {
-        if (!value) return undefined;
-        return typeof value === 'string' ? value : value.toHexString();
+        if (value == null) return undefined;
+        if (typeof value === 'string') return value;
+        if (value instanceof AggregationColor) return value.toHexString();
+        return undefined;
     }, [value]);
 
     const handlePresetClick = (colorHex: string) => {
-        if (onChange) {
-            // Create a Color object similar to what ColorPicker returns
-            // Note: generateColor is internal but helpful, or we can assume consumer handles objects.
-            // However, ColorPicker's onChange expects (Color, string).
-            // We'll mimic it by constructing the object using the available prop or just passing specific structure if strict types aren't an issue.
-            // But safely, we can let ColorPicker do the heavy lifting or use generateColor if available.
-            // Since generateColor might not be part of public API in all versions, let's try to leverage ColorPicker's internal logic 
-            // OR just trigger the change with the hex.
-
-            // To match Ant Design's onChange signature: (value: Color, hex: string)
-            // We'll trust generateColor from antd or use a workaround.
-            // Actually, for simplicity and safety, let's rely on the fact that most consumers probably just use the hex string.
-            const colorObj = generateColor(colorHex);
-            onChange(colorObj, colorHex);
-        }
+        if (!onChange || colorHex.startsWith('var(')) return;
+        const agg = new AggregationColor(colorHex);
+        onChange(agg, agg.toCssString());
     };
 
     return (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
             {RECOMMENDED_COLORS.map((color) => {
-                const isSelected = currentValue?.toLowerCase() === color.toLowerCase();
+                const isSelected = color.startsWith('var(')
+                    ? false
+                    : currentValue?.toLowerCase() === color.toLowerCase();
                 return (
                     <Tooltip title={color} key={color}>
                         <div
@@ -59,7 +46,7 @@ export const PresetColorPicker: React.FC<PresetColorPickerProps> = ({ value, onC
                                 height: 24,
                                 borderRadius: 4,
                                 backgroundColor: color,
-                                cursor: 'pointer',
+                                cursor: color.startsWith('var(') ? 'default' : 'pointer',
                                 border: isSelected
                                     ? `2px solid ${token.colorPrimary}`
                                     : `1px solid ${token.colorSplit}`,

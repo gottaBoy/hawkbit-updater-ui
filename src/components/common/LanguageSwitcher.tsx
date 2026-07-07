@@ -97,7 +97,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className }) => {
     const { language, setLanguage } = useLanguageStore();
 
     const languageOptions = [
-        { value: 'ko', label: <><FlagIcon>{Flags.ko}</FlagIcon>{t('languages.ko')}</> },
+        // { value: 'ko', label: <><FlagIcon>{Flags.ko}</FlagIcon>{t('languages.ko')}</> },
         { value: 'en', label: <><FlagIcon>{Flags.en}</FlagIcon>{t('languages.en')}</> },
         { value: 'zh', label: <><FlagIcon>{Flags.zh}</FlagIcon>{t('languages.zh')}</> },
     ];

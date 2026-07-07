@@ -10,7 +10,7 @@ import {
     ThunderboltOutlined,
 } from '@ant-design/icons';
 import type { MgmtAction, PagedListMgmtAction } from '@/api/generated/model';
-import type { ColumnsType } from 'antd/es/table';
+import type { ColumnsType } from '@/types/rc-table';
 import dayjs from 'dayjs';
 import { useGetActionStatusList } from '@/api/generated/targets/targets';
 import { ActionStatusTimeline } from '@/components/common/ActionStatusTimeline';

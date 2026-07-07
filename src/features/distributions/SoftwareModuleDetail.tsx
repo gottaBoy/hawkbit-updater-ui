@@ -16,7 +16,7 @@ import dayjs from 'dayjs';
 import type { MgmtArtifact } from '@/api/generated/model';
 import ModuleMetadataTab from './components/ModuleMetadataTab';
 import { useTranslation } from 'react-i18next';
-import type { RcFile } from 'antd/es/upload';
+import type { RcFile } from '@/types/rc-upload';
 import { StandardModal } from '@/components/patterns';
 import { StandardDetailLayout } from '@/components/layout';
 import styled from 'styled-components';

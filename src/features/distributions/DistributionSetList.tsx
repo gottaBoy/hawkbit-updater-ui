@@ -10,7 +10,7 @@ import BulkManageSetTagsModal from './components/BulkManageSetTagsModal';
 import BulkDeleteDistributionSetModal from './components/BulkDeleteDistributionSetModal';
 import { StandardListLayout } from '@/components/layout/StandardListLayout';
 import { DataView, EnhancedTable, FilterBuilder, type ToolbarAction } from '@/components/patterns';
-import type { ColumnsType } from 'antd/es/table';
+import type { ColumnsType } from '@/types/rc-table';
 import { useDistributionSetListModel } from './hooks/useDistributionSetListModel';
 
 const { Text } = Typography;

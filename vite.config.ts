@@ -23,9 +23,12 @@ export default defineConfig({
     },
   },
   server: {
+    // 监听 0.0.0.0，终端会打印 Network 地址，便于用本机局域网 IP（如 10.11.0.x）从其他设备访问
+    host: true,
+    port: 5173,
     proxy: {
       '/rest': {
-        target: 'http://localhost:9100',
+        target: 'http://10.10.4.167:8090',
         changeOrigin: true,
         secure: false,
         configure: (proxy) => {
@@ -37,7 +40,7 @@ export default defineConfig({
         },
       },
       '/ws': {
-        target: 'http://localhost:9100',
+        target: 'http://10.10.4.167:8090',
         changeOrigin: true,
         secure: false,
         ws: true,

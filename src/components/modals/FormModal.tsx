@@ -74,7 +74,7 @@ export function FormModal<T extends object>({
     useEffect(() => {
         if (open) {
             if (initialValues) {
-                form.setFieldsValue(initialValues as T);
+                form.setFieldsValue(initialValues as Parameters<FormInstance<T>['setFieldsValue']>[0]);
             } else {
                 form.resetFields();
             }

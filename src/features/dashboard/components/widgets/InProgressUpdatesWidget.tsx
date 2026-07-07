@@ -23,6 +23,7 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/ko';
 import 'dayjs/locale/en';
 import { getStatusLabel, translateStatusMessage, isActionCanceled, isActionInProgress } from '@/utils/statusUtils';
+import { DATE_FORMATS } from '@/constants/config';
 import { isActive } from '@/entities';
 
 dayjs.extend(relativeTime);
@@ -234,7 +235,7 @@ const InProgressActionItem: React.FC<InProgressActionItemProps> = ({
                                     </Tag>
                                     <Text type="secondary" style={{ fontSize: token.fontSizeSM, fontFamily: 'var(--font-mono)' }}>
                                         {status.timestamp || status.reportedAt
-                                            ? dayjs(status.timestamp || status.reportedAt).format('HH:mm:ss')
+                                            ? dayjs(status.timestamp || status.reportedAt).format(DATE_FORMATS.DATETIME)
                                             : '-'}
                                     </Text>
                                 </Flex>

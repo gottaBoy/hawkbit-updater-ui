@@ -16,7 +16,7 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 import { useServerTable } from '@/hooks/useServerTable';
 import { StatusTag, ListSummary, Highlighter } from '@/components/common';
 import { DataView, EnhancedTable, FilterBuilder, type ToolbarAction, type FilterValue, type FilterField } from '@/components/patterns';
-import type { ColumnsType } from 'antd/es/table';
+import type { ColumnsType } from '@/types/rc-table';
 import { buildQueryFromFilterValues, buildWildcardSearch } from '@/utils/fiql';
 import { getActionDisplayStatus, isActionInProgress, isActionCanceled } from '@/utils/statusUtils';
 import { useListFilterStore } from '@/stores/useListFilterStore';
@@ -68,7 +68,6 @@ const ActionList: React.FC<ActionListProps> = ({ standalone = true }) => {
         setActionsPersistentState({ visibleColumns: columns });
     }, [setActionsPersistentState]);
 
-    // Filter fields
     const filterFields: FilterField[] = useMemo(() => [
         {
             key: 'status',
@@ -94,22 +93,21 @@ const ActionList: React.FC<ActionListProps> = ({ standalone = true }) => {
         },
     ], [t]);
 
-    // Build RSQL query from filters
+    // `status` uses server-side RSQL; `type` is not supported by HawkBit RSQL, filtered client-side
+    const clientSideTypeFilter = useMemo(() => {
+        const typeFilter = filters.find(f => f.field === 'type');
+        return typeFilter?.value as string | undefined;
+    }, [filters]);
+
     const buildFinalQuery = useCallback(() => {
-        const fiql = buildQueryFromFilterValues(filters, {
-            fieldMap: {
-                status: 'status',
-                type: 'type',
-            }
+        const serverFilters = filters.filter(f => f.field !== 'type');
+        const fiql = buildQueryFromFilterValues(serverFilters, {
+            fieldMap: { status: 'status' }
         });
 
         if (debouncedGlobalSearch) {
-            const searchFields = ['status', 'type'];
-            const searchQuery = searchFields
-                .map(field => buildWildcardSearch(field, debouncedGlobalSearch))
-                .join(',');
-
-            return fiql ? `(${fiql});(${searchQuery})` : `(${searchQuery})`;
+            const searchQuery = buildWildcardSearch('status', debouncedGlobalSearch);
+            return fiql ? `(${fiql});(${searchQuery})` : searchQuery;
         }
 
         return fiql;
@@ -157,10 +155,21 @@ const ActionList: React.FC<ActionListProps> = ({ standalone = true }) => {
         }
     );
 
-    const actionsContent = useMemo(() => {
+    const actionsContentRaw = useMemo(() => {
         return infiniteData?.pages.flatMap((page: PagedListMgmtAction) => page.content || []) || [];
     }, [infiniteData]);
-    const totalCount = useMemo(() => infiniteData?.pages[0]?.total || 0, [infiniteData]);
+
+    const actionsContent = useMemo(() => {
+        if (!clientSideTypeFilter) return actionsContentRaw;
+        return actionsContentRaw.filter(a =>
+            a.type?.toLowerCase() === clientSideTypeFilter.toLowerCase()
+        );
+    }, [actionsContentRaw, clientSideTypeFilter]);
+
+    const totalCount = useMemo(() => {
+        if (clientSideTypeFilter) return actionsContent.length;
+        return infiniteData?.pages[0]?.total || 0;
+    }, [infiniteData, actionsContent.length, clientSideTypeFilter]);
 
     const getTypeLabel = useCallback((type?: string) => {
         if (!type) return '-';

@@ -19,6 +19,12 @@ services:
       dockerfile: Dockerfile
     image: updater-ui:latest
     container_name: updater-ui
+    environment:
+      # Matches docker/docker-entrypoint.sh (jetlinks-ui-vue-style runtime injection)
+      - HAWKBIT_BACKEND=http://hawkbit:8080
+    depends_on:
+      hawkbit:
+        condition: service_healthy
     restart: unless-stopped
     networks:
       - updater-network

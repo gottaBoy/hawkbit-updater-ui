@@ -75,12 +75,32 @@ export const useRolloutWizardState = () => {
         q: dsQuery || undefined,
     });
 
+    // 若在其它页面删除了已选分发集，列表里不再包含该 id，但 formData 仍可能残留旧 id —— 提交会 404。无筛选时若当前页结果中找不到已选 id，则清空。
+    useEffect(() => {
+        if (dsLoading) return;
+        const selectedId = formData.distributionSetId;
+        if (selectedId == null) return;
+        const filterActive = Boolean(dsSearchValue || dsTypeFilter);
+        if (filterActive) return;
+        const list = dsData?.content ?? [];
+        if (list.length === 0) return;
+        const stillExists = list.some((ds) => ds.id === selectedId);
+        if (!stillExists) {
+            setFormData((prev) => ({
+                ...prev,
+                distributionSetId: undefined,
+                distributionSetName: undefined,
+            }));
+        }
+    }, [dsData, dsLoading, dsSearchValue, dsTypeFilter, formData.distributionSetId]);
+
     const { data: targetTagsData, isLoading: targetTagsLoading } = useGetTargetTags({ limit: 200 });
     const { data: targetTypesData, isLoading: targetTypesLoading } = useGetTargetTypes({ limit: 200 });
 
+    // 与创建 Rollout 提交体中的 targetFilterQuery 保持一致（原先 controllerId==* 时传 undefined，预览与后端计数不一致）
     const { data: targetsData, isLoading: isLoadingTargets, refetch: refetchTargets } = useGetTargets(
         {
-            q: formData.targetFilterQuery === 'controllerId==*' ? undefined : formData.targetFilterQuery,
+            q: formData.targetFilterQuery?.trim() || undefined,
             limit: 100,
         },
         {

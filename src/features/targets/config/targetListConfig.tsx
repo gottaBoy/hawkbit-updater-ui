@@ -14,7 +14,7 @@ import {
     ExclamationCircleOutlined,
     CopyOutlined,
 } from '@ant-design/icons';
-import type { ColumnsType } from 'antd/es/table';
+import type { ColumnsType } from '@/types/rc-table';
 import type { MgmtTarget, MgmtTargetType, MgmtTag } from '@/api/generated/model';
 import dayjs from 'dayjs';
 import { isTargetOnline } from '@/entities';

@@ -1,6 +1,6 @@
 
 import { Tag, Tooltip } from 'antd';
-import type { ColumnsType, ColumnType } from 'antd/es/table';
+import type { ColumnsType, ColumnType } from '@/types/rc-table';
 import type { TFunction } from 'i18next';
 import dayjs from 'dayjs';
 import { SmallText, SecondarySmallText, IdText, StrongSmallText } from '@/components/shared/Typography';

@@ -4,7 +4,7 @@ import { Table, Typography, Segmented, Space, Empty } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import dayjs from 'dayjs';
-import type { ColumnsType } from 'antd/es/table';
+import type { ColumnsType } from '@/types/rc-table';
 import type { MgmtTarget } from '@/api/generated/model';
 
 const { Text } = Typography;

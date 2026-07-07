@@ -2,6 +2,14 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { STORAGE_KEYS } from '@/constants/config';
 
+/** Works on HTTP / older browsers where crypto.randomUUID may be missing (secure contexts only). */
+function newNotificationId(): string {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+        return crypto.randomUUID();
+    }
+    return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+}
+
 export interface Notification {
     id: string;
     type: 'info' | 'success' | 'warning' | 'error';
@@ -32,7 +40,7 @@ export const useNotificationStore = create<NotificationState>()(
             addNotification: (notification) => {
                 const newNotification: Notification = {
                     ...notification,
-                    id: crypto.randomUUID(),
+                    id: newNotificationId(),
                     timestamp: Date.now(),
                     read: false,
                 };
