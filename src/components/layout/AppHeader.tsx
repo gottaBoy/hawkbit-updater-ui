@@ -329,7 +329,7 @@ const AppHeader: React.FC<AppHeaderProps> = () => {
                             <MdRocketLaunch />
                         </div>
                     )}
-                    <span className="logo-text">{import.meta.env.VITE_LOGIN_TITLE || 'Updater UI'}</span>
+                    <span className="logo-text">{import.meta.env.VITE_LOGIN_TITLE || 'Zota Web'}</span>
                 </LogoContainer>
 
                 <StyledMenu

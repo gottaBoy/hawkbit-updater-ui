@@ -1,27 +1,27 @@
 # DDI Device Simulator
 
-Eclipse hawkBit DDI (Direct Device Integration) API 기반 디바이스 시뮬레이터 CLI
+Eclipse hawkBit DDI (Direct Device Integration) API 设备模拟器 CLI
 
-## 설치
+## 安装
 
 ```bash
 cd tools/ddi-simulator
 npm install
 ```
 
-## 명령어
+## 命令
 
-| 명령어 | 설명 |
+| 命令 | 说明 |
 |--------|------|
-| `simulate` | TargetToken으로 시뮬레이션 시작 |
-| `register` | Device 등록 후 자동 시뮬레이션 시작 |
-| `multi` | 여러 디바이스 동시 시뮬레이션 |
-| `poll` | 단일 폴링 수행 |
-| `send-config` | 디바이스 속성 전송 |
+| `simulate` | 使用 TargetToken 启动模拟 |
+| `register` | 注册设备后自动启动模拟 |
+| `multi` | 多个设备同时模拟 |
+| `poll` | 单次轮询 |
+| `send-config` | 发送设备属性 |
 
-## 사용 예시
+## 使用示例
 
-### 1. 기존 Device로 시뮬레이션 (TargetToken 필요)
+### 1. 使用已有设备模拟（需要 TargetToken）
 ```bash
 npx tsx src/cli/index.ts simulate \
   --url http://localhost:8081 \
@@ -30,7 +30,7 @@ npx tsx src/cli/index.ts simulate \
   --verbose
 ```
 
-### 2. Device 등록 + 자동 시뮬레이션 (권장)
+### 2. 设备注册 + 自动模拟（推荐）
 ```bash
 npx tsx src/cli/index.ts register \
   --url http://localhost:8081 \
@@ -40,9 +40,9 @@ npx tsx src/cli/index.ts register \
   --verbose
 ```
 
-### 3. 멀티 클라이언트 (부하 테스트)
+### 3. 多客户端（压力测试）
 ```bash
-# 100개 디바이스 동시 시뮬레이션
+# 100 个设备同时模拟
 npx tsx src/cli/index.ts multi \
   --url http://localhost:8081 \
   --mgmt-url http://localhost:5173 \
@@ -51,17 +51,17 @@ npx tsx src/cli/index.ts multi \
   --username admin --password admin
 ```
 
-> **Note**: `--mgmt-url`은 Vite 프록시(`localhost:5173`)를 사용해야 CORS 문제가 없습니다.
-> 디바이스가 이미 존재하면 자동으로 재사용합니다.
+> **注意**: `--mgmt-url` 需要使用 Vite 代理 (`localhost:5173`) 以避免 CORS 问题。
+> 设备已存在时会自动复用。
 
-## 사전 요구사항
+## 前置要求
 
-hawkBit 서버에서 **Target Token 인증** 활성화 필요:
+hawkBit 服务器需启用 **Target Token 认证**:
 ```properties
 hawkbit.server.ddi.security.authentication.targettoken.enabled=true
 ```
 
-## 빌드
+## 构建
 
 ```bash
 npm run build

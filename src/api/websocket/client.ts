@@ -39,7 +39,7 @@ export class WebSocketClient {
             reconnectDelay: this.config.reconnectDelay,
             heartbeatIncoming: this.config.heartbeatIncoming,
             heartbeatOutgoing: this.config.heartbeatOutgoing,
-            debug: this.config.debug ? (str) => console.log('[STOMP]', str) : undefined,
+            debug: this.config.debug ? (str: string) => console.log('[STOMP]', str) : () => {},
 
             onConnect: () => {
                 this.updateState('CONNECTED');

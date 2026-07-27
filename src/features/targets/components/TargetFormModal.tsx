@@ -17,7 +17,7 @@ interface TargetFormModalProps {
     mode: 'create' | 'edit';
     target?: MgmtTarget | null;
     loading: boolean;
-    onSubmit: (values: { controllerId?: string; name?: string; description?: string; targetType?: number }) => void;
+    onSubmit: (values: { controllerId?: string; name?: string; description?: string; targetType?: number }) => Promise<void>;
     onCancel: () => void;
 }
 
@@ -40,7 +40,7 @@ const TargetFormModal: React.FC<TargetFormModalProps> = ({
     const handleSubmit = async () => {
         try {
             const values = await form.validateFields();
-            onSubmit(values);
+            await onSubmit(values);
         } catch (error) {
             // Show validation feedback - scroll to first error field
             if (error && typeof error === 'object' && 'errorFields' in error) {

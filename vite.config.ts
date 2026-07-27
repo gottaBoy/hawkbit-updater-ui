@@ -25,12 +25,15 @@ export default defineConfig({
   server: {
     // 监听 0.0.0.0，终端会打印 Network 地址，便于用本机局域网 IP（如 10.11.0.x）从其他设备访问
     host: true,
-    port: 5173,
+    port: 5174,
     proxy: {
       '/rest': {
-        target: 'http://10.10.4.167:8090',
+        // target: 'http://10.10.4.167:8090',
+        target: 'http://localhost:8090',
         changeOrigin: true,
         secure: false,
+        timeout: 120000,       // 2 min — S3 upload 可能需几秒
+        proxyTimeout: 120000,
         configure: (proxy) => {
           proxy.on('proxyRes', (proxyRes) => {
             if (proxyRes.statusCode === 401) {
@@ -40,7 +43,8 @@ export default defineConfig({
         },
       },
       '/ws': {
-        target: 'http://10.10.4.167:8090',
+        // target: 'http://10.10.4.167:8090',
+        target: 'http://localhost:8090',
         changeOrigin: true,
         secure: false,
         ws: true,

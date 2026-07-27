@@ -106,7 +106,7 @@ export const useTargetMutations = ({
 
     const handleCreateTarget = useCallback((values: { controllerId?: string; name?: string; description?: string; targetType?: number }) => {
         if (values.controllerId) {
-            createTargetMutation.mutate({
+            return createTargetMutation.mutateAsync({
                 data: [{ 
                     controllerId: values.controllerId, 
                     name: values.name || values.controllerId, 
@@ -115,6 +115,7 @@ export const useTargetMutations = ({
                 }],
             });
         }
+        return Promise.resolve();
     }, [createTargetMutation]);
 
     const handleInlineUpdate = useCallback(async (controllerId: string, newName: string) => {

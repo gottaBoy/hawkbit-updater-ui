@@ -6,7 +6,7 @@ import './index.css'
 
 (window as any).global = window;
 
-document.title = import.meta.env.VITE_APP_TITLE || 'Updater UI';
+document.title = import.meta.env.VITE_APP_TITLE || 'Zota Web';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
