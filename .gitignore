@@ -28,3 +28,7 @@ dist-ssr
 
 # Docker images
 docker-images/
+.agent
+.claude
+.github
+.sisyphus

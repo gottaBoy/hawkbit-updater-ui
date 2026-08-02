@@ -1,0 +1,43 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: zota-web
+  namespace: zota
+  annotations:
+    cert-manager.io/cluster-issuer: vault-fleet-issuer
+    ingress.vke.volcengine.com/apig-instance-name: apig-dwrfhpnpp2q6
+    ingress.vke.volcengine.com/loadbalancer-healthcheck-enabled: "true"
+    ingress.vke.volcengine.com/loadbalancer-healthcheck-httpcode: http_2xx,http_3xx
+    ingress.vke.volcengine.com/loadbalancer-healthcheck-interval: "2"
+    ingress.vke.volcengine.com/loadbalancer-healthcheck-method: GET
+    ingress.vke.volcengine.com/loadbalancer-healthcheck-path: /health
+    ingress.vke.volcengine.com/loadbalancer-healthcheck-protocol: http
+    ingress.vke.volcengine.com/loadbalancer-healthcheck-timeout: "2"
+    ingress.vke.volcengine.com/loadbalancer-healthy-threshold: "3"
+    ingress.vke.volcengine.com/loadbalancer-id: gd8gntdv2e21p618kbgvg
+    ingress.vke.volcengine.com/loadbalancer-pass-through: "false"
+    ingress.vke.volcengine.com/loadbalancer-backend-protocol: http
+    ingress.vke.volcengine.com/loadbalancer-port: "443"
+    ingress.vke.volcengine.com/loadbalancer-protocol: https
+    ingress.vke.volcengine.com/loadbalancer-scheduler: round_robin
+    ingress.vke.volcengine.com/loadbalancer-unhealthy-threshold: "3"
+    # WebSocket support for STOMP (/ws/stomp)
+    ingress.vke.volcengine.com/loadbalancer-timeout: "3600"
+    vke.volcengine.com/description: ""
+spec:
+  ingressClassName: apig
+  tls:
+    - hosts:
+        - zota-web.intra.zeron.ai
+      secretName: zota-web-tls
+  rules:
+    - host: zota-web.intra.zeron.ai
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: zota-web
+                port:
+                  number: 80

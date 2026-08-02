@@ -4,17 +4,18 @@ namespace: zota
 
 resources:
   - ../../base
+  - ingress.yaml
 
 images:
-  - name: hawkbit-updater-ui
-    newName: harbor.intra.zeron.ai/smartdrive/hawkbit-updater-ui
-    newTag: latest
+  - name: zota-web
+    newName: harbor.intra.zeron.ai/smartdrive/zota-web
+    newTag: 0.0.1
 
 patches:
   - target:
       kind: Deployment
-      name: hawkbit-updater-ui
+      name: zota-web
     patch: |
       - op: replace
         path: /spec/replicas
-        value: 3
+        value: 1

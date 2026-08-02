@@ -6,5 +6,5 @@ resources:
   - deployment.yaml
 
 images:
-  - name: hawkbit-updater-ui
+  - name: zota-web
     newTag: latest

@@ -526,7 +526,7 @@ const TargetDetail: React.FC = () => {
                 mode="edit"
                 target={targetData}
                 loading={updateTargetMutation.isPending}
-                onSubmit={handleUpdateTarget}
+                onSubmit={async (values) => { handleUpdateTarget(values); }}
                 onCancel={() => setEditModalOpen(false)}
             />
 

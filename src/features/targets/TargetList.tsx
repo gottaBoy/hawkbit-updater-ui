@@ -220,7 +220,7 @@ const TargetList: React.FC = () => {
                 mode={model.editingTarget ? 'edit' : 'create'}
                 target={model.editingTarget}
                 loading={model.createPending}
-                onSubmit={model.handleCreateTarget}
+                onSubmit={async (values) => { await model.handleCreateTarget(values); }}
                 onCancel={() => {
                     model.setFormModalOpen(false);
                 }}

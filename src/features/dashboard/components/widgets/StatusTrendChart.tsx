@@ -233,12 +233,10 @@ export const StatusTrendChart: React.FC<StatusTrendChartProps> = ({
                                     boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
                                     background: 'rgba(255,255,255,0.95)',
                                 }}
-                                formatter={(value: number | undefined) => {
+                                formatter={((value: number | undefined) => {
                                     if (value === undefined) return ['', ''];
-                                    // Note: we can't easily get the series name here without more complex logic in Recharts Tooltip, 
-                                    // but we can at least return the value safely.
                                     return [value, ''];
-                                }}
+                                }) as any}
                                 labelFormatter={(label) => `${label}`}
                             />
                             <Area

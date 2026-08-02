@@ -63,7 +63,7 @@ export const DonutChart: React.FC<DonutChartProps> = ({
                     </text>
                 )}
                 {showLegend && <Legend verticalAlign="bottom" align="center" />}
-                <RechartsTooltip formatter={tooltipFormatter} />
+                <RechartsTooltip formatter={tooltipFormatter as any} />
             </PieChart>
         </ResponsiveContainer>
     );

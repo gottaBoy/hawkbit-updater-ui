@@ -1,10 +1,10 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: hawkbit-updater-ui
+  name: zota-web
   namespace: zota
   labels:
-    app: hawkbit-updater-ui
+    app: zota-web
     component: frontend
 spec:
   replicas: 2
@@ -15,45 +15,52 @@ spec:
       maxSurge: 1
   selector:
     matchLabels:
-      app: hawkbit-updater-ui
+      app: zota-web
   template:
     metadata:
       labels:
-        app: hawkbit-updater-ui
+        app: zota-web
       annotations:
         reloader.stakater.com/auto: "true"
     spec:
-      priorityClassName: zota-high
       topologySpreadConstraints:
         - maxSkew: 1
           topologyKey: kubernetes.io/hostname
           whenUnsatisfiable: DoNotSchedule
           labelSelector:
             matchLabels:
-              app: hawkbit-updater-ui
+              app: zota-web
       containers:
         - name: nginx
-          image: hawkbit-updater-ui:latest
+          image: zota-web:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 80
               name: http
           livenessProbe:
-            httpGet: { path: /, port: 80 }
-            initialDelaySeconds: 5
+            httpGet: { path: /health, port: 80 }
+            initialDelaySeconds: 0
             periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 5
           readinessProbe:
-            httpGet: { path: /, port: 80 }
-            initialDelaySeconds: 3
+            httpGet: { path: /health, port: 80 }
+            initialDelaySeconds: 0
             periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          startupProbe:
+            httpGet: { path: /health, port: 80 }
+            initialDelaySeconds: 2
+            periodSeconds: 3
+            timeoutSeconds: 3
+            failureThreshold: 5
           resources:
             requests: { cpu: 50m, memory: 64Mi }
             limits: { cpu: 200m, memory: 128Mi }
           securityContext:
             readOnlyRootFilesystem: true
             allowPrivilegeEscalation: false
-            runAsNonRoot: true
-            runAsUser: 101
           volumeMounts:
             - name: nginx-run
               mountPath: /var/run
@@ -68,10 +75,10 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: hawkbit-updater-ui
+  name: zota-web
   namespace: zota
   labels:
-    app: hawkbit-updater-ui
+    app: zota-web
 spec:
   type: ClusterIP
   ports:
@@ -80,4 +87,4 @@ spec:
       protocol: TCP
       name: http
   selector:
-    app: hawkbit-updater-ui
+    app: zota-web
