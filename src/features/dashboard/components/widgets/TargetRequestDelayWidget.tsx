@@ -99,7 +99,7 @@ export const TargetRequestDelayWidget: React.FC<TargetRequestDelayWidgetProps> =
                     <Flex vertical gap={6} style={{ flex: 1, minHeight: 0, overflow: 'hidden' }}>
                         <Flex justify="space-between" align="center">
                             <Text strong style={{ fontSize: 'var(--ant-font-size-sm)' }}>{t('delayWidget.longestDelays', 'Longest Delays')}</Text>
-                            <Text type="secondary" style={{ fontSize: 9 }}>Top 5</Text>
+                            <Text type="secondary" style={{ fontSize: 9 }}>{t('delayWidget.top', { count: 5 })}</Text>
                         </Flex>
 
                         <div style={{ overflowY: 'auto', flex: 1, paddingRight: 4 }}>

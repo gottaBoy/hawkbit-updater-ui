@@ -119,7 +119,7 @@ export const ActionRequiredDetailsModal: React.FC<ActionRequiredDetailsModalProp
                             </Tag>
                         </Flex>
                         <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>
-                            {t('rollouts:list.columns.totalTargets', 'Total Targets')}: {rollout.totalTargets || 0}
+                            {t('rollouts:columns.totalTargets')}: {rollout.totalTargets || 0}
                         </Text>
                     </Flex>
                     <Flex vertical align="flex-end" gap={2}>

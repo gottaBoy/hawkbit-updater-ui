@@ -1,7 +1,7 @@
 import React, { useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { TagOutlined, AppstoreOutlined, DeleteOutlined, CheckCircleOutlined, StopOutlined } from '@ant-design/icons';
-import { message } from 'antd';
+import { Flex, message } from 'antd';
 import { StandardListLayout } from '@/components/layout/StandardListLayout';
 import {
     DeleteTargetModal,
@@ -12,8 +12,10 @@ import {
     BulkDeleteTargetModal,
     BulkAutoConfirmModal,
     TargetDetailDrawer,
+    QuickFilters,
 } from './components';
 import { DataView, EnhancedTable, FilterBuilder, type ToolbarAction } from '@/components/patterns';
+import { TABLE_SCROLL_X } from '@/constants/table';
 import { useTargetListModel } from './hooks/useTargetListModel';
 import { getTargetColumns } from './config/targetListConfig';
 import type { MgmtTarget } from '@/api/generated/model';
@@ -92,7 +94,7 @@ const TargetList: React.FC = () => {
             message.success(t('common:actions.copied', { defaultValue: 'Copied!' }));
         },
         searchTerm: model.globalSearch,
-    }), [t, isAdmin, model.availableTypes, model.availableTags, model.visibleColumns, handleViewDetail, model.globalSearch, model.handleDeleteClick]);
+    }), [t, isAdmin, model, handleViewDetail]);
 
     const summary = useMemo(() => (
         <ListSummary
@@ -110,28 +112,35 @@ const TargetList: React.FC = () => {
             description={t('list.description')}
             standalone={false}
             searchBar={
-                <FilterBuilder
-                    fields={model.filterFields}
-                    filters={model.filters}
-                    onFiltersChange={model.handleFiltersChange}
-                    onRefresh={model.refetchTargets}
-                    onAdd={isAdmin ? model.handleAddTarget : undefined}
-                    addLabel={t('actions.addTarget')}
-                    loading={model.targetsLoading || model.targetsFetching}
-                    extra={summary}
-                    searchValue={model.globalSearch}
-                    onSearchChange={model.setGlobalSearch}
-                    searchPlaceholder={t('list.searchPlaceholder', { defaultValue: t('common:actions.search') })}
-                    columns={model.columnOptions}
-                    visibleColumns={model.visibleColumns}
-                    onVisibilityChange={model.setVisibleColumns}
-                    selection={{
-                        count: model.selectedTargetIds.length,
-                        actions: selectionActions,
-                        onClear: () => model.setSelectedTargetIds([]),
-                        label: t('filter.selected', { ns: 'common' })
-                    }}
-                />
+                <Flex vertical gap={8}>
+                    <QuickFilters
+                        t={t}
+                        activeFilter={model.quickFilter}
+                        onFilterChange={model.handleQuickFilterChange}
+                    />
+                    <FilterBuilder
+                        fields={model.filterFields}
+                        filters={model.filters}
+                        onFiltersChange={model.handleFiltersChange}
+                        onRefresh={model.refetchTargets}
+                        onAdd={isAdmin ? model.handleAddTarget : undefined}
+                        addLabel={t('actions.addTarget')}
+                        loading={model.targetsLoading || model.targetsFetching}
+                        extra={summary}
+                        searchValue={model.globalSearch}
+                        onSearchChange={model.setGlobalSearch}
+                        searchPlaceholder={t('list.searchPlaceholder', { defaultValue: t('common:actions.search') })}
+                        columns={model.columnOptions}
+                        visibleColumns={model.visibleColumns}
+                        onVisibilityChange={model.setVisibleColumns}
+                        selection={{
+                            count: model.selectedTargetIds.length,
+                            actions: selectionActions,
+                            onClear: () => model.setSelectedTargetIds([]),
+                            label: t('filter.selected', { ns: 'common' })
+                        }}
+                    />
+                </Flex>
             }
         >
             <DataView
@@ -149,7 +158,7 @@ const TargetList: React.FC = () => {
                     onSelectionChange={model.handleSelectionChange}
                     pagination={false}
                     onChange={model.handleTableChange}
-                    scroll={{ x: 1200 }}
+                    scroll={{ x: TABLE_SCROLL_X }}
                     locale={{ emptyText: t('noTargets') }}
                     onRow={(record) => ({
                         onDoubleClick: () => handleViewDetail(record),

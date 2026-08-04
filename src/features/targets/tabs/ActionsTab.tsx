@@ -12,6 +12,7 @@ import {
 import type { MgmtAction, PagedListMgmtAction } from '@/api/generated/model';
 import type { ColumnsType } from '@/types/rc-table';
 import dayjs from 'dayjs';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 import { useGetActionStatusList } from '@/api/generated/targets/targets';
 import { ActionStatusTimeline } from '@/components/common/ActionStatusTimeline';
 import { EnhancedTable } from '@/components/patterns';
@@ -117,35 +118,35 @@ const ActionsTab: React.FC<ActionsTabProps> = ({
             title: t('table.id'),
             dataIndex: 'id',
             key: 'id',
-            width: 80,
+            width: TABLE_COLUMN_WIDTH.id,
             render: (id: number) => <Text strong style={{ fontSize: 'var(--ant-font-size-sm)' }}>#{id}</Text>,
         },
         {
             title: t('table.status'),
             dataIndex: 'status',
             key: 'status',
-            width: 120,
+            width: TABLE_COLUMN_WIDTH.status,
             render: (status: string) => getStatusTag(status),
         },
         {
             title: t('table.type'),
             dataIndex: 'type',
             key: 'type',
-            width: 100,
+            width: TABLE_COLUMN_WIDTH.type,
             render: (type: string) => <Tag style={{ fontSize: 'var(--ant-font-size-sm)' }}>{getTypeLabel(type)}</Tag>,
         },
         {
             title: t('table.forceType'),
             dataIndex: 'forceType',
             key: 'forceType',
-            width: 100,
+            width: TABLE_COLUMN_WIDTH.type,
             render: (forceType: string) => getForceTypeTag(forceType),
         },
         {
             title: t('table.started'),
             dataIndex: 'createdAt',
             key: 'createdAt',
-            width: 130,
+            width: TABLE_COLUMN_WIDTH.dateTime,
             render: (value: number) => (
                 <Text style={{ fontSize: 'var(--ant-font-size-sm)' }}>
                     {value ? dayjs(value).format('YYYY-MM-DD HH:mm') : '-'}
@@ -156,7 +157,7 @@ const ActionsTab: React.FC<ActionsTabProps> = ({
             title: t('table.lastModified'),
             dataIndex: 'lastModifiedAt',
             key: 'lastModifiedAt',
-            width: 130,
+            width: TABLE_COLUMN_WIDTH.dateTime,
             render: (value: number) => (
                 <Text style={{ fontSize: 'var(--ant-font-size-sm)' }}>
                     {value ? dayjs(value).format('YYYY-MM-DD HH:mm') : '-'}
@@ -166,7 +167,7 @@ const ActionsTab: React.FC<ActionsTabProps> = ({
         {
             title: t('table.actions'),
             key: 'actions',
-            width: 100,
+            width: TABLE_COLUMN_WIDTH.actionsWide,
             fixed: 'right',
             render: (_, record: MgmtAction) => {
                 const isActive = record.status === 'running' || record.status === 'pending';
@@ -242,7 +243,7 @@ const ActionsTab: React.FC<ActionsTabProps> = ({
                 dataSource={data.content}
                 rowKey="id"
                 pagination={false}
-                scroll={{ x: 800 }}
+                scroll={{ x: TABLE_SCROLL_X }}
             />
             <Modal
                 title={

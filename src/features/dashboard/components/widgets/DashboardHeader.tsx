@@ -41,15 +41,10 @@ const shimmerAnimation = keyframes`
 const EnterpriseHeader = styled.div`
     position: relative;
     padding: ${SPACING[4]} ${SPACING[6]};
-    border-radius: 16px;
-    background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.9) 0%,
-        rgba(248, 250, 252, 0.95) 100%
-    );
-    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: 8px;
+    background: var(--ant-color-bg-container);
+    border: 1px solid var(--ant-color-border);
     box-shadow: ${SHADOWS.md};
-    backdrop-filter: blur(20px);
     margin-bottom: 0;
     transition: ${TRANSITIONS.default};
 
@@ -59,25 +54,21 @@ const EnterpriseHeader = styled.div`
         top: 0;
         left: 0;
         right: 0;
-        height: 4px;
-        background: ${DASHBOARD_COLORS.gradients.primary};
-        border-radius: 16px 16px 0 0;
+        height: 3px;
+        background: var(--ant-color-primary);
+        border-radius: 8px 8px 0 0;
     }
 
     [data-theme='dark'] &,
     .dark-mode & {
-        background: linear-gradient(
-            135deg,
-            rgba(17, 24, 39, 0.95) 0%,
-            rgba(31, 41, 55, 0.9) 100%
-        );
-        border-color: rgba(75, 85, 99, 0.3);
+        background: var(--ant-color-bg-container);
+        border-color: var(--ant-color-border);
         box-shadow: ${SHADOWS.lg};
     }
 
     ${MEDIA_QUERIES.maxMd} {
         padding: ${SPACING[3]} ${SPACING[4]};
-        border-radius: 12px;
+        border-radius: 8px;
     }
 `;
 
@@ -109,10 +100,7 @@ const EnterpriseTitle = styled(Title)`
         color: var(--ant-color-text);
         font-family: ${TYPOGRAPHY.fontFamily.display};
 
-        background: ${DASHBOARD_COLORS.gradients.primary};
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
+        color: var(--ant-color-text);
     }
 
     ${MEDIA_QUERIES.maxMd} {
@@ -143,7 +131,7 @@ const LiveBadge = styled.div<{ $active: boolean }>`
     align-items: center;
     gap: ${SPACING[2]};
     padding: ${SPACING[2]} ${SPACING[3]};
-    border-radius: 20px;
+    border-radius: 999px;
     background: ${props => props.$active
         ? 'rgba(16, 185, 129, 0.1)'
         : 'rgba(107, 114, 128, 0.1)'
@@ -193,7 +181,7 @@ const StatCard = styled.button<{ $tone?: 'neutral' | 'good' | 'warn' | 'info' | 
     all: unset;
     position: relative;
     padding: ${SPACING[3]} ${SPACING[4]};
-    border-radius: 12px;
+    border-radius: 8px;
     background: var(--ant-color-bg-container);
     border: 1px solid var(--ant-color-border);
     cursor: pointer;
@@ -226,7 +214,6 @@ const StatCard = styled.button<{ $tone?: 'neutral' | 'good' | 'warn' | 'info' | 
     }
 
     &:hover {
-        transform: translateY(-2px);
         box-shadow: ${SHADOWS.md};
         border-color: var(--ant-color-primary-border);
 
@@ -332,7 +319,6 @@ const ActionButton = styled(Button)`
     transition: ${TRANSITIONS.default};
 
     &:hover {
-        transform: translateY(-1px);
         box-shadow: ${SHADOWS.sm};
     }
 
@@ -401,7 +387,7 @@ export const DashboardHeader = React.memo<DashboardHeaderProps>(({
     }, []);
 
     return (
-        <EnterpriseHeader role="banner" aria-label="Dashboard header">
+        <EnterpriseHeader role="banner" aria-label={t('accessibility.header')}>
             <HeaderTopRow>
                 <TitleSection>
                     <EnterpriseTitle level={2}>
@@ -425,7 +411,7 @@ export const DashboardHeader = React.memo<DashboardHeaderProps>(({
                             placement="bottomRight"
                         >
                             <Flex align="center" gap={4}>
-                                <span>{t('quick.stats', 'Stats')}</span>
+                                <span>{t('quick.stats')}</span>
                                 <DownOutlined style={{ fontSize: '10px' }} />
                             </Flex>
                         </Dropdown>
@@ -433,14 +419,14 @@ export const DashboardHeader = React.memo<DashboardHeaderProps>(({
 
                     <MetaInfo>
                         {onRefresh && (
-                            <Tooltip title={t('refresh', 'Manual refresh')}>
+                            <Tooltip title={t('accessibility.manualRefresh')}>
                                 <ActionButton
                                     type="text"
                                     icon={<ReloadOutlined spin={isLoading} />}
                                     onClick={onRefresh}
                                     loading={isLoading}
                                     size="small"
-                                    aria-label="Manual refresh dashboard data"
+                                    aria-label={t('accessibility.manualRefresh')}
                                 />
                             </Tooltip>
                         )}
@@ -465,7 +451,7 @@ export const DashboardHeader = React.memo<DashboardHeaderProps>(({
                                     icon={isFullscreen ? <FullscreenExitOutlined /> : <FullscreenOutlined />}
                                     onClick={onFullscreenToggle}
                                     size="small"
-                                    aria-label={isFullscreen ? 'Exit fullscreen mode' : 'Enter fullscreen mode'}
+                                    aria-label={isFullscreen ? t('exitFullscreen') : t('enterFullscreen')}
                                 />
                             </Tooltip>
                         )}
@@ -477,7 +463,7 @@ export const DashboardHeader = React.memo<DashboardHeaderProps>(({
                                     icon={<SettingOutlined />}
                                     onClick={onSettingsClick}
                                     size="small"
-                                    aria-label="Open dashboard settings"
+                                    aria-label={t('accessibility.openSettings')}
                                 />
                             </Tooltip>
                         )}
@@ -486,7 +472,7 @@ export const DashboardHeader = React.memo<DashboardHeaderProps>(({
             </HeaderTopRow>
 
             {stats.length > 0 && (
-                <QuickStatsGrid role="region" aria-label="Quick statistics">
+                <QuickStatsGrid role="region" aria-label={t('accessibility.quickStats')}>
                     {stats.map((stat) => (
                         <StatCard
                             key={stat.key}

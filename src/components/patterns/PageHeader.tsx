@@ -7,11 +7,11 @@ const HeaderContainer = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  padding: 4px 0 12px;
+  padding: 2px 0 8px;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 12px;
   border-bottom: 1px solid var(--border-color);
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 `;
 
 const TitleSection = styled.div`
@@ -30,9 +30,9 @@ const TitleRow = styled.div`
 const HeaderTitle = styled(Title)`
     && {
         margin: 0;
-        font-size: 24px !important;
+        font-size: var(--font-size-2xl) !important;
         font-weight: 600;
-        letter-spacing: -0.02em;
+        letter-spacing: 0;
         color: var(--text-main);
     }
 `;
@@ -47,7 +47,7 @@ const BackButton = styled(Button)`
 
 const SubtitleText = styled(Text)`
     && {
-        font-size: 13px;
+        font-size: var(--font-size-sm);
         font-weight: 400;
         color: var(--ant-color-text-secondary);
     }
@@ -56,7 +56,9 @@ const SubtitleText = styled(Text)`
 const Description = styled(Text)`
     && {
         margin-left: 0;
-        font-size: var(--ant-font-size);
+        font-size: var(--font-size-base);
+        font-weight: 400;
+        line-height: var(--line-height-normal);
         max-width: 800px;
     }
 `;

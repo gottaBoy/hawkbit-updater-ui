@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import type { ErrorInfo, ReactNode } from 'react';
 import styled from 'styled-components';
 import { Button, Result, Space, Typography } from 'antd';
+import i18n from '@/i18n';
 import { 
     ReloadOutlined, 
     BugOutlined, 
@@ -161,25 +162,25 @@ ${errorInfo?.componentStack || 'No component stack available'}
     };
 
     getErrorMessage(error: Error | null): string {
-        if (!error) return 'An unknown error occurred';
+        if (!error) return i18n.t('common:errorBoundary.unknownError');
 
         if (error.message.includes('NETWORK')) {
-            return 'Network connection error. Please check your internet connection and try again.';
+            return i18n.t('common:errorBoundary.networkError');
         }
 
         if (error.message.includes('TIMEOUT')) {
-            return 'The request timed out. The server might be slow or unavailable.';
+            return i18n.t('common:errorBoundary.timeoutError');
         }
 
         if (error.message.includes('UNAUTHORIZED') || error.message.includes('401')) {
-            return 'Your session has expired. Please log in again.';
+            return i18n.t('common:errorBoundary.sessionExpired');
         }
 
         if (error.message.includes('FORBIDDEN') || error.message.includes('403')) {
-            return 'You do not have permission to access this resource.';
+            return i18n.t('common:errorBoundary.forbidden');
         }
 
-        return error.message || 'An unexpected error occurred';
+        return error.message || i18n.t('common:errorBoundary.unexpectedError');
     }
 
     render(): ReactNode {
@@ -199,7 +200,7 @@ ${errorInfo?.componentStack || 'No component stack available'}
                         </ErrorIcon>
                         
                         <ErrorTitle>
-                            {widgetName ? `${widgetName} Error` : 'Something went wrong'}
+                            {widgetName ? `${widgetName} ${i18n.t('common:errorBoundary.widgetError')}` : i18n.t('common:errors.somethingWentWrong')}
                         </ErrorTitle>
 
                         <ErrorMessage>
@@ -213,7 +214,7 @@ ${errorInfo?.componentStack || 'No component stack available'}
                                 onClick={this.handleReset}
                                 size="large"
                             >
-                                Try Again
+                                {i18n.t('common:errorBoundary.tryAgain')}
                             </Button>
 
                             <Button
@@ -221,7 +222,7 @@ ${errorInfo?.componentStack || 'No component stack available'}
                                 onClick={this.handleGoHome}
                                 size="large"
                             >
-                                Go Home
+                                {i18n.t('common:errorBoundary.goHome')}
                             </Button>
 
                             <Button
@@ -229,21 +230,21 @@ ${errorInfo?.componentStack || 'No component stack available'}
                                 onClick={this.handleReportIssue}
                                 size="large"
                             >
-                                Report Issue
+                                {i18n.t('common:errorBoundary.reportIssue')}
                             </Button>
                         </Space>
 
                         {process.env.NODE_ENV === 'development' && (
                             <ErrorDetailsToggle>
-                                <summary>Error Details (Development Only)</summary>
+                                <summary>{i18n.t('common:errorBoundary.developmentDetails')}</summary>
                                 <div>
-                                    <Text strong>Error Message:</Text>
+                                    <Text strong>{i18n.t('common:errorBoundary.errorMessage')}</Text>
                                     <ErrorStack>{error.message}</ErrorStack>
 
                                     {error.stack && (
                                         <>
                                             <Text strong style={{ marginTop: SPACING[3], display: 'block' }}>
-                                                Stack Trace:
+                                                {i18n.t('common:errorBoundary.stackTrace')}
                                             </Text>
                                             <ErrorStack>{error.stack}</ErrorStack>
                                         </>
@@ -252,7 +253,7 @@ ${errorInfo?.componentStack || 'No component stack available'}
                                     {errorInfo?.componentStack && (
                                         <>
                                             <Text strong style={{ marginTop: SPACING[3], display: 'block' }}>
-                                                Component Stack:
+                                                {i18n.t('common:errorBoundary.componentStack')}
                                             </Text>
                                             <ErrorStack>{errorInfo.componentStack}</ErrorStack>
                                         </>

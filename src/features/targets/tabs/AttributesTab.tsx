@@ -3,6 +3,7 @@ import { Table, Typography, Skeleton, Empty, Tag } from 'antd';
 import type { TableProps } from 'antd';
 import type { MgmtTargetAttributes } from '@/api/generated/model';
 import { useTranslation } from 'react-i18next';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 
 const { Text } = Typography;
 
@@ -58,12 +59,14 @@ const AttributesTab: React.FC<AttributesTabProps> = ({ data, loading }) => {
             title: t('attributes.key'),
             dataIndex: 'key',
             key: 'key',
+            width: TABLE_COLUMN_WIDTH.longName,
             render: (text: string) => <Text code>{text}</Text>,
         },
         {
             title: t('attributes.value'),
             dataIndex: 'value',
             key: 'value',
+            width: TABLE_COLUMN_WIDTH.description,
             render: (text: string) => (
                 <Text copyable style={{ wordBreak: 'break-all', fontFamily: 'var(--font-mono)' }}>
                     {text}
@@ -74,7 +77,7 @@ const AttributesTab: React.FC<AttributesTabProps> = ({ data, loading }) => {
             title: t('attributes.category'),
             dataIndex: 'category',
             key: 'category',
-            width: 150,
+            width: TABLE_COLUMN_WIDTH.vendor,
             render: (category: string) =>
                 category ? <Tag color="blue">{category}</Tag> : '-',
         },
@@ -87,6 +90,7 @@ const AttributesTab: React.FC<AttributesTabProps> = ({ data, loading }) => {
             rowKey="key"
             pagination={rows.length > 10 ? { pageSize: 10 } : false}
             size="middle"
+            scroll={{ x: TABLE_SCROLL_X }}
         />
     );
 };

@@ -60,7 +60,7 @@ const ApprovalPolicyCard: React.FC<{ isEditMode: boolean }> = ({ isEditMode }) =
                     <Input
                         value={rule.condition.tag}
                         onChange={(e) => updateRule(rule.id, { ...rule.condition, tag: e.target.value })}
-                        placeholder="Tag name"
+                        placeholder={t('placeholders.tagName')}
                         style={{ width: 150 }}
                     />
                 );
@@ -69,7 +69,7 @@ const ApprovalPolicyCard: React.FC<{ isEditMode: boolean }> = ({ isEditMode }) =
                     <Input
                         value={rule.condition.targetType}
                         onChange={(e) => updateRule(rule.id, { ...rule.condition, targetType: e.target.value })}
-                        placeholder="Target type"
+                        placeholder={t('placeholders.targetType')}
                         style={{ width: 150 }}
                     />
                 );
@@ -107,7 +107,7 @@ const ApprovalPolicyCard: React.FC<{ isEditMode: boolean }> = ({ isEditMode }) =
                     <Flex vertical gap={0}>
                         <span>{t('approvalPolicy.title', 'Approval Policies')}</span>
                         <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)', fontWeight: 400 }}>
-                            {rules.filter(r => r.enabled).length} {t('common:active', 'active')}
+                            {rules.filter(r => r.enabled).length} {t('approvalPolicy.active')}
                         </Text>
                     </Flex>
                     <Tooltip title={t('approvalPolicy.desc', 'Conditional approval rules for rollouts')}>

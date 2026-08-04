@@ -7,6 +7,7 @@ import { useGetSoftwareModules } from '@/api/generated/software-modules/software
 import { useGetTypes as useGetSoftwareModuleTypes } from '@/api/generated/software-module-types/software-module-types';
 import type { MgmtDistributionSetRequestBodyPost } from '@/api/generated/model';
 import { SearchOutlined } from '@ant-design/icons';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 
 const { Title, Text } = Typography;
 
@@ -102,17 +103,22 @@ const AdvancedDSBuilderModal: React.FC<AdvancedDSBuilderModalProps> = ({
             title: t('list.columns.name'),
             dataIndex: 'name',
             key: 'name',
+            width: TABLE_COLUMN_WIDTH.name,
+            ellipsis: true,
         },
         {
             title: t('list.columns.version'),
             dataIndex: 'version',
             key: 'version',
+            width: TABLE_COLUMN_WIDTH.version,
             render: (v: string) => <Tag color="blue">{v}</Tag>
         },
         {
             title: t('list.columns.type'),
             dataIndex: 'typeName',
             key: 'typeName',
+            width: TABLE_COLUMN_WIDTH.type,
+            ellipsis: true,
             render: (v: string) => <Tag color="cyan">{v}</Tag>
         }
     ];
@@ -210,7 +216,7 @@ const AdvancedDSBuilderModal: React.FC<AdvancedDSBuilderModalProps> = ({
                             size="small"
                             pagination={{ pageSize: 5 }}
                             loading={isModulesLoading}
-                            scroll={{ y: 240 }}
+                            scroll={{ x: TABLE_SCROLL_X, y: 240 }}
                         />
 
                         {selectedModules.length > 0 && (

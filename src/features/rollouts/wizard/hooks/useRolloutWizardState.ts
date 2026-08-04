@@ -58,6 +58,8 @@ export const useRolloutWizardState = () => {
         return undefined;
     }, [builderState, filterMode]);
 
+    const targetFilterQuery = useMemo(() => buildTargetFilter(builderState), [builderState]);
+
     const dsQuery = useMemo(() => {
         const clauses: string[] = [];
         if (dsSearchValue) {
@@ -98,26 +100,17 @@ export const useRolloutWizardState = () => {
     const { data: targetTypesData, isLoading: targetTypesLoading } = useGetTargetTypes({ limit: 200 });
 
     // 与创建 Rollout 提交体中的 targetFilterQuery 保持一致（原先 controllerId==* 时传 undefined，预览与后端计数不一致）
-    const { data: targetsData, isLoading: isLoadingTargets, refetch: refetchTargets } = useGetTargets(
+    const { data: targetsData, isLoading: isLoadingTargets, isFetching: isFetchingTargets } = useGetTargets(
         {
-            q: formData.targetFilterQuery?.trim() || undefined,
+            q: targetFilterQuery || undefined,
             limit: 100,
         },
         {
             query: {
-                enabled: false,
+                enabled: Boolean(targetFilterQuery),
             },
         }
     );
-
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            if (formData.targetFilterQuery || builderState.allTargets) {
-                refetchTargets();
-            }
-        }, 600);
-        return () => clearTimeout(timer);
-    }, [formData.targetFilterQuery, builderState.allTargets, refetchTargets]);
 
     return {
         currentStep,
@@ -149,7 +142,6 @@ export const useRolloutWizardState = () => {
         targetTypesData,
         targetTypesLoading,
         targetsData,
-        isLoadingTargets,
-        refetchTargets,
+        isLoadingTargets: isLoadingTargets || isFetchingTargets,
     };
 };

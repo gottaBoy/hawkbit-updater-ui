@@ -10,6 +10,7 @@ import {
     SyncOutlined,
     CheckCircleOutlined,
     DisconnectOutlined,
+    WifiOutlined,
 } from '@ant-design/icons';
 import styled from 'styled-components';
 
@@ -25,7 +26,7 @@ const QuickFilterWrapper = styled(Space)`
     }
 `;
 
-export type QuickFilterType = 'error' | 'offline' | 'pending' | 'inSync' | 'all';
+export type QuickFilterType = 'online' | 'error' | 'offline' | 'pending' | 'inSync' | 'all';
 
 interface QuickFiltersProps {
     t: (key: string, options?: Record<string, unknown>) => string;
@@ -56,6 +57,17 @@ export const QuickFilters: React.FC<QuickFiltersProps> = ({
                     onClick={() => onFilterChange('all')}
                 >
                     {t('common:actions.all', { defaultValue: 'All' })}
+                </Button>
+            </Tooltip>
+
+            <Tooltip title={t('status.onlineOnly', { defaultValue: 'Show online targets only' })}>
+                <Button
+                    size="small"
+                    className={activeFilter === 'online' ? 'active' : ''}
+                    icon={<WifiOutlined />}
+                    onClick={() => handleClick('online')}
+                >
+                    {t('status.online')}
                 </Button>
             </Tooltip>
 

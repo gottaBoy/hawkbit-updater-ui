@@ -23,6 +23,7 @@ import { TargetTypeCell } from '../components/TargetTypeCell';
 import { InstalledModulesCell } from '../components/InstalledModulesCell';
 import { StatusIndicator } from '../components/StatusIndicator';
 import { Highlighter } from '@/components/common/Highlighter';
+import { TABLE_COLUMN_WIDTH } from '@/constants/table';
 
 const { Text } = Typography;
 
@@ -85,20 +86,23 @@ export const getTargetColumns = ({
             dataIndex: 'name',
             key: 'name',
             sorter: true,
-            width: 220,
-            render: (_: string, record) => (
-                <Tooltip title={record.description || undefined}>
-                    <Text strong ellipsis style={{ maxWidth: 200, fontSize: 'var(--ant-font-size-sm)', fontFamily: 'var(--font-mono)' }}>
-                        <Highlighter text={record.name || record.controllerId} search={searchTerm} />
+            width: TABLE_COLUMN_WIDTH.name,
+            render: (_: string, record) => {
+                const displayName = record.name || record.controllerId;
+                return (
+                <Tooltip title={displayName} placement="topLeft">
+                    <Text strong ellipsis style={{ width: '100%', fontSize: 'var(--ant-font-size-sm)', fontFamily: 'var(--font-mono)' }}>
+                        <Highlighter text={displayName} search={searchTerm} />
                     </Text>
                 </Tooltip>
-            ),
+                );
+            },
         },
         {
             title: t('table.ipAddress'),
             dataIndex: 'ipAddress',
             key: 'ipAddress',
-            width: 130,
+            width: TABLE_COLUMN_WIDTH.ipAddress,
             render: (ipAddress: string | undefined) => (
                 <Text style={{ fontSize: 'var(--ant-font-size-sm)', fontFamily: 'var(--font-mono)' }}>
                     <Highlighter text={ipAddress} search={searchTerm} />
@@ -109,7 +113,7 @@ export const getTargetColumns = ({
             title: t('table.targetType'),
             dataIndex: 'targetTypeName',
             key: 'targetType',
-            width: 140,
+            width: TABLE_COLUMN_WIDTH.type,
             render: (_, record) => {
                 const typeColour = availableTypes?.find(tp => tp.id === record.targetType)?.colour;
                 return (
@@ -125,7 +129,7 @@ export const getTargetColumns = ({
         {
             title: t('table.tags'),
             key: 'tags',
-            width: 180,
+            width: TABLE_COLUMN_WIDTH.tags,
             render: (_, record) => (
                 <TargetTagsCell
                     controllerId={record.controllerId!}
@@ -136,7 +140,7 @@ export const getTargetColumns = ({
         {
             title: t('table.status'),
             key: 'status',
-            width: 100,
+            width: TABLE_COLUMN_WIDTH.status,
             render: (_, record) => (
                 <StatusIndicator
                     isOnline={isTargetOnline(record)}
@@ -149,19 +153,21 @@ export const getTargetColumns = ({
             title: t('table.updateStatus'),
             dataIndex: 'updateStatus',
             key: 'updateStatus',
-            width: 110,
+            width: TABLE_COLUMN_WIDTH.type,
             render: (status: string) => getUpdateStatusTag(status, t),
         },
         {
             title: t('table.installedDS'),
             key: 'installedDS',
-            width: 180,
+            width: TABLE_COLUMN_WIDTH.longName,
             render: (_, record) => {
                 const dsInfo = getInstalledDsInfo(record);
                 return dsInfo ? (
-                    <Space direction="vertical" size={0}>
+                    <Space direction="vertical" size={0} style={{ width: '100%', minWidth: 0 }}>
                         <Link to={`/distributions/sets/${dsInfo.id}`}>
-                            <Text strong style={{ fontSize: 'var(--ant-font-size-sm)' }}>{dsInfo.label}</Text>
+                            <Tooltip title={dsInfo.label} placement="topLeft">
+                                <Text strong ellipsis style={{ width: '100%', fontSize: 'var(--ant-font-size-sm)' }}>{dsInfo.label}</Text>
+                            </Tooltip>
                         </Link>
                         <InstalledModulesCell distributionSetId={Number(dsInfo.id)} />
                     </Space>
@@ -175,7 +181,7 @@ export const getTargetColumns = ({
             dataIndex: 'lastControllerRequestAt',
             key: 'lastControllerRequestAt',
             sorter: true,
-            width: 150,
+            width: TABLE_COLUMN_WIDTH.dateTime,
             render: (value: number | undefined) =>
                 value ? (
                     <Text style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--ant-font-size-sm)' }}>{dayjs(value).format('YYYY-MM-DD HH:mm')}</Text>
@@ -187,7 +193,7 @@ export const getTargetColumns = ({
             title: t('table.autoConfirm'),
             dataIndex: 'autoConfirmActive',
             key: 'autoConfirmActive',
-            width: 100,
+            width: TABLE_COLUMN_WIDTH.status,
             render: (value: boolean | undefined) =>
                 value ? (
                     <Tag color="green">{t('autoConfirm.enabled')}</Tag>
@@ -200,7 +206,7 @@ export const getTargetColumns = ({
             dataIndex: 'lastModifiedAt',
             key: 'lastModifiedAt',
             sorter: true,
-            width: 150,
+            width: TABLE_COLUMN_WIDTH.dateTime,
             render: (value: number | undefined) =>
                 value ? (
                     <Text style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--ant-font-size-sm)' }}>{dayjs(value).format('YYYY-MM-DD HH:mm')}</Text>
@@ -213,7 +219,7 @@ export const getTargetColumns = ({
             dataIndex: 'createdAt',
             key: 'createdAt',
             sorter: true,
-            width: 150,
+            width: TABLE_COLUMN_WIDTH.dateTime,
             render: (value: number | undefined) =>
                 value ? (
                     <Text style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--ant-font-size-sm)' }}>{dayjs(value).format('YYYY-MM-DD HH:mm')}</Text>
@@ -225,7 +231,7 @@ export const getTargetColumns = ({
             title: t('overview.securityToken'),
             dataIndex: 'securityToken',
             key: 'securityToken',
-            width: 120,
+            width: TABLE_COLUMN_WIDTH.token,
             render: (token: string | undefined) =>
                 token && isAdmin && onCopySecurityToken ? (
                     <Tooltip title={token}>
@@ -246,15 +252,17 @@ export const getTargetColumns = ({
             title: t('overview.address'),
             dataIndex: 'address',
             key: 'address',
-            width: 200,
+            width: TABLE_COLUMN_WIDTH.address,
             render: (address: string | undefined) => (
-                <Text style={{ fontSize: 'var(--ant-font-size-sm)' }}>{address || '-'}</Text>
+                <Tooltip title={address || undefined} placement="topLeft">
+                    <Text ellipsis style={{ width: '100%', fontSize: 'var(--ant-font-size-sm)' }}>{address || '-'}</Text>
+                </Tooltip>
             ),
         },
         {
             title: '',
             key: 'actions',
-            width: 80,
+            width: TABLE_COLUMN_WIDTH.actions,
             fixed: 'right',
             render: (_, record) => (
                 <Space

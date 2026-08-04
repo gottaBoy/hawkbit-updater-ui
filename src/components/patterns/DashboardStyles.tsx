@@ -41,7 +41,7 @@ export const DashboardSurface = styled.div`
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
     min-height: 100%;
     flex: 1;
     isolation: isolate;
@@ -50,17 +50,16 @@ export const DashboardSurface = styled.div`
     .ant-card {
         border: 1px solid var(--ant-color-border);
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
-        border-radius: 16px;
+        border-radius: 8px;
         display: flex;
         flex-direction: column;
         min-height: 0;
-        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
         overflow: hidden;
     }
 
     .ant-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.08), 0 4px 10px -5px rgba(0, 0, 0, 0.04);
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
         border-color: var(--ant-color-primary-border-hover);
     }
 
@@ -82,14 +81,13 @@ export const DashboardSurface = styled.div`
 
     [data-theme='dark'] & .ant-card,
     .dark-mode & .ant-card {
-        background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
-        border-color: rgba(255, 255, 255, 0.06);
-        backdrop-filter: blur(10px);
+        background: var(--ant-color-bg-container);
+        border-color: var(--ant-color-border);
     }
 
     [data-theme='dark'] & .ant-card:hover,
     .dark-mode & .ant-card:hover {
-        box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.4), 0 8px 20px -10px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
         border-color: var(--ant-color-primary-border);
     }
 
@@ -115,8 +113,8 @@ export const DashboardSurface = styled.div`
 `;
 
 export const DashboardScrollContent = styled(BaseScrollContent)`
-    gap: 24px;
-    padding: 8px 12px 24px;
+    gap: 16px;
+    padding: 0 0 16px;
 `;
 
 // Dashboard Specific Layouts

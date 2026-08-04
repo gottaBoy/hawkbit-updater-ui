@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import type { MgmtTag } from '@/api/generated/model';
 import styled, { css } from 'styled-components';
 import { PageHeader, PageLayout } from '@/components/patterns';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 
 const { Text } = Typography;
 
@@ -128,16 +129,20 @@ const DistributionBulkAssign: React.FC = () => {
             title: t('list.columns.name'),
             dataIndex: 'name',
             key: 'name',
+            width: TABLE_COLUMN_WIDTH.name,
+            ellipsis: true,
         },
         {
             title: t('list.columns.version'),
             dataIndex: 'version',
             key: 'version',
+            width: TABLE_COLUMN_WIDTH.version,
         },
         {
             title: t('list.columns.type'),
             dataIndex: 'typeName',
             key: 'typeName',
+            width: TABLE_COLUMN_WIDTH.type,
         }
     ];
 
@@ -171,6 +176,7 @@ const DistributionBulkAssign: React.FC = () => {
                         pagination={{ pageSize: 10 }}
                         loading={dsLoading}
                         size="small"
+                        scroll={{ x: TABLE_SCROLL_X }}
                     />
                 </Card>
 

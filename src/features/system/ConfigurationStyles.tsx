@@ -145,7 +145,9 @@ export const ConfigGroupsContainer = styled.div`
     grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
     gap: 20px;
     flex: 1;
+    min-width: 0;
     overflow-y: auto;
+    overflow-x: hidden;
     padding-bottom: 16px;
     align-content: flex-start;
     
@@ -165,6 +167,7 @@ export const ConfigGroupCard = styled(Card) <{ $themeKey?: GroupThemeKey; $delay
     animation-fill-mode: both;
     position: relative;
     overflow: visible;
+    min-width: 0;
     transition: all 0.2s ease;
     display: flex;
     flex-direction: column;
@@ -237,6 +240,13 @@ export const ConfigItemRow = styled.div<{ $delay?: number }>`
     &:hover {
         background: var(--ant-color-fill-tertiary);
     }
+
+    @media (max-width: 600px) {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px 12px;
+    }
 `;
 
 // Config Item Label Section
@@ -256,7 +266,10 @@ export const ConfigKeyText = styled.span`
     padding: 2px 8px;
     border-radius: 4px;
     display: inline-block;
-    max-width: fit-content;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 `;
 
 export const ConfigDescText = styled.span`
@@ -273,6 +286,30 @@ export const ConfigItemValue = styled.div`
     margin-left: 16px;
     min-width: 160px;
     justify-content: flex-end;
+
+    @media (max-width: 600px) {
+        width: 100%;
+        min-width: 0;
+        margin-left: 0;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+
+        .ant-input,
+        .ant-input-affix-wrapper,
+        .ant-input-number,
+        .ant-picker,
+        .ant-select,
+        .ant-select-selector {
+            max-width: 100%;
+        }
+
+        .ant-input-affix-wrapper,
+        .ant-input-number,
+        .ant-picker,
+        .ant-select {
+            width: 100% !important;
+        }
+    }
 `;
 
 // Status Tag for Boolean Values

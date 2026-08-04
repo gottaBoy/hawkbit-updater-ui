@@ -98,6 +98,7 @@
         "deploymentRate": "Deployment Rate",
         "deploymentRateDesc": "Target completion rate",
         "targets": "targets",
+        "actions": "actions",
         "rolloutStatus": "Rollout Status",
         "totalRollouts": "Total {{count}} rollouts",
         "actionStatus": "Action Status (24h)",
@@ -158,7 +159,8 @@
         "title": "Recent Device Activity"
     },
     "deviceGrid": {
-        "title": "Device Status"
+        "title": "Device Status",
+        "empty": "No devices"
     },
     "activeUpdates": {
         "title": "Active Updates",
@@ -270,10 +272,12 @@
         "online": "Online",
         "activeActions": "Active Actions",
         "pendingApprovals": "Pending Approvals",
-        "activeRollouts": "Active Rollouts"
+        "activeRollouts": "Active Rollouts",
+        "stats": "Quick statistics"
     },
     "ticker": {
         "title": "Live Feed",
+        "events": "events",
         "empty": "No high-priority events in the last 24h",
         "type": {
             "action": "Action",
@@ -282,6 +286,28 @@
             "alert": "Alert",
             "info": "Info"
         }
+    },
+    "delayWidget": {
+        "title": "Target Request Delay",
+        "subtitle": "Time since last poll",
+        "average": "Average Delay",
+        "longestDelays": "Longest Delays",
+        "top": "Top {{count}}"
+    },
+    "accessibility": {
+        "header": "Dashboard header",
+        "manualRefresh": "Manual refresh dashboard data",
+        "openSettings": "Open dashboard settings",
+        "quickStats": "Quick statistics",
+        "healthSummary": "System health summary",
+        "deviceAvailability": "Percentage of devices currently online and responsive",
+        "deploymentProgress": "Percentage of targets with completed deployments",
+        "errorRate": "Percentage of actions that failed in the last hour",
+        "securityCoverage": "Percentage of devices with security tokens enabled",
+        "kpiSection": "Key performance indicators",
+        "operationsSection": "Active operations",
+        "trendsSection": "Trends and analytics",
+        "signalsSection": "Signals and alerts"
     },
     "version": {
         "fragmentationTitle": "Fragmentation Index",
@@ -301,8 +327,10 @@
         "errorRate": "Action error rate",
         "pendingActions": "Pending actions",
         "activeRollouts": "Active rollouts",
+        "securityCoverage": "Security coverage",
         "attention": "Needs attention",
-        "stable": "Stable"
+        "stable": "Stable",
+        "critical": "Critical"
     },
     "health": {
         "title": "Health Summary",

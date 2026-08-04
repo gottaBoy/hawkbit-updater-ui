@@ -9,6 +9,7 @@ import {
 } from '@/api/generated/distribution-set-tags/distribution-set-tags';
 import type { MgmtTag } from '@/api/generated/model';
 import { useAuthStore } from '@/stores/useAuthStore';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 
 interface SetTagsTabProps {
     distributionSetId: number;
@@ -134,6 +135,7 @@ const SetTagsTab: React.FC<SetTagsTabProps> = ({
             title: t('tagsTab.columns.name'),
             dataIndex: 'name',
             key: 'name',
+            width: TABLE_COLUMN_WIDTH.name,
             render: (text: string, record: MgmtTag) => (
                 <Tag color={record.colour || 'blue'}>{text}</Tag>
             ),
@@ -142,6 +144,8 @@ const SetTagsTab: React.FC<SetTagsTabProps> = ({
             title: t('tagsTab.columns.description'),
             dataIndex: 'description',
             key: 'description',
+            width: TABLE_COLUMN_WIDTH.description,
+            ellipsis: true,
         },
     ];
 
@@ -202,6 +206,7 @@ const SetTagsTab: React.FC<SetTagsTabProps> = ({
                     loading={isTagsLoading}
                     pagination={false}
                     size="small"
+                    scroll={{ x: TABLE_SCROLL_X }}
                     rowSelection={{
                         type: 'radio',
                         selectedRowKeys: selectedTagId ? [selectedTagId] : [],

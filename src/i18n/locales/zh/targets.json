@@ -4,6 +4,11 @@
         "title": "目标管理",
         "subtitle": "管理设备和更新"
     },
+    "menu": {
+        "list": "目标列表",
+        "tags": "目标标签",
+        "types": "目标类型"
+    },
     "list": {
         "title": "目标列表",
         "description": "搜索、筛选并管理物联网目标及其部署状态",
@@ -16,7 +21,12 @@
         "selectTags": "选择标签",
         "searchPlaceholder": "输入搜索关键词",
         "filterByTag": "按标签筛选",
-        "savedFilters": "保存的筛选器"
+        "savedFilters": "保存的筛选器",
+        "summary": {
+            "loaded": "已加载 {{loaded}} / {{total}}",
+            "filters": "{{count}} 个筛选器",
+            "updated": "更新于 {{time}}"
+        }
     },
     "quickFilters": "快速筛选",
     "manageFilters": "管理",
@@ -34,6 +44,7 @@
             "targetType": "目标类型"
         },
         "notFoundTitle": "未找到目标",
+        "notFound": "未找到目标",
         "notFoundDesc": "请求的目标不存在，或者您没有权限查看。",
         "backToTargets": "返回目标列表",
         "assignDS": "分配分发集"
@@ -105,7 +116,12 @@
         "deleteFailed": "删除目标失败。",
         "createFailed": "创建目标失败。",
         "targetExists": "具有此控制 ID 的目标已存在。",
-        "loadFailed": "加载目标失败。"
+        "loadFailed": "加载目标失败。",
+        "updateFailed": "更新目标失败。",
+        "conflict": "目标已被其他用户修改。",
+        "error": "更新目标失败。",
+        "autoConfirmActivated": "自动确认已启用。",
+        "autoConfirmDeactivated": "自动确认已停用。"
     },
     "assign": {
         "title": "分配分发集",
@@ -117,11 +133,11 @@
         "noSearchResults": "未找到匹配的分发集。",
         "noDistributionSets": "没有可用的分发集。",
         "assignType": "分配类型",
-        "soft": "软分配 (Soft)",
+        "soft": "软分配",
         "softDesc": "设备将在方便时更新。",
-        "forced": "强制分配 (Forced)",
+        "forced": "强制分配",
         "forcedDesc": "设备将立即更新。",
-        "timeforced": "定时强制 (Time Forced)",
+        "timeforced": "定时强制",
         "timeforcedDesc": "设备将在预定时间强制更新。",
         "downloadOnly": "仅下载",
         "downloadOnlyDesc": "仅下载，不安装。",
@@ -138,8 +154,8 @@
         "forcetimePlaceholder": "选择日期和时间",
         "maintenanceWindowLabel": "维护窗口",
         "maintenanceWindowTooltip": "可选。定义允许更新的循环时间窗口。在此窗口之外，设备将不处理更新。",
-        "maintenanceSchedule": "维护计划 (Cron)",
-        "maintenanceScheduleTooltip": "定义维护窗口开始时间的Cron表达式。例如：'0 15 10 * * ?' 表示每天上午10:15。",
+        "maintenanceSchedule": "维护计划（Cron）",
+        "maintenanceScheduleTooltip": "定义维护窗口开始时间的 Cron 表达式。例如：‘0 15 10 * * ?’表示每天上午 10:15。",
         "maintenanceSchedulePlaceholder": "0 15 10 * * ?",
         "maintenanceDuration": "维护持续时间",
         "maintenanceDurationTooltip": "维护窗口保持打开的时长。格式：HH:mm:ss。例如：'02:00:00' 表示2小时。",
@@ -157,7 +173,10 @@
         "activate": "激活自动确认",
         "deactivate": "停用自动确认",
         "activatedSuccess": "自动确认已激活。",
-        "deactivatedSuccess": "自动确认已停用。"
+        "deactivatedSuccess": "自动确认已停用。",
+        "activatedBy": "激活人",
+        "remark": "备注",
+        "activatedAt": "激活时间"
     },
     "overview": {
         "title": "设备监控",
@@ -187,7 +206,23 @@
         "targetTypeDistribution": "目标类型分布",
         "percentOnline": "{{percent}}% 在线",
         "typesCount": "{{count}} 个类型",
-        "devicesCount": "{{count}} 个设备"
+        "devicesCount": "{{count}} 个设备",
+        "healthSummary": "设备健康摘要",
+        "needsAttention": "需要关注",
+        "needsAttentionDescription": "优先处理可能阻塞或延迟更新的设备。",
+        "attentionCount": "{{count}} 项待检查信号",
+        "noAttentionRequired": "当前没有需要关注的更新或连接问题。",
+        "failedUpdates": "更新失败",
+        "failedUpdatesDescription": "重试前请检查最近操作和设备反馈。",
+        "pendingUpdates": "等待更新",
+        "pendingUpdatesDescription": "检查设备是否在线并能够继续执行。",
+        "disconnectedDevices": "未连接设备",
+        "disconnectedDescription": "{{offline}} 台离线，{{never}} 台从未连接。",
+        "reviewTargets": "查看设备",
+        "fleetAnalysis": "设备群分析",
+        "fleetAnalysisDescription": "查看连接状态、更新状态和设备类型分布。",
+        "deviceGridDescription": "查看当前监控设备群的近期活动。",
+        "viewAll": "查看全部设备"
     },
     "status": {
         "inSync": "已同步",
@@ -200,6 +235,7 @@
         "neverConnected": "从未连接",
         "connectivity": "连接性",
         "all": "显示所有目标",
+        "onlineOnly": "仅显示在线目标",
         "errorOnly": "仅显示错误目标",
         "offlineOnly": "仅显示离线目标",
         "pendingOnly": "仅显示挂起目标",
@@ -233,7 +269,10 @@
         "force": "强制更新",
         "cancel": "取消",
         "addTarget": "添加目标",
-        "edit": "编辑"
+        "edit": "编辑",
+        "back": "返回",
+        "done": "完成",
+        "previous": "上一步"
     },
     "search": {
         "placeholder": "按{{field}}搜索",
@@ -268,7 +307,9 @@
         "noAssigned": "没有已分配的分发集",
         "noConfigured": "未配置分发集",
         "yes": "是",
-        "no": "否"
+        "no": "否",
+        "version": "版本",
+        "moduleCount": "{{count}} 个模块"
     },
     "metadata": {
         "key": "键",
@@ -279,11 +320,22 @@
         "deleteTitle": "删除元数据",
         "deleteConfirm": "确定要删除元数据条目 '{{key}}' 吗？",
         "deleteDesc": "此操作无法撤销。",
-        "emptyText": "无元数据。点击“添加元数据”以创建。"
+        "emptyText": "无元数据。点击“添加元数据”以创建。",
+        "addTitle": "添加元数据",
+        "editTitle": "编辑元数据",
+        "keyLabel": "键",
+        "valueLabel": "值",
+        "keyRequired": "请输入元数据键",
+        "keyPattern": "键只能包含字母数字、点、下划线或连字符",
+        "valueRequired": "请输入元数据值",
+        "keyPlaceholder": "例如：config.version",
+        "valuePlaceholder": "输入值"
     },
     "tags": {
-        "noTags": "此目标未分配标签"
+        "noTags": "此目标未分配标签",
+        "id": "ID"
     },
+    "noTargets": "未找到目标",
     "targetType": {
         "current": "当前目标类型",
         "noAssigned": "未分配目标类型",
@@ -310,12 +362,18 @@
         "deleteConfirmTitle": "删除目标类型",
         "deleteConfirmDesc": "确定要删除此目标类型吗？此操作无法撤销。",
         "compatibleDsTypes": "兼容的分发集类型",
-        "compatibleDsTypesHint": "只有这些 DS 类型可以部署到此类型的目标",
-        "selectDsTypes": "选择兼容的 DS 类型...",
-        "noCompatibleWarning": "如果未选择 DS 类型，此类型的目标将与所有部署不兼容。"
+        "compatibleDsTypesHint": "只有这些分发集类型可以部署到此类型的目标",
+        "selectDsTypes": "选择兼容的分发集类型...",
+        "noCompatibleWarning": "如果未选择分发集类型，此类型的目标将与所有部署不兼容。",
+        "nameLabel": "名称",
+        "nameRequired": "名称为必填项",
+        "namePlaceholder": "输入类型名称",
+        "descLabel": "描述",
+        "descPlaceholder": "输入描述（可选）"
     },
     "tagManagement": {
         "title": "目标标签管理",
+        "description": "管理用于分类的目标标签",
         "add": "添加目标标签",
         "colour": "颜色",
         "createTitle": "创建目标标签",
@@ -324,7 +382,9 @@
         "updateSuccess": "目标标签更新成功。",
         "deleteSuccess": "目标标签删除成功。",
         "deleteConfirmTitle": "删除目标标签",
-        "deleteConfirmDesc": "确定要删除此目标标签吗？它将从所有分配的目标中移除。"
+        "deleteConfirmDesc": "确定要删除此目标标签吗？它将从所有分配的目标中移除。",
+        "tagAssigned": "标签分配成功",
+        "tagUnassigned": "标签已移除"
     },
     "tagsAndTypes": {
         "title": "标签与类型"
@@ -337,6 +397,7 @@
         "selectBoth": "请选择目标和分配选项。",
         "assignTag": "分配标签",
         "selectTag": "选择一个标签",
+        "selectTags": "选择标签",
         "selectTagsPlaceholder": "\u9009\u62e9\u8981\u5206\u914d\u7684\u6807\u7b7e",
         "createNewTag": "\u521b\u5efa\u65b0\u6807\u7b7e",
         "assignTagButton": "分配标签给选中项",
@@ -354,7 +415,7 @@
         "targets": "个目标",
         "more": "更多",
         "selectMode": "选择操作模式",
-        "mergeMode": "合并模式 (默认)",
+        "mergeMode": "合并模式（默认）",
         "mergeModeDesc": "在保留现有标签的同时添加新标签。",
         "replaceMode": "替换模式",
         "replaceModeDesc": "移除所有现有标签并用新标签替换。",

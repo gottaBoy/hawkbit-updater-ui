@@ -36,17 +36,27 @@ export const lightTheme: ThemeConfig = {
         colorBorderSecondary: '#f1f5f9', // Slate-100
 
         // 디자인 토큰 - 더 둥글고 부드러운 느낌
-        borderRadius: 10,
-        borderRadiusLG: 16,
-        borderRadiusSM: 6,
+        borderRadius: 8,
+        borderRadiusLG: 8,
+        borderRadiusSM: 4,
         borderRadiusXS: 4,
 
         // 타이포그래피
-        fontFamily: "'Pretendard Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif",
+        fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif",
         fontSize: 14,
-        fontSizeHeading1: 32,
-        fontSizeHeading2: 24,
-        fontSizeHeading3: 20,
+        fontSizeSM: 13,
+        fontSizeLG: 16,
+        fontSizeXL: 18,
+        fontSizeHeading1: 26,
+        fontSizeHeading2: 22,
+        fontSizeHeading3: 18,
+        fontSizeHeading4: 16,
+        fontSizeHeading5: 14,
+        fontWeightStrong: 600,
+        lineHeight: 1.5,
+        controlHeight: 34,
+        controlHeightSM: 28,
+        controlHeightLG: 40,
 
         // 간격 - 더 여유로운 레이아웃
         marginXS: 8,
@@ -62,9 +72,9 @@ export const lightTheme: ThemeConfig = {
         motionDurationSlow: '0.3s',
 
         // 그림자 - 레이어드 디자인 (더 넓고 부드럽게)
-        boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03)',
-        boxShadowSecondary: '0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02)',
-        boxShadowTertiary: '0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02)',
+        boxShadow: '0 1px 2px rgba(15, 23, 42, 0.06)',
+        boxShadowSecondary: '0 4px 12px rgba(15, 23, 42, 0.08)',
+        boxShadowTertiary: '0 8px 24px rgba(15, 23, 42, 0.08)',
     },
     components: {
         Layout: {
@@ -86,10 +96,10 @@ export const lightTheme: ThemeConfig = {
         },
         Card: {
             colorBgContainer: '#ffffff',
-            borderRadiusLG: 16,
-            boxShadowTertiary: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
-            paddingLG: 24,
-            headerFontSize: 16,
+            borderRadiusLG: 8,
+            boxShadowTertiary: '0 1px 2px rgba(15, 23, 42, 0.06)',
+            paddingLG: 16,
+            headerFontSize: 14,
             fontWeightStrong: 600,
         },
         Table: {
@@ -97,32 +107,32 @@ export const lightTheme: ThemeConfig = {
             headerColor: '#475569',
             rowHoverBg: '#f1f5f9',
             borderColor: '#f1f5f9',
-            headerBorderRadius: 10,
-            cellPaddingBlock: 14,
-            cellPaddingInline: 16,
+            headerBorderRadius: 8,
+            cellPaddingBlock: 10,
+            cellPaddingInline: 12,
         },
         Button: {
-            borderRadius: 10,
-            borderRadiusLG: 12,
-            borderRadiusSM: 8,
-            paddingInline: 16,
-            paddingInlineLG: 24,
-            fontWeight: 600,
+            borderRadius: 8,
+            borderRadiusLG: 8,
+            borderRadiusSM: 4,
+            paddingInline: 12,
+            paddingInlineLG: 16,
+            fontWeight: 500,
             primaryShadow: '0 4px 12px rgba(37, 99, 235, 0.2)',
             defaultShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
-            controlHeight: 40,
+            controlHeight: 34,
         },
         Input: {
-            borderRadius: 10,
-            paddingInline: 14,
+            borderRadius: 8,
+            paddingInline: 12,
             activeShadow: '0 0 0 4px rgba(37, 99, 235, 0.08)',
             hoverBorderColor: lightColors.colorPrimary,
-            controlHeight: 40,
+            controlHeight: 34,
         },
         Select: {
-            borderRadius: 10,
+            borderRadius: 8,
             optionSelectedBg: '#eff6ff',
-            controlHeight: 40,
+            controlHeight: 34,
         },
         Tag: {
             borderRadiusSM: 6,
@@ -143,22 +153,22 @@ export const lightTheme: ThemeConfig = {
             horizontalItemPadding: '12px 16px',
         },
         Modal: {
-            borderRadiusLG: 20,
-            titleFontSize: 18,
-            paddingContentHorizontalLG: 32,
+            borderRadiusLG: 8,
+            titleFontSize: 16,
+            paddingContentHorizontalLG: 24,
         },
         Drawer: {
-            borderRadiusLG: 20,
+            borderRadiusLG: 8,
         },
         Message: {
             borderRadiusLG: 12,
         },
         Notification: {
-            borderRadiusLG: 16,
+            borderRadiusLG: 8,
         },
         Statistic: {
-            contentFontSize: 28,
-            titleFontSize: 14,
+            contentFontSize: 24,
+            titleFontSize: 13,
         },
         Spin: {
             colorPrimary: lightColors.colorPrimary,

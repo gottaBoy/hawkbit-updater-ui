@@ -23,6 +23,10 @@ const SlideWrapper = styled.div<{ $duration: number; $shouldAnimate: boolean }>`
     ${props => props.$shouldAnimate && css`
         animation: ${scrollAnimation} ${props.$duration}s linear infinite;
     `}
+
+    @media (max-width: 575px), (hover: none), (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
 `;
 
 const Viewport = styled.div`
@@ -33,6 +37,12 @@ const Viewport = styled.div`
     &:hover .slide-wrapper {
         animation-play-state: paused;
     }
+`;
+
+const UnframedGrid = styled.div`
+    display: flex;
+    min-width: 0;
+    overflow: hidden;
 `;
 
 const GridRow = styled.div<{ $cols: number; $gap: number }>`
@@ -53,6 +63,7 @@ interface DeviceCardGridProps {
     rowHeight?: number;
     targetTypeColorMap?: Map<string, string>;
     scrollSpeed?: number; // pixels per second
+    showHeader?: boolean;
 }
 
 const DeviceCardGrid: React.FC<DeviceCardGridProps> = ({
@@ -67,6 +78,7 @@ const DeviceCardGrid: React.FC<DeviceCardGridProps> = ({
     rowHeight = 90,
     targetTypeColorMap,
     scrollSpeed = 30,
+    showHeader = true,
 }) => {
     const { t } = useTranslation('dashboard');
 
@@ -107,7 +119,8 @@ const DeviceCardGrid: React.FC<DeviceCardGridProps> = ({
         return rowsArr;
     }, [sortedTargets, cols]);
 
-    const shouldAnimate = gridRows.length > rows;
+    const visibleRows = loading ? rows : Math.max(1, Math.min(rows, gridRows.length));
+    const shouldAnimate = gridRows.length > visibleRows;
 
     // Seamless looping rows
     const displayRows = useMemo(() => {
@@ -120,25 +133,11 @@ const DeviceCardGrid: React.FC<DeviceCardGridProps> = ({
     const totalScrollDistance = gridRows.length * (rowHeight + gap);
     const animationDuration = totalScrollDistance / scrollSpeed;
 
-    const viewPortHeight = (rowHeight * rows) + (gap * (rows - 1));
+    const viewPortHeight = (rowHeight * visibleRows) + (gap * (visibleRows - 1));
     const resolvedTitle = title || t('deviceGrid.title');
 
-    return (
-        <ChartCard
-            $theme="connectivity"
-            title={
-                <Flex align="center" gap={10}>
-                    <IconBadge $theme="connectivity">
-                        <CloudServerOutlined />
-                    </IconBadge>
-                    <Flex vertical gap={0}>
-                        <span style={{ fontSize: 'var(--ant-font-size)', fontWeight: 600 }}>{resolvedTitle}</span>
-                        <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>{targets.length} devices</Text>
-                    </Flex>
-                </Flex>
-            }
-            $delay={delay}
-        >
+    const gridContent = (
+        <>
             {loading ? (
                 <Flex wrap gap={gap} style={{ height: viewPortHeight }}>
                     {[...Array(cols * rows)].map((_, i) => (
@@ -147,8 +146,8 @@ const DeviceCardGrid: React.FC<DeviceCardGridProps> = ({
                             style={{
                                 flex: `1 1 calc(${100 / cols}% - ${gap}px)`,
                                 height: rowHeight,
-                                background: 'rgba(0,0,0,0.04)',
-                                borderRadius: 12,
+                                background: 'var(--ant-color-fill-quaternary)',
+                                borderRadius: 8,
                                 animation: 'pulse 1.5s ease-in-out infinite'
                             }}
                         />
@@ -162,22 +161,27 @@ const DeviceCardGrid: React.FC<DeviceCardGridProps> = ({
                         $shouldAnimate={shouldAnimate}
                     >
                         <Flex vertical gap={gap}>
-                            {displayRows.map((rowItems, rowIndex) => (
-                                <GridRow key={`row-${rowIndex}`} $cols={cols} $gap={gap} style={{ height: rowHeight }}>
-                                    {rowItems.map((target, colIndex) => (
-                                        <DeviceCard
-                                            key={`${target.controllerId}-${rowIndex}-${colIndex}`}
-                                            target={target}
-                                            recentAction={actionMap.get(target.controllerId || '')}
-                                            targetTypeColor={target.targetTypeName ? targetTypeColorMap?.get(target.targetTypeName) : undefined}
-                                        />
-                                    ))}
-                                    {/* Fill empty cells */}
-                                    {rowItems.length < cols && [...Array(cols - rowItems.length)].map((_, i) => (
-                                        <div key={`empty-${rowIndex}-${i}`} />
-                                    ))}
-                                </GridRow>
-                            ))}
+                            {displayRows.map((rowItems, rowIndex) => {
+                                const isDuplicate = shouldAnimate && rowIndex >= gridRows.length;
+
+                                return (
+                                    <GridRow key={`row-${rowIndex}`} $cols={cols} $gap={gap} style={{ height: rowHeight }}>
+                                        {rowItems.map((target, colIndex) => (
+                                            <DeviceCard
+                                                key={`${target.controllerId}-${rowIndex}-${colIndex}`}
+                                                target={target}
+                                                recentAction={actionMap.get(target.controllerId || '')}
+                                                targetTypeColor={target.targetTypeName ? targetTypeColorMap?.get(target.targetTypeName) : undefined}
+                                                isDuplicate={isDuplicate}
+                                            />
+                                        ))}
+                                        {/* Fill empty cells */}
+                                        {rowItems.length < cols && [...Array(cols - rowItems.length)].map((_, i) => (
+                                            <div key={`empty-${rowIndex}-${i}`} />
+                                        ))}
+                                    </GridRow>
+                                );
+                            })}
                         </Flex>
                     </SlideWrapper>
                 </Viewport>
@@ -189,6 +193,30 @@ const DeviceCardGrid: React.FC<DeviceCardGridProps> = ({
                     />
                 </Flex>
             )}
+        </>
+    );
+
+    if (!showHeader) {
+        return <UnframedGrid style={{ height: viewPortHeight }}>{gridContent}</UnframedGrid>;
+    }
+
+    return (
+        <ChartCard
+            $theme="connectivity"
+            title={(
+                <Flex align="center" gap={10}>
+                    <IconBadge $theme="connectivity">
+                        <CloudServerOutlined />
+                    </IconBadge>
+                    <Flex vertical gap={0}>
+                        <span style={{ fontSize: 'var(--ant-font-size)', fontWeight: 600 }}>{resolvedTitle}</span>
+                        <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>{targets.length} {t('kpi.devices')}</Text>
+                    </Flex>
+                </Flex>
+            )}
+            $delay={delay}
+        >
+            {gridContent}
         </ChartCard>
     );
 };

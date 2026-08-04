@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useMemo } from 'react';
-import { Button, message } from 'antd';
+import { Button, message, Space } from 'antd';
 import { EditOutlined, DeleteOutlined, SendOutlined } from '@ant-design/icons';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
@@ -467,8 +467,9 @@ const TargetDetail: React.FC = () => {
     ];
 
     const headerActions = (
-        <>
+        <Space wrap>
             <Button
+                type="primary"
                 icon={<SendOutlined />}
                 onClick={() => setAssignModalOpen(true)}
             >
@@ -491,7 +492,7 @@ const TargetDetail: React.FC = () => {
                     </Button>
                 </>
             )}
-        </>
+        </Space>
     );
 
     return (
@@ -502,6 +503,7 @@ const TargetDetail: React.FC = () => {
             ]}
             title={targetData?.name || targetId}
             description={targetData?.description || t('detail.description')}
+            status={targetData?.updateStatus}
             backLabel={t('actions.back', { ns: 'common' })}
             onBack={() => navigate('/targets')}
             loading={targetLoading}

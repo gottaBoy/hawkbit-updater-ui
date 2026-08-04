@@ -325,19 +325,19 @@ export const EnterpriseStatusTrendChart = React.memo<EnterpriseStatusTrendChartP
             <CustomTooltipContainer>
                 <TooltipTitle>{label}</TooltipTitle>
                 <TooltipRow>
-                    <TooltipLabel $color={DASHBOARD_COLORS.status.success}>Success</TooltipLabel>
+                    <TooltipLabel $color={DASHBOARD_COLORS.status.success}>{t('statusTrend.success')}</TooltipLabel>
                     <TooltipValue>{data.success}</TooltipValue>
                 </TooltipRow>
                 <TooltipRow>
-                    <TooltipLabel $color={DASHBOARD_COLORS.status.info}>Running</TooltipLabel>
+                    <TooltipLabel $color={DASHBOARD_COLORS.status.info}>{t('statusTrend.running')}</TooltipLabel>
                     <TooltipValue>{data.running}</TooltipValue>
                 </TooltipRow>
                 <TooltipRow>
-                    <TooltipLabel $color={DASHBOARD_COLORS.status.critical}>Error</TooltipLabel>
+                    <TooltipLabel $color={DASHBOARD_COLORS.status.critical}>{t('statusTrend.error')}</TooltipLabel>
                     <TooltipValue>{data.error}</TooltipValue>
                 </TooltipRow>
                 <TooltipRow style={{ borderTop: '1px solid var(--ant-color-border)', marginTop: SPACING[2], paddingTop: SPACING[2] }}>
-                    <Text type="secondary">Success Rate</Text>
+                    <Text type="secondary">{t('statusTrend.successRate')}</Text>
                     <TooltipValue>{data.successRate.toFixed(1)}%</TooltipValue>
                 </TooltipRow>
             </CustomTooltipContainer>
@@ -386,19 +386,19 @@ export const EnterpriseStatusTrendChart = React.memo<EnterpriseStatusTrendChartP
                     <StatValue>{stats.totalActions.toLocaleString()}</StatValue>
                 </StatItem>
                 <StatItem>
-                    <StatLabel>Success</StatLabel>
+                    <StatLabel>{t('statusTrend.success')}</StatLabel>
                     <StatValue $color={DASHBOARD_COLORS.status.success}>
                         {stats.totalSuccess.toLocaleString()}
                     </StatValue>
                 </StatItem>
                 <StatItem>
-                    <StatLabel>Running</StatLabel>
+                    <StatLabel>{t('statusTrend.running')}</StatLabel>
                     <StatValue $color={DASHBOARD_COLORS.status.info}>
                         {stats.totalRunning.toLocaleString()}
                     </StatValue>
                 </StatItem>
                 <StatItem>
-                    <StatLabel>Error</StatLabel>
+                    <StatLabel>{t('statusTrend.error')}</StatLabel>
                     <StatValue $color={DASHBOARD_COLORS.status.critical}>
                         {stats.totalError.toLocaleString()}
                     </StatValue>

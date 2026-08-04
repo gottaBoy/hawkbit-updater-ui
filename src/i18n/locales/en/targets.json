@@ -4,6 +4,11 @@
         "title": "Target Management",
         "subtitle": "Manage devices and updates"
     },
+    "menu": {
+        "list": "Target List",
+        "tags": "Target Tags",
+        "types": "Target Types"
+    },
     "list": {
         "title": "Target List",
         "description": "Search, filter, and manage IoT targets and their deployment status",
@@ -39,6 +44,7 @@
             "targetType": "Target Type"
         },
         "notFoundTitle": "Target not found",
+        "notFound": "Target not found",
         "notFoundDesc": "The requested target does not exist or you don't have permission to view it.",
         "backToTargets": "Back to Targets",
         "assignDS": "Assign DS"
@@ -110,7 +116,12 @@
         "deleteFailed": "Failed to delete target.",
         "createFailed": "Failed to create target.",
         "targetExists": "Target with this Controller ID already exists.",
-        "loadFailed": "Failed to load targets."
+        "loadFailed": "Failed to load targets.",
+        "updateFailed": "Failed to update target.",
+        "conflict": "The target was changed by another user.",
+        "error": "Failed to update target.",
+        "autoConfirmActivated": "Auto-confirm activated.",
+        "autoConfirmDeactivated": "Auto-confirm deactivated."
     },
     "assign": {
         "title": "Assign Distribution Set",
@@ -195,7 +206,23 @@
         "targetTypeDistribution": "Target Type Distribution",
         "percentOnline": "{{percent}}% online",
         "typesCount": "{{count}} types",
-        "devicesCount": "{{count}} devices"
+        "devicesCount": "{{count}} devices",
+        "healthSummary": "Fleet health summary",
+        "needsAttention": "Needs attention",
+        "needsAttentionDescription": "Prioritize devices that may block or delay an update.",
+        "attentionCount": "{{count}} signals to review",
+        "noAttentionRequired": "No update or connectivity issues need attention.",
+        "failedUpdates": "Failed updates",
+        "failedUpdatesDescription": "Review the latest action and device feedback before retrying.",
+        "pendingUpdates": "Pending updates",
+        "pendingUpdatesDescription": "Check whether devices are connected and able to continue.",
+        "disconnectedDevices": "Disconnected devices",
+        "disconnectedDescription": "{{offline}} offline, {{never}} never connected.",
+        "reviewTargets": "Review targets",
+        "fleetAnalysis": "Fleet analysis",
+        "fleetAnalysisDescription": "Connectivity, update state, and device type distribution.",
+        "deviceGridDescription": "Recent device activity across the monitored fleet.",
+        "viewAll": "View all targets"
     },
     "status": {
         "inSync": "In Sync",
@@ -208,6 +235,7 @@
         "neverConnected": "Never Connected",
         "connectivity": "Connectivity",
         "all": "Show all targets",
+        "onlineOnly": "Show online targets only",
         "errorOnly": "Show error targets only",
         "offlineOnly": "Show offline targets only",
         "pendingOnly": "Show pending targets only",
@@ -241,7 +269,10 @@
         "force": "Force Update",
         "cancel": "Cancel",
         "addTarget": "Add Target",
-        "edit": "Edit"
+        "edit": "Edit",
+        "back": "Back",
+        "done": "Done",
+        "previous": "Previous"
     },
     "search": {
         "placeholder": "Search by {{field}}",
@@ -301,8 +332,10 @@
         "valuePlaceholder": "Enter value"
     },
     "tags": {
-        "noTags": "No tags assigned to this target"
+        "noTags": "No tags assigned to this target",
+        "id": "ID"
     },
+    "noTargets": "No targets found",
     "targetType": {
         "current": "Current Target Type",
         "noAssigned": "No target type assigned",
@@ -331,10 +364,16 @@
         "compatibleDsTypes": "Compatible Distribution Set Types",
         "compatibleDsTypesHint": "Only these DS types can be deployed to targets of this type",
         "selectDsTypes": "Select compatible DS types...",
-        "noCompatibleWarning": "If no DS types are selected, targets of this type will be incompatible with all deployments."
+        "noCompatibleWarning": "If no DS types are selected, targets of this type will be incompatible with all deployments.",
+        "nameLabel": "Name",
+        "nameRequired": "Name is required",
+        "namePlaceholder": "Enter type name",
+        "descLabel": "Description",
+        "descPlaceholder": "Enter description (optional)"
     },
     "tagManagement": {
         "title": "Target Tag Management",
+        "description": "Manage target tags for categorization",
         "add": "Add Target Tag",
         "colour": "Colour",
         "createTitle": "Create Target Tag",
@@ -343,7 +382,9 @@
         "updateSuccess": "Target tag updated successfully.",
         "deleteSuccess": "Target tag deleted successfully.",
         "deleteConfirmTitle": "Delete Target Tag",
-        "deleteConfirmDesc": "Are you sure you want to delete this target tag? It will be removed from all assigned targets."
+        "deleteConfirmDesc": "Are you sure you want to delete this target tag? It will be removed from all assigned targets.",
+        "tagAssigned": "Tag assigned successfully",
+        "tagUnassigned": "Tag removed successfully"
     },
     "tagsAndTypes": {
         "title": "Tags & Types"
@@ -356,6 +397,7 @@
         "selectBoth": "Please select targets and an assignment option.",
         "assignTag": "Assign Tag",
         "selectTag": "Select a tag",
+        "selectTags": "Select tags",
         "selectTagsPlaceholder": "Select tags to assign",
         "createNewTag": "Create New Tag",
         "assignTagButton": "Assign Tag to Selected",

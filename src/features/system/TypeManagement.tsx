@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Breadcrumb, Menu, theme, Card } from 'antd';
+import { Breadcrumb, Menu, Card, Grid, Select } from 'antd';
 import { AppstoreOutlined, BlockOutlined, UserOutlined, TagOutlined } from '@ant-design/icons';
 import { Link, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -10,19 +10,58 @@ import TargetTagList from '@/components/type-management/TargetTagList';
 import DistributionSetTagList from '@/components/type-management/DistributionSetTagList';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { PageHeader, PageLayout, FullHeightSectionCard } from '@/components/patterns';
+import styled from 'styled-components';
+
+const TypeManagementBody = styled.div`
+    display: flex;
+    gap: var(--ant-margin-md, 16px);
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        gap: 12px;
+    }
+`;
+
+const TypeMenuCard = styled(Card)`
+    width: 250px;
+    height: fit-content;
+    flex: 0 0 250px;
+
+    @media (max-width: 768px) {
+        width: 100%;
+        flex: none;
+
+        .ant-card-body {
+            padding: 12px;
+        }
+    }
+`;
+
+const TypeContentCard = styled(FullHeightSectionCard)`
+    min-width: 0;
+
+    @media (max-width: 768px) {
+        width: 100%;
+        min-height: 480px;
+        flex: none;
+    }
+`;
 
 const TypeManagement: React.FC = () => {
     const { t } = useTranslation(['system', 'distributions', 'common', 'targets']);
     const { role } = useAuthStore();
     const isAdmin = role === 'Admin';
     const [activeTab, setActiveTab] = useState('target-types');
+    const screens = Grid.useBreakpoint();
+    const isCompact = !screens.lg;
 
     // Admin only access
     if (!isAdmin) {
         return <Navigate to="/" replace />;
     }
-
-    const { token } = theme.useToken();
 
     const menuItems: import('antd').MenuProps['items'] = [
         {
@@ -66,6 +105,15 @@ const TypeManagement: React.FC = () => {
         },
     ];
 
+    const mobileTypeOptions = menuItems.reduce<Array<{ value: string; label: React.ReactNode }>>((options, group) => {
+        if (!group || !('children' in group) || !group.children) return options;
+        group.children.forEach(item => {
+            if (!item || !('key' in item) || item.key === undefined || !('label' in item)) return;
+            options.push({ value: String(item.key), label: item.label });
+        });
+        return options;
+    }, []);
+
     const renderContent = () => {
         switch (activeTab) {
             case 'target-types': return <TargetTypeList standalone={false} />;
@@ -96,24 +144,31 @@ const TypeManagement: React.FC = () => {
                 description={t('typeManagement.description')}
             />
 
-            <div style={{ display: 'flex', gap: token.marginMD, flex: 1, minHeight: 0 }}>
-                <Card
-                    styles={{ body: { padding: 0 } }}
-                    style={{ width: 250, height: 'fit-content' }}
-                >
-                    <Menu
-                        mode="inline"
-                        selectedKeys={[activeTab]}
-                        onClick={({ key }) => setActiveTab(key)}
-                        items={menuItems}
-                        style={{ borderRight: 'none' }}
-                    />
-                </Card>
+            <TypeManagementBody>
+                <TypeMenuCard styles={{ body: { padding: 0 } }}>
+                    {isCompact ? (
+                        <Select
+                            aria-label={t('typeManagement.title')}
+                            value={activeTab}
+                            onChange={setActiveTab}
+                            options={mobileTypeOptions}
+                            style={{ width: '100%' }}
+                        />
+                    ) : (
+                        <Menu
+                            mode="inline"
+                            selectedKeys={[activeTab]}
+                            onClick={({ key }) => setActiveTab(key)}
+                            items={menuItems}
+                            style={{ borderRight: 'none' }}
+                        />
+                    )}
+                </TypeMenuCard>
 
-                <FullHeightSectionCard style={{ flex: 1 }}>
+                <TypeContentCard>
                     {renderContent()}
-                </FullHeightSectionCard>
-            </div>
+                </TypeContentCard>
+            </TypeManagementBody>
         </PageLayout>
     );
 };

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { TableProps } from 'antd';
 import styled from 'styled-components';
 import type { ToolbarAction } from './SelectionToolbar';
+import { TABLE_COLUMN_WIDTH } from '@/constants/table';
 
 // Constants for magic numbers
 const INFINITE_SCROLL_THRESHOLD = 50;
@@ -24,12 +25,31 @@ const TableContainer = styled.div`
     /* Compact row heights */
     .ant-table-tbody > tr > td {
         padding: 6px 8px !important;
+        min-width: 0;
     }
 
     .ant-table-thead > tr > th {
         padding: 8px !important;
         font-size: 12px;
         font-weight: 600;
+        white-space: nowrap;
+        word-break: keep-all;
+    }
+
+    .ant-table-column-title,
+    .ant-table-cell-content,
+    .ant-typography-ellipsis-single-line {
+        min-width: 0;
+    }
+
+    .ant-table-column-title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .ant-table-cell-fix-right-first::after,
+    .ant-table-cell-fix-right-last::after {
+        box-shadow: inset -8px 0 8px -8px rgb(0 0 0 / 12%);
     }
 
     /* Row hover effects - Monday.com style */
@@ -69,6 +89,12 @@ const TableContainer = styled.div`
 
     .ant-table-tbody > tr:hover .hover-action-cell {
         opacity: 1;
+    }
+
+    @media (max-width: 768px), (hover: none), (pointer: coarse) {
+        .hover-action-cell {
+            opacity: 1;
+        }
     }
 
     /* Always visible action cell (for edit/delete/view) */
@@ -273,15 +299,25 @@ export function EnhancedTable<T extends object>({
         ? {
             selectedRowKeys,
             onChange: (keys, rows) => onSelectionChange(keys, rows),
-            columnWidth: 40,
+            columnWidth: TABLE_COLUMN_WIDTH.selection,
         }
         : undefined;
 
+    const configuredScrollX = tableProps.scroll?.x ?? 'max-content';
+    const measuredColumnsWidth = (tableProps.columns || []).reduce((total, column) => {
+        return total + (typeof column.width === 'number' ? column.width : 0);
+    }, onSelectionChange ? TABLE_COLUMN_WIDTH.selection : 0);
+
+    // Ant Design needs a numeric x value to keep fixed columns pinned on narrow viewports.
+    const resolvedScrollX = configuredScrollX === 'max-content' && measuredColumnsWidth > 0
+        ? measuredColumnsWidth
+        : configuredScrollX;
+
     // Merge calculated scroll.y with user-provided scroll settings
     const scroll = {
-        x: 'max-content',
         ...(scrollY && { y: scrollY }),
         ...tableProps.scroll,
+        x: resolvedScrollX,
     };
 
     const handleTableChange: TableProps<T>['onChange'] = (pagination, filters, sorter, extra) => {

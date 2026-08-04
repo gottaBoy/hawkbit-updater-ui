@@ -18,6 +18,7 @@ import { useListFilterStore } from '@/stores/useListFilterStore';
 import { useServerTable } from '@/hooks/useServerTable';
 import { ListSummary } from '@/components/common';
 import { buildQueryFromFilterValues, buildWildcardSearch } from '@/utils/fiql';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 
 interface SoftwareModuleTypeListProps {
     standalone?: boolean;
@@ -176,7 +177,7 @@ const SoftwareModuleTypeList: React.FC<SoftwareModuleTypeListProps> = ({ standal
             title: t('typeManagement.columns.key'),
             dataIndex: 'key',
             key: 'key',
-            width: 150,
+            width: TABLE_COLUMN_WIDTH.key,
             sorter: true,
             render: (text: string) => <Tag style={{ fontSize: 'var(--ant-font-size-sm)', margin: 0 }}>{text}</Tag>,
         },
@@ -185,7 +186,7 @@ const SoftwareModuleTypeList: React.FC<SoftwareModuleTypeListProps> = ({ standal
             title: t('typeManagement.columns.maxAssignments'),
             dataIndex: 'maxAssignments',
             key: 'maxAssignments',
-            width: 100,
+            width: TABLE_COLUMN_WIDTH.number,
             sorter: true,
             render: (val: number) => <SmallText>{val ?? 1}</SmallText>,
         },
@@ -284,7 +285,7 @@ const SoftwareModuleTypeList: React.FC<SoftwareModuleTypeListProps> = ({ standal
                         pagination={false}
                         loading={isLoading || isFetching}
                         onChange={handleTableChange}
-                        scroll={{ x: 900 }}
+                        scroll={{ x: TABLE_SCROLL_X }}
                         onFetchNextPage={fetchNextPage}
                         hasNextPage={hasNextPage}
                         isFetchingNextPage={isFetchingNextPage}

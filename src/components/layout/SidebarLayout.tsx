@@ -1,7 +1,9 @@
 import React from 'react';
-import { Menu, Card, theme, type MenuProps } from 'antd';
+import { Menu, Button, Drawer, type MenuProps } from 'antd';
+import { MenuOutlined } from '@ant-design/icons';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { PageHeader, PageLayout, FullHeightSectionCard } from '@/components/patterns';
+import { useTranslation } from 'react-i18next';
+import { PageHeader, PageLayout } from '@/components/patterns';
 import styled from 'styled-components';
 
 interface SidebarLayoutProps {
@@ -20,19 +22,41 @@ const LayoutContainer = styled.div<{ $gap: number }>`
     min-height: 0;
 `;
 
-const SidebarCard = styled(Card)`
-    width: 200px;
+const ContentArea = styled.div`
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+`;
+
+const SidebarNav = styled.nav`
+    width: 184px;
     height: fit-content;
     flex-shrink: 0;
-    
-    .ant-card-body {
-        padding: 0;
-    }
+    border-right: 1px solid var(--ant-color-border-secondary);
+    padding-right: 12px;
 
     .ant-menu {
         border-right: none;
-        border-radius: inherit;
         font-size: 13px;
+        background: transparent;
+    }
+
+    @media (max-width: 768px) {
+        display: none;
+    }
+`;
+
+const MobileSectionButton = styled(Button)`
+    display: none;
+
+    @media (max-width: 768px) {
+        display: inline-flex;
+        align-self: flex-start;
+        margin-bottom: 8px;
     }
 `;
 
@@ -44,17 +68,25 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
     items,
     children
 }) => {
-    const { token } = theme.useToken();
+    const { t } = useTranslation('common');
     const navigate = useNavigate();
     const location = useLocation();
+    const [mobileOpen, setMobileOpen] = React.useState(false);
 
     // Find the current selected key based on the path
     const getSelectedKey = () => {
-        // Simple matching: find item key that matches start of current path
-        // You might need more complex logic if keys are not paths
-        // For now assuming keys are paths
         const path = location.pathname;
-        return path;
+        const matchingItem = items?.find((item) => {
+            if (!item || typeof item.key !== 'string') return false;
+            return path === item.key || path.startsWith(`${item.key}/`);
+        });
+        return (matchingItem?.key as string) || '';
+    };
+
+    const selectedKey = getSelectedKey();
+    const handleNavigate = (key: string) => {
+        setMobileOpen(false);
+        navigate(key);
     };
 
     return (
@@ -66,21 +98,45 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
                 actions={actions}
             />
 
-            <LayoutContainer $gap={12}>
-                <SidebarCard>
+            <MobileSectionButton
+                type="default"
+                size="small"
+                icon={<MenuOutlined />}
+                aria-label={t('accessibility.sectionNavigation')}
+                title={t('accessibility.sectionNavigation')}
+                onClick={() => setMobileOpen(true)}
+            />
+
+            <LayoutContainer $gap={20}>
+                <SidebarNav aria-label={t('accessibility.sectionNavigation')}>
                     <Menu
                         mode="inline"
-                        selectedKeys={[getSelectedKey()]}
-                        // defaultOpenKeys={items?.map(i => i?.key as string)}
-                        onClick={({ key }) => navigate(key)}
+                        selectedKeys={selectedKey ? [selectedKey] : []}
+                        onClick={({ key }) => handleNavigate(key)}
                         items={items}
                     />
-                </SidebarCard>
+                </SidebarNav>
 
-                <FullHeightSectionCard style={{ flex: 1 }}>
+                <ContentArea>
                     {children}
-                </FullHeightSectionCard>
+                </ContentArea>
             </LayoutContainer>
+
+            <Drawer
+                title={title}
+                placement="left"
+                width={280}
+                open={mobileOpen}
+                onClose={() => setMobileOpen(false)}
+                styles={{ body: { padding: 8 } }}
+            >
+                <Menu
+                    mode="inline"
+                    selectedKeys={selectedKey ? [selectedKey] : []}
+                    onClick={({ key }) => handleNavigate(key)}
+                    items={items}
+                />
+            </Drawer>
         </PageLayout>
     );
 };

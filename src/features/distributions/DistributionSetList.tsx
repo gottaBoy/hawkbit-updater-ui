@@ -12,6 +12,7 @@ import { StandardListLayout } from '@/components/layout/StandardListLayout';
 import { DataView, EnhancedTable, FilterBuilder, type ToolbarAction } from '@/components/patterns';
 import type { ColumnsType } from '@/types/rc-table';
 import { useDistributionSetListModel } from './hooks/useDistributionSetListModel';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 
 const { Text } = Typography;
 
@@ -50,7 +51,7 @@ const DistributionSetList: React.FC<DistributionSetListProps> = ({ standalone = 
             title: t('common:table.id'),
             dataIndex: 'id',
             key: 'id',
-            width: 80,
+            width: TABLE_COLUMN_WIDTH.id,
             render: (id: number) => <Text style={{ fontSize: 'var(--ant-font-size-sm)', fontFamily: 'var(--font-mono)', color: '#666' }}>{id}</Text>,
         },
         {
@@ -58,15 +59,15 @@ const DistributionSetList: React.FC<DistributionSetListProps> = ({ standalone = 
             dataIndex: 'name',
             key: 'name',
             sorter: true,
-            width: 200,
+            width: TABLE_COLUMN_WIDTH.name,
             render: (text, record) => (
                 <EditableCell
                     value={text || ''}
                     onSave={(val) => model.handleInlineUpdate(record.id, 'name', val)}
                     editable={isAdmin}
                     renderDisplay={(val) => (
-                        <Tooltip title={record.description || undefined}>
-                            <Text strong ellipsis style={{ maxWidth: 180, fontSize: 'var(--ant-font-size-sm)', fontFamily: 'var(--font-mono)' }}>
+                        <Tooltip title={val} placement="topLeft">
+                            <Text strong ellipsis style={{ width: '100%', fontSize: 'var(--ant-font-size-sm)', fontFamily: 'var(--font-mono)' }}>
                                 <Highlighter text={val} search={model.globalSearch} />
                             </Text>
                         </Tooltip>
@@ -79,7 +80,7 @@ const DistributionSetList: React.FC<DistributionSetListProps> = ({ standalone = 
             dataIndex: 'version',
             key: 'version',
             sorter: true,
-            width: 100,
+            width: TABLE_COLUMN_WIDTH.version,
             render: (text) => (
                 <Tag color="processing" style={{ borderRadius: '6px', border: 'none', background: 'rgba(59, 130, 246, 0.1)' }}>
                     <Text strong style={{ fontSize: 'var(--ant-font-size-xs)', fontFamily: 'var(--font-mono)', color: 'var(--ant-color-primary)' }}>
@@ -92,7 +93,7 @@ const DistributionSetList: React.FC<DistributionSetListProps> = ({ standalone = 
             title: t('list.columns.type'),
             dataIndex: 'typeName',
             key: 'typeName',
-            width: 120,
+            width: TABLE_COLUMN_WIDTH.type,
             render: (text) => (
                 <Tag color="cyan" style={{ borderRadius: '6px', border: 'none', background: 'rgba(8, 145, 178, 0.1)' }}>
                     <Text style={{ fontSize: 'var(--ant-font-size-xs)', fontFamily: 'var(--font-mono)', color: 'var(--ant-color-info)' }}>
@@ -105,14 +106,21 @@ const DistributionSetList: React.FC<DistributionSetListProps> = ({ standalone = 
             title: t('list.columns.description'),
             dataIndex: 'description',
             key: 'description',
-            ellipsis: true,
+            width: TABLE_COLUMN_WIDTH.description,
+            ellipsis: { showTitle: false },
             render: (text, record) => (
                 <EditableCell
                     value={text || ''}
                     onSave={(val) => model.handleInlineUpdate(record.id, 'description', val)}
                     editable={isAdmin}
                     secondary
-                    renderDisplay={(val) => <Highlighter text={val} search={model.globalSearch} />}
+                    renderDisplay={(val) => (
+                        <Tooltip title={val || undefined} placement="topLeft">
+                            <Text type="secondary" ellipsis style={{ width: '100%' }}>
+                                <Highlighter text={val || '-'} search={model.globalSearch} />
+                            </Text>
+                        </Tooltip>
+                    )}
                 />
             ),
         },
@@ -120,7 +128,7 @@ const DistributionSetList: React.FC<DistributionSetListProps> = ({ standalone = 
             title: t('list.columns.completeness'),
             dataIndex: 'complete',
             key: 'complete',
-            width: 100,
+            width: TABLE_COLUMN_WIDTH.status,
             render: (complete: boolean) => (
                 <Tag color={complete ? 'success' : 'warning'}>
                     {complete ? t('tags.complete') : t('tags.incomplete')}
@@ -130,7 +138,7 @@ const DistributionSetList: React.FC<DistributionSetListProps> = ({ standalone = 
         {
             title: t('list.columns.tags'),
             key: 'tags',
-            width: 160,
+            width: TABLE_COLUMN_WIDTH.tags,
             render: (_, record) => <DistributionSetTagsCell distributionSetId={record.id} />,
         },
         {
@@ -138,7 +146,7 @@ const DistributionSetList: React.FC<DistributionSetListProps> = ({ standalone = 
             dataIndex: 'lastModifiedAt',
             key: 'lastModifiedAt',
             sorter: true,
-            width: 160,
+            width: TABLE_COLUMN_WIDTH.dateTime,
             render: (val: number) => (
                 <Text style={{ fontSize: 'var(--ant-font-size-sm)', fontFamily: 'var(--font-mono)', whiteSpace: 'nowrap' }}>
                     {val ? dayjs(val).format('YYYY-MM-DD HH:mm') : '-'}
@@ -148,7 +156,7 @@ const DistributionSetList: React.FC<DistributionSetListProps> = ({ standalone = 
         {
             title: t('common:table.actions'),
             key: 'actions',
-            width: 100,
+            width: TABLE_COLUMN_WIDTH.actions,
             fixed: 'right',
             render: (_, record) => (
                 <Space size={0} className="action-cell">
@@ -254,7 +262,7 @@ const DistributionSetList: React.FC<DistributionSetListProps> = ({ standalone = 
                     onChange={model.handleTableChange}
                     selectedRowKeys={model.selectedSetIds}
                     onSelectionChange={(keys) => model.setSelectedSetIds(keys)}
-                    scroll={{ x: 1000 }}
+                    scroll={{ x: TABLE_SCROLL_X }}
                     onFetchNextPage={model.fetchNextPage}
                     hasNextPage={model.hasNextPage}
                     isFetchingNextPage={model.isFetchingNextPage}

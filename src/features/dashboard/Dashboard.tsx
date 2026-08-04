@@ -29,12 +29,14 @@ import RolloutCreateModal from '@/components/modals/RolloutCreateModal';
 import { DashboardErrorBoundary } from '@/components/error/DashboardErrorBoundary';
 import { LiveActivityFeed } from '@/components/shared/LiveActivityFeed';
 import { UISettingsModal } from '@/components/modals/UISettingsModal';
+import { useAuthStore } from '@/stores/useAuthStore';
 
 const { useToken } = theme;
 
 const Dashboard: React.FC = () => {
     const { t } = useTranslation('dashboard');
     const metrics = useDashboardMetrics();
+    const role = useAuthStore((state) => state.role);
     const navigate = useNavigate();
     const { token } = useToken();
     const containerRef = useRef<HTMLDivElement>(null);
@@ -133,7 +135,7 @@ const Dashboard: React.FC = () => {
                                 <ActiveRolloutsWidget
                                     isLoading={metrics.isLoading}
                                     activeRollouts={metrics.activeRollouts}
-                                    isAdmin={true}
+                                    isAdmin={role === 'Admin'}
                                     onCreateClick={() => setIsCreateRolloutVisible(true)}
                                 />
                             ),
@@ -281,18 +283,18 @@ const Dashboard: React.FC = () => {
         <div
             ref={containerRef}
             style={{
-                padding: '0 24px 32px',
+                padding: '0 0 24px',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: 20,
-                maxWidth: '1920px',
+                gap: 16,
+                maxWidth: '1600px',
                 margin: '0 auto',
                 width: '100%',
                 ...(isFullscreen ? {
                     maxWidth: '100%',
                     background: 'var(--ant-color-bg-layout)',
                     overflow: 'auto',
-                    padding: '16px 24px 32px',
+                    padding: '16px 0 24px',
                 } : {}),
             }}
         >
@@ -348,12 +350,12 @@ const Dashboard: React.FC = () => {
                 type="line"
                 size="large"
                 tabBarStyle={{
-                    marginBottom: 20,
+                    marginBottom: 16,
                     borderBottom: `1px solid ${token.colorBorderSecondary}`,
-                    padding: '0 8px',
+                    padding: '0 4px',
                     background: 'transparent',
                 }}
-                tabBarGutter={32}
+                tabBarGutter={24}
             />
 
             {/* Modals */}

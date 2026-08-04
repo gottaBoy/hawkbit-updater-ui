@@ -233,7 +233,7 @@ const Configuration: React.FC = () => {
                         value={String(value || '')}
                         onChange={(e) => handleValueChange(item.key, e.target.value, item.type)}
                         style={{ width: 280 }}
-                        placeholder="Enter security token..."
+                        placeholder={t('placeholders.securityToken')}
                         iconRender={(visible) => (visible ? <EyeOutlined /> : <EyeInvisibleOutlined />)}
                     />
                 );
@@ -339,7 +339,7 @@ const Configuration: React.FC = () => {
                         <Flex vertical gap={0}>
                             <span>{t(group.titleKey)}</span>
                             <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)', fontWeight: 400 }}>
-                                {visibleItems.length} {t('common:items', 'items')}
+                                {visibleItems.length} {t('units.items')}
                             </Text>
                         </Flex>
                         <Tooltip title={t(group.descKey)}>
@@ -348,7 +348,7 @@ const Configuration: React.FC = () => {
                     </Flex>
                 }
             >
-                {visibleItems.length > 0 ? visibleItems.map((item, i) => renderConfigItem(item, i)) : <NoItemsMessage>{t('common:messages.noData', 'No items')}</NoItemsMessage>}
+                {visibleItems.length > 0 ? visibleItems.map((item, i) => renderConfigItem(item, i)) : <NoItemsMessage>{t('common:messages.noData')}</NoItemsMessage>}
             </ConfigGroupCard>
         );
     };
@@ -405,14 +405,14 @@ const Configuration: React.FC = () => {
                 >
                     <ConfigItemRow $delay={0}>
                         <ConfigItemLabel>
-                            <ConfigKeyText>version</ConfigKeyText>
+                            <ConfigKeyText>{t('keys.version')}</ConfigKeyText>
                             <ConfigDescText>{t('descriptions.appVersion', 'Current application version')}</ConfigDescText>
                         </ConfigItemLabel>
                         <ConfigItemValue><ValueDisplay>v{__APP_VERSION__}</ValueDisplay></ConfigItemValue>
                     </ConfigItemRow>
                     <ConfigItemRow $delay={1}>
                         <ConfigItemLabel>
-                            <ConfigKeyText>buildTime</ConfigKeyText>
+                            <ConfigKeyText>{t('keys.buildTime')}</ConfigKeyText>
                             <ConfigDescText>{t('descriptions.buildTime', 'Build timestamp')}</ConfigDescText>
                         </ConfigItemLabel>
                         <ConfigItemValue><ValueDisplay>{new Date(__BUILD_TIME__).toLocaleString()}</ValueDisplay></ConfigItemValue>

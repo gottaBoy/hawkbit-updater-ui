@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components';
-import { fadeIn, hoverLift, smoothTransition, respectMotionPreference } from './animations';
+import { fadeIn, hoverLift, smoothTransition } from './animations';
 
 /**
  * Enhanced Widget Styles for Dashboard
@@ -8,8 +8,8 @@ import { fadeIn, hoverLift, smoothTransition, respectMotionPreference } from './
 
 export const WidgetCard = styled.div<{ $variant?: 'default' | 'highlight' | 'glass' }>`
   background: var(--ant-color-bg-container);
-  border-radius: 12px;
-  padding: 20px;
+  border-radius: 8px;
+  padding: 16px;
   border: 1px solid var(--ant-color-border);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   ${smoothTransition()}
@@ -27,23 +27,18 @@ export const WidgetCard = styled.div<{ $variant?: 'default' | 'highlight' | 'gla
     switch ($variant) {
       case 'highlight':
         return css`
-          background: linear-gradient(
-            135deg,
-            var(--ant-color-primary-bg) 0%,
-            var(--ant-color-bg-container) 100%
-          );
+          background: var(--ant-color-primary-bg);
           border-color: var(--ant-color-primary-border);
         `;
       case 'glass':
         return css`
-          background: rgba(255, 255, 255, 0.8);
-          backdrop-filter: blur(10px);
-          border-color: rgba(255, 255, 255, 0.3);
+          background: var(--ant-color-bg-container);
+          border-color: var(--ant-color-border);
 
           [data-theme='dark'] &,
           .dark-mode & {
-            background: rgba(0, 0, 0, 0.3);
-            border-color: rgba(255, 255, 255, 0.1);
+            background: var(--ant-color-bg-elevated);
+            border-color: var(--ant-color-border);
           }
         `;
       default:
@@ -148,8 +143,8 @@ export const WidgetMetric = styled.div<{ $emphasis?: boolean }>`
 `;
 
 export const MetricValue = styled.span<{ $size?: 'small' | 'medium' | 'large'; $color?: string }>`
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-bold);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-semibold);
   font-feature-settings: 'tnum';
   font-variant-numeric: tabular-nums;
   line-height: var(--line-height-tight);
@@ -179,8 +174,7 @@ export const MetricLabel = styled.span`
   font-weight: var(--font-weight-medium);
   color: var(--ant-color-text-secondary);
   line-height: var(--line-height-normal);
-  text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-wider);
+  letter-spacing: 0;
 `;
 
 export const WidgetBadge = styled.span<{ $type?: 'success' | 'warning' | 'error' | 'info' | 'default' }>`

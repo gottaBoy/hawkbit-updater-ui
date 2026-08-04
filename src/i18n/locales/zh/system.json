@@ -42,8 +42,8 @@
         "pollingConnectionDesc": "设备通信和连接设置",
         "authSecurity": "认证与安全",
         "authSecurityDesc": "安全令牌和认证方式",
-        "rolloutPolicy": "Rollout 策略",
-        "rolloutPolicyDesc": "Rollout 行为和批准设置",
+        "rolloutPolicy": "发布策略",
+        "rolloutPolicyDesc": "发布行为和批准设置",
         "repoMaintenance": "存储库维护",
         "repoMaintenanceDesc": "操作清理和保留策略",
         "downloadSettings": "下载设置",
@@ -55,31 +55,43 @@
         "versionInfo": "版本信息",
         "versionInfoDesc": "应用程序版本和构建信息"
     },
+    "keys": {
+        "version": "版本",
+        "buildTime": "构建时间"
+    },
     "placeholders": {
-        "array": "值1, 值2, ..."
+        "array": "值1, 值2, ...",
+        "selectStatus": "选择状态",
+        "securityToken": "输入安全令牌...",
+        "tagName": "标签名称",
+        "targetType": "目标类型"
+    },
+    "units": {
+        "days": "天",
+        "items": "项"
     },
     "descriptions": {
-        "pollingTime": "目标默认轮询间隔 (HH:mm:ss)",
-        "pollingOverdueTime": "目标被视为离线的时间 (HH:mm:ss)",
-        "minPollingTime": "最小允许轮询间隔 (HH:mm:ss)",
+        "pollingTime": "目标默认轮询间隔（HH:mm:ss）",
+        "pollingOverdueTime": "目标被视为离线的时间（HH:mm:ss）",
+        "minPollingTime": "最小允许轮询间隔（HH:mm:ss）",
         "authTargetToken": "启用目标令牌认证",
         "authGatewayToken": "启用网关令牌认证",
-        "authHeader": "启用基于 Header 的认证",
-        "authHeaderAuthority": "Header 授权方名称",
+        "authHeader": "启用基于请求头的认证",
+        "authHeaderAuthority": "请求头授权方名称",
         "authGatewayTokenKey": "网关安全令牌键",
         "authCertificate": "启用基于证书的认证",
-        "rolloutApproval": "Rollout 需要批准",
-        "rolloutAutostart": "启用自动 Rollout 启动",
-        "userConfirmationFlow": "DS 分配需要确认",
-        "actionsAutoclose": "有新 DS 分配时自动关闭操作",
+        "rolloutApproval": "发布需要批准",
+        "rolloutAutostart": "启用自动发布启动",
+        "userConfirmationFlow": "分发集分配需要确认",
+        "actionsAutoclose": "有新分发集分配时自动关闭操作",
         "maintenanceWindowPollCount": "维护窗口期间的轮询次数",
         "anonymousDownload": "允许匿名工件下载",
         "multiAssignments": "启用多分发集分配",
         "batchAssignments": "启用批量分配",
         "actionCleanupEnabled": "启用自动操作清理",
-        "actionCleanupExpiry": "清理的操作过期时间 (ms)",
+        "actionCleanupExpiry": "清理的操作过期时间（ms）",
         "actionCleanupStatus": "要清理的操作状态",
-        "implicitLock": "分配时隐式锁定 DS",
+        "implicitLock": "分配时隐式锁定分发集",
         "appVersion": "当前应用程序版本",
         "buildTime": "构建时间戳"
     },
@@ -98,8 +110,10 @@
         "loadFailedDesc": "无法获取系统配置。请检查您的权限。"
     },
     "approvalPolicy": {
-        "title": "批准策略 (本地)",
-        "desc": "定义 UI 管理层强制执行的额外批准规则。",
+        "title": "批准策略（本地）",
+        "desc": "定义界面管理层强制执行的额外批准规则。",
+        "active": "活动",
+        "targets": "目标",
         "rules": {
             "target_count": {
                 "title": "目标限制",
@@ -107,7 +121,7 @@
             },
             "tag": {
                 "title": "受限标签",
-                "desc": "如果目标具有特定标签 (如生产环境) 则需要批准"
+                "desc": "如果目标具有特定标签（如生产环境）则需要批准"
             },
             "target_type": {
                 "title": "受限类型",
@@ -115,7 +129,7 @@
             },
             "time_range": {
                 "title": "非工作时间",
-                "desc": "如果在特定时间窗口内调度 Rollout 则需要批准"
+                "desc": "如果在特定时间窗口内调度发布则需要批准"
             }
         }
     }

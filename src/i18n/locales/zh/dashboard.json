@@ -43,7 +43,7 @@
         "notAvailable": "N/A",
         "criticalErrors": "严重错误",
         "window24h": "过去 24 小时窗口",
-        "realtimeSample": "实时采样 ({{count}} 台设备)",
+        "realtimeSample": "实时采样（{{count}} 台设备）",
         "alertBadge": "告警",
         "requiresAttention": "需要注意",
         "allClear": "一切正常",
@@ -51,18 +51,30 @@
         "pausedRollouts": "已暂停发布",
         "scheduledReadyRollouts": "已调度 / 就绪",
         "delayedActions": "延迟操作",
-        "newTargets24h": "新增目标 (24h)",
+        "newTargets24h": "新增目标（24h）",
         "neverConnected": "从未连接",
-        "canceledActions24h": "已取消操作 (24h)",
-        "errorActions24h": "错误操作 (24h)"
+        "canceledActions24h": "已取消操作（24h）",
+        "errorActions24h": "错误操作（24h）",
+        "excellent": "优秀",
+        "good": "良好",
+        "poor": "较差",
+        "onTrack": "进度正常",
+        "inProgressStatus": "进行中",
+        "behind": "进度落后",
+        "acceptable": "可接受",
+        "highStatus": "较高",
+        "secure": "安全",
+        "moderate": "一般",
+        "atRisk": "存在风险",
+        "target": "目标"
     },
     "charts": {
         "deviceStatus": "设备状态",
         "actionStatus": "操作状态分布",
-        "failureAnalysis": "失败分析 (24h)",
+        "failureAnalysis": "失败分析（24h）",
         "versionMap": "固件版本分布",
         "availability": "可用性",
-        "successRate": "成功率 (24h)",
+        "successRate": "成功率（24h）",
         "pendingActions": "挂起操作",
         "totalTargets": "总目标数",
         "online": "在线",
@@ -86,9 +98,10 @@
         "deploymentRate": "部署率",
         "deploymentRateDesc": "目标完成率",
         "targets": "目标",
+        "actions": "操作",
         "rolloutStatus": "发布状态",
         "totalRollouts": "共 {{count}} 个发布",
-        "actionStatus": "操作状态 (24h)",
+        "actionStatus": "操作状态（24h）",
         "actionTrend": "操作量趋势",
         "actionTrendDesc": "过去 24 小时活动",
         "actionsLabel": "操作",
@@ -123,7 +136,7 @@
         }
     },
     "recentActions": {
-        "title": "最近操作 (24h)",
+        "title": "最近操作（24h）",
         "target": "目标",
         "distribution": "分发集",
         "status": "状态",
@@ -146,7 +159,8 @@
         "title": "最近设备活动"
     },
     "deviceGrid": {
-        "title": "设备状态"
+        "title": "设备状态",
+        "empty": "暂无设备"
     },
     "activeUpdates": {
         "title": "活动更新",
@@ -222,7 +236,7 @@
         "longestDelays": "最长延迟"
     },
     "delayedActions": {
-        "title": "延迟操作 (>10m/30m)",
+        "title": "延迟操作（>10m/30m）",
         "target": "目标",
         "distribution": "分发集",
         "forceType": "强制类型",
@@ -247,8 +261,23 @@
         "enter": "进入专注模式",
         "exit": "退出专注模式"
     },
+    "sections": {
+        "decision": "决策支持",
+        "operations": "活动操作",
+        "analytics": "性能分析",
+        "trends": "趋势与历史"
+    },
+    "quick": {
+        "totalDevices": "总设备数",
+        "online": "在线",
+        "activeActions": "活动操作",
+        "pendingApprovals": "待审批",
+        "activeRollouts": "活动发布",
+        "stats": "快速统计"
+    },
     "ticker": {
         "title": "实时动态",
+        "events": "个事件",
         "empty": "过去 24 小时内无高优先级事件",
         "type": {
             "action": "操作",
@@ -257,6 +286,28 @@
             "alert": "告警",
             "info": "信息"
         }
+    },
+    "delayWidget": {
+        "title": "目标请求延迟",
+        "subtitle": "距上次轮询的时间",
+        "average": "平均延迟",
+        "longestDelays": "最长延迟",
+        "top": "前 {{count}} 项"
+    },
+    "accessibility": {
+        "header": "仪表板页头",
+        "manualRefresh": "手动刷新仪表板数据",
+        "openSettings": "打开仪表板设置",
+        "quickStats": "快速统计",
+        "healthSummary": "系统健康概览",
+        "deviceAvailability": "当前在线且响应的设备比例",
+        "deploymentProgress": "已完成部署的目标比例",
+        "errorRate": "过去一小时失败操作的比例",
+        "securityCoverage": "已启用安全令牌的设备比例",
+        "kpiSection": "关键绩效指标",
+        "operationsSection": "活动操作",
+        "trendsSection": "趋势与分析",
+        "signalsSection": "信号与告警"
     },
     "version": {
         "fragmentationTitle": "碎片化指数",
@@ -278,20 +329,26 @@
         "activeRollouts": "活动发布",
         "securityCoverage": "安全覆盖率",
         "attention": "需要注意",
-        "stable": "稳定"
+        "stable": "稳定",
+        "critical": "严重"
     },
     "health": {
         "title": "系统健康概览",
         "totalTargets": "总目标数",
         "updating": "更新中",
-        "errorRate1h": "错误率 (1h)",
+        "errorRate1h": "错误率（1h）",
         "pausedRollouts": "已暂停发布",
         "infoTooltip": "系统健康度根据过去一小时内的已暂停发布和错误率计算得出",
         "pausedRolloutsReason": "{{count}} 个发布已暂停",
         "errorRolloutsReason": "{{count}} 个发布处于错误状态",
         "highErrorRateReason": "错误率 {{rate}}% 超过 5% 阈值",
         "moderateErrorRateReason": "错误率 {{rate}}% 超过 2% 阈值",
-        "viewAnalysis": "查看分析"
+        "viewAnalysis": "查看分析",
+        "loadingText": "加载中...",
+        "registeredDevices": "已注册设备",
+        "updatingTooltip": "当前正在接收更新的设备",
+        "errorRateTooltip": "过去一小时的错误率",
+        "pausedRolloutsTooltip": "当前已暂停的发布"
     },
     "activeRollouts": {
         "resume": "开始",
@@ -368,11 +425,11 @@
         "delayedActions": "延迟操作",
         "pendingApprovals": "待批准项目",
         "noItems": "一切正常",
-        "highErrorTargets": "可靠性警报 (高错误率目标)",
+        "highErrorTargets": "可靠性警报（高错误率目标）",
         "allHealthy": "所有目标健康"
     },
     "statusTrend": {
-        "title": "状态趋势 (24h)",
+        "title": "状态趋势（24h）",
         "subtitle": "每小时操作状态汇总",
         "successRate": "成功",
         "actionsTotal": "项",
@@ -380,7 +437,10 @@
         "running": "进行中",
         "error": "错误",
         "rolloutStart": "发布开始",
-        "rolloutPause": "发布暂停"
+        "rolloutPause": "发布暂停",
+        "totalActions": "操作总数",
+        "avgSuccessRate": "平均成功率",
+        "avgSuccessRateTooltip": "所选时间范围内所有操作的平均成功率"
     },
     "hygiene": {
         "title": "设备卫健度",
@@ -389,6 +449,10 @@
         "orphanTip": "未分配给任何分发集的目标",
         "neverConnected": "从未连接",
         "criticalOffline": "更新期间离线",
-        "fleetCoverage": "设备覆盖率: {{percentage}}%"
-    }
+        "fleetCoverage": "设备覆盖率：{{percentage}}%"
+    },
+    "enterFullscreen": "进入全屏",
+    "exitFullscreen": "退出全屏",
+    "settings": "仪表板设置",
+    "notifications": "通知"
 }

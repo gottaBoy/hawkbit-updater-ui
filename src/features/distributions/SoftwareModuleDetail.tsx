@@ -23,6 +23,7 @@ import styled from 'styled-components';
 import { useNotification } from '@/hooks/useNotification';
 
 import { formatBytes } from '@/utils/formatUtils';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 
 const FullWidthSpace = styled(Space)`
     width: 100%;
@@ -260,12 +261,13 @@ const SoftwareModuleDetail: React.FC = () => {
                 rowKey="id"
                 loading={isArtifactsLoading}
                 pagination={false}
-                scroll={{ y: 360 }}
+                scroll={{ x: TABLE_SCROLL_X, y: 360 }}
                 columns={[
                     {
                         title: t('detail.artifactsColumns.filename'),
                         dataIndex: 'providedFilename',
                         key: 'providedFilename',
+                        width: TABLE_COLUMN_WIDTH.longName,
                         render: (text) => (
                             <Space>
                                 <FileOutlined />
@@ -277,11 +279,13 @@ const SoftwareModuleDetail: React.FC = () => {
                         title: t('detail.artifactsColumns.size'),
                         dataIndex: 'size',
                         key: 'size',
+                        width: TABLE_COLUMN_WIDTH.number,
                         render: (size) => size ? formatBytes(size) : '-',
                     },
                     {
                         title: t('detail.artifactsColumns.hashes'),
                         key: 'hashes',
+                        width: TABLE_COLUMN_WIDTH.description,
                         render: (_, record: MgmtArtifact) => (
                             <Space direction="vertical" size="small">
                                 <Tag style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--ant-font-size-sm)' }}>MD5: {record.hashes?.md5?.substring(0, 8)}...</Tag>
@@ -293,6 +297,7 @@ const SoftwareModuleDetail: React.FC = () => {
                     {
                         title: t('detail.artifactsColumns.actions'),
                         key: 'actions',
+                        width: TABLE_COLUMN_WIDTH.actionsWide,
                         render: (_, record: MgmtArtifact) => (
                             <Space>
                                 <Tooltip title={t('detail.verification.title')}>

@@ -17,6 +17,7 @@ import { useGetDistributionSets } from '@/api/generated/distribution-sets/distri
 import { useTranslation } from 'react-i18next';
 import { buildWildcardSearch } from '@/utils/fiql';
 import { StandardModal } from '@/components/patterns';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 
 const { Text } = Typography;
 
@@ -220,18 +221,23 @@ const SavedFiltersModal: React.FC<SavedFiltersModalProps> = ({
             title: t('savedFilters.columns.name'),
             dataIndex: 'name',
             key: 'name',
+            width: TABLE_COLUMN_WIDTH.name,
+            ellipsis: true,
             render: (name: string) => <Text strong>{name || '-'}</Text>,
         },
         {
             title: t('savedFilters.columns.query'),
             dataIndex: 'query',
             key: 'query',
+            width: TABLE_COLUMN_WIDTH.description,
+            ellipsis: true,
             render: (query: string) => <Text code>{query || '-'}</Text>,
         },
         {
             title: t('savedFilters.columns.autoAssign'),
             dataIndex: 'autoAssignDistributionSet',
             key: 'autoAssignDistributionSet',
+            width: TABLE_COLUMN_WIDTH.name,
             render: (_: number | undefined, record: MgmtTargetFilterQuery) => {
                 if (!record.autoAssignDistributionSet) {
                     return <Text type="secondary">-</Text>;
@@ -248,12 +254,15 @@ const SavedFiltersModal: React.FC<SavedFiltersModalProps> = ({
             title: t('savedFilters.columns.updated'),
             dataIndex: 'lastModifiedAt',
             key: 'lastModifiedAt',
+            width: TABLE_COLUMN_WIDTH.dateTime,
             render: (value: number | undefined) =>
                 value ? dayjs(value).format('YYYY-MM-DD HH:mm') : '-',
         },
         {
             title: t('savedFilters.columns.actions'),
             key: 'actions',
+            width: TABLE_COLUMN_WIDTH.actionsWide,
+            fixed: 'right' as const,
             render: (_: unknown, record: MgmtTargetFilterQuery) => (
                 <Space>
                     <Button size="small" onClick={() => onApply(record)}>
@@ -312,6 +321,7 @@ const SavedFiltersModal: React.FC<SavedFiltersModalProps> = ({
                         columns={columns}
                         loading={isLoading}
                         pagination={false}
+                        scroll={{ x: TABLE_SCROLL_X }}
                     />
                 )}
             </StandardModal>

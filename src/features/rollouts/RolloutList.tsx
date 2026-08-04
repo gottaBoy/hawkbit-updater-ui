@@ -16,6 +16,7 @@ import { StatusTag, ListSummary, Highlighter } from '@/components/common';
 import type { ColumnsType } from '@/types/rc-table';
 import { useListFilterStore } from '@/stores/useListFilterStore';
 import { axiosInstance } from '@/api/axios-instance';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 
 const { Text } = Typography;
 
@@ -184,26 +185,28 @@ const RolloutList: React.FC<RolloutListProps> = ({ standalone = true }) => {
             title: t('common:id'),
             dataIndex: 'id',
             key: 'id',
-            width: 60,
+            width: TABLE_COLUMN_WIDTH.id,
             render: (id) => <Text style={{ fontSize: 'var(--ant-font-size-sm)', fontFamily: 'var(--font-mono)', color: '#666' }}>{id}</Text>,
         },
         {
             title: t('columns.name'),
             dataIndex: 'name',
             key: 'name',
-            width: 200,
+            width: TABLE_COLUMN_WIDTH.name,
             sorter: (a, b) => (a.name ?? '').localeCompare(b.name ?? ''),
             render: (value: string) => (
-                <Text strong ellipsis style={{ maxWidth: 180, fontSize: 'var(--ant-font-size-sm)', fontFamily: 'var(--font-mono)' }}>
-                    <Highlighter text={value} search={globalSearch} />
-                </Text>
+                <Tooltip title={value} placement="topLeft">
+                    <Text strong ellipsis style={{ width: '100%', fontSize: 'var(--ant-font-size-sm)', fontFamily: 'var(--font-mono)' }}>
+                        <Highlighter text={value} search={globalSearch} />
+                    </Text>
+                </Tooltip>
             ),
         },
         {
             title: t('columns.totalTargets'),
             dataIndex: 'totalTargets',
             key: 'totalTargets',
-            width: 100,
+            width: TABLE_COLUMN_WIDTH.number,
             render: (value: number) => (
                 <Text style={{ fontSize: 'var(--ant-font-size-sm)' }}>{value || 0}</Text>
             ),
@@ -212,14 +215,14 @@ const RolloutList: React.FC<RolloutListProps> = ({ standalone = true }) => {
             title: t('columns.status'),
             dataIndex: 'status',
             key: 'status',
-            width: 130,
+            width: TABLE_COLUMN_WIDTH.status,
             render: (status: string) => <StatusTag status={status} />,
         },
         {
             title: t('common:table.createdAt'),
             dataIndex: 'createdAt',
             key: 'createdAt',
-            width: 120,
+            width: TABLE_COLUMN_WIDTH.dateTime,
             render: (date: string) => date ? (
                 <Text style={{ fontSize: 'var(--ant-font-size-sm)' }}>{dayjs(date).format('YYYY-MM-DD HH:mm')}</Text>
             ) : (
@@ -229,7 +232,7 @@ const RolloutList: React.FC<RolloutListProps> = ({ standalone = true }) => {
         {
             title: t('columns.progress'),
             key: 'progress',
-            width: 150,
+            width: TABLE_COLUMN_WIDTH.progress,
             render: (_, record) => {
                 let percent = 0;
                 if (record.status === 'finished') {
@@ -252,7 +255,7 @@ const RolloutList: React.FC<RolloutListProps> = ({ standalone = true }) => {
         {
             title: t('columns.actions'),
             key: 'actions',
-            width: 100,
+            width: TABLE_COLUMN_WIDTH.actionsWide,
             fixed: 'right',
             render: (_, record) => (
                 <Space size={0} className="action-cell">
@@ -434,7 +437,7 @@ const RolloutList: React.FC<RolloutListProps> = ({ standalone = true }) => {
                     onSelectionChange={setSelectedRowKeys}
                     pagination={false}
                     onChange={handleTableChange}
-                    scroll={{ x: 800 }}
+                    scroll={{ x: TABLE_SCROLL_X }}
                     onFetchNextPage={fetchNextPage}
                     hasNextPage={hasNextPage}
                     isFetchingNextPage={isFetchingNextPage}

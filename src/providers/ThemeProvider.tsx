@@ -4,7 +4,6 @@ import { useThemeStore } from '@/stores/useThemeStore';
 import { lightTheme, darkTheme } from '@/theme';
 
 import { useLanguageStore } from '@/stores/useLanguageStore';
-import ko_KR from 'antd/locale/ko_KR';
 import en_US from 'antd/locale/en_US';
 import zh_CN from 'antd/locale/zh_CN';
 
@@ -20,7 +19,6 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     // Determine AntD locale
     const locale = useMemo(() => {
         switch (language) {
-            case 'ko': return ko_KR;
             case 'zh': return zh_CN;
             case 'en':
             default:

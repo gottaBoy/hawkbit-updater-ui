@@ -4,6 +4,13 @@
         "title": "Distributions Management",
         "subtitle": "Manage software and updates"
     },
+    "menu": {
+        "distributionSets": "Distribution Sets",
+        "softwareModules": "Software Modules",
+        "tags": "Tags",
+        "setTypes": "Distribution Set Types",
+        "moduleTypes": "Software Module Types"
+    },
     "sets": {
         "title": "Distribution Sets"
     },
@@ -140,6 +147,9 @@
         }
     },
     "detail": {
+        "invalidId": "Invalid resource ID",
+        "notFound": "Resource not found",
+        "notFoundDescription": "The requested resource does not exist or is no longer available.",
         "description": "Detailed configuration and assigned modules for this distribution set",
         "moduleDescription": "Software module artifacts, metadata, and usage statistics",
         "overview": "Overview",
@@ -312,6 +322,7 @@
     },
     "tagManagement": {
         "title": "Distribution Set Tag Management",
+        "description": "Manage distribution set tags",
         "dsTagTitle": "Distribution Set Tags",
         "addTag": "Add Tag",
         "editTag": "Edit Tag",
@@ -411,6 +422,17 @@
         "noNewModules": "No new modules to create",
         "noModulesSelected": "No modules assigned",
         "typeRequired": "Please select a type"
+    },
+    "bulkDelete": {
+        "title": "Bulk Delete Distribution Sets",
+        "processing": "Deleting...",
+        "success": "{{count}} distribution sets deleted",
+        "partialSuccess": "{{success}} deleted, {{failed}} failed",
+        "failed": "Delete failed",
+        "confirmMessage": "Are you sure you want to delete {{count}} distribution sets?",
+        "confirmDesc": "This action cannot be undone.",
+        "errorTitle": "Some deletions failed",
+        "andMore": "...and {{count}} more"
     },
     "values": {
         "yes": "Yes",

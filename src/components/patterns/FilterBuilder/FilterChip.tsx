@@ -7,10 +7,12 @@ const ChipContainer = styled(Tag)`
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 10px 6px 12px;
+    max-width: 100%;
+    height: 30px;
+    margin: 0;
+    padding: 4px 8px 4px 10px;
     border-radius: 8px;
     font-size: 13px;
-    margin: 4px;
     background: rgba(var(--color-primary-rgb), 0.08);
     border: 1px solid rgba(var(--color-primary-rgb), 0.2);
     color: var(--ant-color-primary);
@@ -23,11 +25,10 @@ const ChipContainer = styled(Tag)`
     }
 
     .filter-field {
-        font-weight: 700;
+        font-weight: 600;
         opacity: 0.8;
-        font-size: 11px;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
+        font-size: 12px;
+        letter-spacing: 0;
     }
 
     .filter-operator {
@@ -36,6 +37,10 @@ const ChipContainer = styled(Tag)`
     }
 
     .filter-value {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
         font-weight: 700;
         color: var(--text-title);
     }
@@ -59,7 +64,6 @@ const RemoveButton = styled(Button)`
         &:hover {
             color: var(--ant-color-error);
             background: rgba(var(--color-error-rgb), 0.1);
-            transform: scale(1.1);
         }
     }
 `;

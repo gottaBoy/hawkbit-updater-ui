@@ -29,6 +29,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { StandardDetailLayout } from '@/components/layout';
 import { useNotification } from '@/hooks/useNotification';
 import styled from 'styled-components';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 
 const FullWidthSpace = styled(Space)`
     width: 100%;
@@ -181,6 +182,7 @@ const DistributionSetDetail: React.FC = () => {
             title: t('list.columns.name'),
             dataIndex: 'name',
             key: 'name',
+            width: TABLE_COLUMN_WIDTH.name,
             render: (text, record) => (
                 <a onClick={() => navigate(`/distributions/modules/${record.id}`)}>{text}</a>
             )
@@ -189,18 +191,21 @@ const DistributionSetDetail: React.FC = () => {
             title: t('list.columns.version'),
             dataIndex: 'version',
             key: 'version',
+            width: TABLE_COLUMN_WIDTH.version,
             render: (text) => <Tag color="blue" style={{ fontFamily: 'var(--font-mono)', margin: 0 }}>{text}</Tag>,
         },
         {
             title: t('list.columns.type'),
             dataIndex: 'typeName',
             key: 'typeName',
+            width: TABLE_COLUMN_WIDTH.type,
             render: (text) => <Tag color="blue" style={{ margin: 0 }}>{text || t('common:notSelected')}</Tag>,
         },
         {
             title: t('list.columns.vendor'),
             dataIndex: 'vendor',
             key: 'vendor',
+            width: TABLE_COLUMN_WIDTH.vendor,
         },
     ];
 
@@ -221,6 +226,7 @@ const DistributionSetDetail: React.FC = () => {
                 loading={isModulesLoading}
                 pagination={false}
                 columns={columns}
+                scroll={{ x: TABLE_SCROLL_X }}
             />
             <AssignModuleModal
                 visible={isAssignModalVisible}

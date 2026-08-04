@@ -15,11 +15,11 @@ export const PageContainer = styled.div<{
   padding: ${({ $noPadding }) => ($noPadding ? '0' : '0')};
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
   min-height: 0; /* Important for flex scrolling */
 
   @media (max-width: 768px) {
-    gap: 16px;
+    gap: 12px;
   }
 `;
 
@@ -37,9 +37,9 @@ export const PageHeader = styled.header`
 export const PageTitle = styled.h1`
   font-family: var(--font-sans);
   font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
-  letter-spacing: var(--letter-spacing-tight);
+  letter-spacing: 0;
   margin: 0;
   color: var(--ant-color-text);
 
@@ -64,12 +64,12 @@ export const PageDescription = styled.p`
 export const PageContent = styled.main`
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
   flex: 1;
   min-height: 0;
 
   @media (max-width: 768px) {
-    gap: 16px;
+    gap: 12px;
   }
 `;
 
@@ -97,11 +97,11 @@ export const PageGrid = styled.div<{
     auto-fill,
     minmax(${({ $minWidth = '300px' }) => $minWidth}, 1fr)
   );
-  gap: ${({ $gap = 20 }) => $gap}px;
+  gap: ${({ $gap = 16 }) => $gap}px;
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 12px;
   }
 `;
 
@@ -159,7 +159,7 @@ export const CardGrid = styled.div<{ $minCardWidth?: string }>`
     auto-fit,
     minmax(${({ $minCardWidth = '280px' }) => $minCardWidth}, 1fr)
   );
-  gap: 20px;
+  gap: 16px;
 
   @media (max-width: 1200px) {
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -167,7 +167,7 @@ export const CardGrid = styled.div<{ $minCardWidth?: string }>`
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 12px;
   }
 `;
 

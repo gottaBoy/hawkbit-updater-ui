@@ -20,6 +20,7 @@ import type { ColumnsType } from '@/types/rc-table';
 import { useListFilterStore } from '@/stores/useListFilterStore';
 import { useServerTable } from '@/hooks/useServerTable';
 import { buildQueryFromFilterValues, buildWildcardSearch } from '@/utils/fiql';
+import { TABLE_SCROLL_X } from '@/constants/table';
 
 interface MgmtTagRequestBodyPost {
     name: string;
@@ -285,7 +286,7 @@ const TargetTagList: React.FC<TargetTagListProps> = ({ standalone = true }) => {
                         loading={isLoading || isFetching}
                         pagination={false}
                         onChange={handleTableChange}
-                        scroll={{ x: 700 }}
+                        scroll={{ x: TABLE_SCROLL_X }}
                         onFetchNextPage={fetchNextPage}
                         hasNextPage={hasNextPage}
                         isFetchingNextPage={isFetchingNextPage}

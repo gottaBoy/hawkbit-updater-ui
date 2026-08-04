@@ -8,6 +8,7 @@ import { ActionCell, type ActionCellProps } from '@/components/common/ActionCell
 import { StatusTag } from '@/components/common/StatusTag';
 import { EditableCell } from '@/components/common/EditableCell';
 import { EditableColorCell } from '@/components/common/EditableColorCell';
+import { TABLE_COLUMN_WIDTH } from '@/constants/table';
 
 /**
  * Creates a standard ID column
@@ -17,7 +18,7 @@ export function createIdColumn<T>(t: TFunction): ColumnType<T> {
         title: t('common:table.id'),
         dataIndex: 'id',
         key: 'id',
-        width: 80,
+        width: TABLE_COLUMN_WIDTH.id,
         sorter: true,
         render: (id: number | string) => <IdText>{id}</IdText>,
     };
@@ -34,7 +35,7 @@ export function createColoredNameColumn<T extends { id?: number | string; name?:
     onClick?: (record: T) => void;
     useTag?: boolean;
 }): ColumnType<T> {
-    const { t, width = 200, editable = false, onEdit, onClick, useTag = true } = options;
+    const { t, width = TABLE_COLUMN_WIDTH.name, editable = false, onEdit, onClick, useTag = true } = options;
 
     return {
         title: t('common:table.name', { defaultValue: 'Name' }),
@@ -84,7 +85,7 @@ export function createNameColumn<T extends { id?: number | string; name?: string
     onEdit?: (record: T, value: string) => void | Promise<void>;
     onClick?: (record: T) => void;
 }): ColumnType<T> {
-    const { t, width = 200, editable = false, onEdit, onClick } = options;
+    const { t, width = TABLE_COLUMN_WIDTH.name, editable = false, onEdit, onClick } = options;
 
     return {
         title: t('common:table.name', { defaultValue: 'Name' }),
@@ -119,16 +120,18 @@ export function createNameColumn<T extends { id?: number | string; name?: string
  */
 export function createDescriptionColumn<T>(options: {
     t: TFunction;
+    width?: number;
     editable?: boolean;
     onEdit?: (record: T, value: string) => void | Promise<void>;
 }): ColumnType<T> {
-    const { t, editable = false, onEdit } = options;
+    const { t, width = TABLE_COLUMN_WIDTH.description, editable = false, onEdit } = options;
 
     return {
         title: t('common:table.description', { defaultValue: 'Description' }),
         dataIndex: 'description',
         key: 'description',
-        ellipsis: true,
+        width,
+        ellipsis: { showTitle: false },
         render: (text: string, record: T) => {
             if (editable && onEdit) {
                 return (
@@ -140,7 +143,11 @@ export function createDescriptionColumn<T>(options: {
                     />
                 );
             }
-            return <SecondarySmallText>{text || '-'}</SecondarySmallText>;
+            return (
+                <Tooltip title={text || undefined} placement="topLeft">
+                    <SecondarySmallText ellipsis>{text || '-'}</SecondarySmallText>
+                </Tooltip>
+            );
         },
     };
 }
@@ -154,7 +161,7 @@ export function createStatusColumn<T>(options: {
     showIcon?: boolean;
     dataIndex?: string;
 }): ColumnType<T> {
-    const { t, width = 130, showIcon = false, dataIndex = 'status' } = options;
+    const { t, width = TABLE_COLUMN_WIDTH.status, showIcon = false, dataIndex = 'status' } = options;
 
     return {
         title: t('common:table.status', { defaultValue: 'Status' }),
@@ -179,7 +186,7 @@ export function createDateColumn<T>(options: {
     const {
         t,
         dataIndex,
-        width = 130,
+        width = TABLE_COLUMN_WIDTH.dateTime,
         format = 'YYYY-MM-DD HH:mm',
         showRelative = false,
     } = options;
@@ -215,7 +222,7 @@ export function createVersionColumn<T>(options: {
     width?: number;
     color?: string;
 }): ColumnType<T> {
-    const { t, width = 100, color = 'blue' } = options;
+    const { t, width = TABLE_COLUMN_WIDTH.version, color = 'blue' } = options;
 
     return {
         title: t('common:table.version', { defaultValue: 'Version' }),
@@ -236,7 +243,7 @@ export function createTypeColumn<T>(options: {
     dataIndex?: string;
     color?: string | ((record: T) => string | undefined);
 }): ColumnType<T> {
-    const { t, width = 120, dataIndex = 'typeName', color = 'blue' } = options;
+    const { t, width = TABLE_COLUMN_WIDTH.type, dataIndex = 'typeName', color = 'blue' } = options;
 
     return {
         title: t('common:table.type', { defaultValue: 'Type' }),
@@ -262,7 +269,7 @@ export function createColorColumn<T extends { id?: number | string; colour?: str
     editable?: boolean;
     onUpdate?: (record: T, color: string) => Promise<void>;
 }): ColumnType<T> {
-    const { t, width = 100, editable = false, onUpdate } = options;
+    const { t, width = TABLE_COLUMN_WIDTH.color, editable = false, onUpdate } = options;
 
     return {
         title: t('common:table.color', { defaultValue: 'Color' }),
@@ -294,7 +301,7 @@ export function createActionsColumn<T extends { id?: number | string }>(options:
 }): ColumnType<T> {
     const {
         t,
-        width = 100,
+        width = TABLE_COLUMN_WIDTH.actions,
         onView,
         onEdit,
         onDelete,
@@ -333,7 +340,7 @@ export function createTagNameColumn<T extends { name?: string; colour?: string }
     t: TFunction;
     width?: number;
 }): ColumnType<T> {
-    const { t, width = 180 } = options;
+    const { t, width = TABLE_COLUMN_WIDTH.name } = options;
 
     return {
         title: t('common:table.name', { defaultValue: 'Name' }),

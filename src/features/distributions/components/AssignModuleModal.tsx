@@ -5,6 +5,7 @@ import { useGetSoftwareModules } from '@/api/generated/software-modules/software
 import type { MgmtSoftwareModule } from '@/api/generated/model';
 import { Input, Button, Flex } from 'antd';
 import { ReloadOutlined } from '@ant-design/icons';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 
 interface AssignModuleModalProps {
     visible: boolean;
@@ -93,21 +94,28 @@ const AssignModuleModal: React.FC<AssignModuleModalProps> = ({
             title: t('list.columns.name'),
             dataIndex: 'name',
             key: 'name',
+            width: TABLE_COLUMN_WIDTH.name,
+            ellipsis: true,
         },
         {
             title: t('list.columns.version'),
             dataIndex: 'version',
             key: 'version',
+            width: TABLE_COLUMN_WIDTH.version,
         },
         {
             title: t('list.columns.type'),
             dataIndex: 'typeName',
             key: 'typeName',
+            width: TABLE_COLUMN_WIDTH.type,
+            ellipsis: true,
         },
         {
             title: t('list.columns.vendor'),
             dataIndex: 'vendor',
             key: 'vendor',
+            width: TABLE_COLUMN_WIDTH.vendor,
+            ellipsis: true,
         },
     ];
 
@@ -150,6 +158,7 @@ const AssignModuleModal: React.FC<AssignModuleModalProps> = ({
                 loading={isLoading}
                 size="small"
                 style={{ marginTop: 16 }}
+                scroll={{ x: TABLE_SCROLL_X }}
             />
         </Modal>
     );

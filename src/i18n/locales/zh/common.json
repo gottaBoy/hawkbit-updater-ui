@@ -1,10 +1,21 @@
 {
     "appName": "HawkBit 更新管理器",
     "app": {
-        "title": "更新器 UI"
+        "title": "更新器界面"
+    },
+    "roles": {
+        "admin": "管理员",
+        "operator": "运维人员"
     },
     "updated": "更新于",
     "createdAt": "创建于",
+    "id": "ID",
+    "items": "项",
+    "targets": "目标",
+    "active": "活动",
+    "more": "更多",
+    "cancel": "取消",
+    "error": "错误",
     "nav": {
         "home": "首页",
         "dashboard": "仪表板",
@@ -31,6 +42,9 @@
         "tags": "标签",
         "tagsAndTypes": "标签和类型",
         "typesAndTags": "类型和标签",
+        "filter": "筛选",
+        "clear": "清除",
+        "results": "个结果",
         "targetTags": "目标标签",
         "dsTags": "分发集标签",
         "smTypes": "软件模块类型"
@@ -47,6 +61,8 @@
         "description": "跨目标、发布、分发集、标签和类型搜索",
         "resultsFor": "搜索结果：",
         "closeHint": "使用 {{key}} 关闭",
+        "results": "结果",
+        "tryDifferentKeywords": "请尝试其他关键词",
         "tabs": {
             "all": "所有结果"
         }
@@ -94,7 +110,8 @@
         "live": "实时",
         "idle": "空闲",
         "active": "活动",
-        "locked": "已锁定"
+        "locked": "已锁定",
+        "current": "当前"
     },
     "actions": {
         "save": "保存",
@@ -132,7 +149,16 @@
         "more": "更多",
         "filter": "筛选",
         "clear": "清除",
-        "results": "结果"
+        "results": "结果",
+        "all": "全部",
+        "showAll": "显示全部",
+        "done": "完成",
+        "previous": "上一步",
+        "viewDetails": "查看详情",
+        "createSet": "创建分发集",
+        "createModule": "创建软件模块",
+        "deleteSelected": "删除选中项",
+        "copied": "已复制"
     },
     "messages": {
         "success": "操作成功完成。",
@@ -173,6 +199,7 @@
         "ILLEGAL_STATE": "无法在当前状态下处理请求。",
         "LOCKED_BY_OTHER_PROCESS": "资源被其他进程锁定。",
         "HAWKBIT_SERVER_ERROR_TARGET_TYPE_INCOMPATIBLE": "目标类型不兼容。",
+        "NETWORK_ERROR": "网络请求失败。",
         "generic": {
             "400": "错误请求。",
             "401": "需要认证。",
@@ -215,8 +242,8 @@
         "value": "值",
         "builder": {
             "title": "高级筛选构建器",
-            "and": "并且 (AND)",
-            "or": "或者 (OR)",
+            "and": "并且",
+            "or": "或者",
             "addGroup": "添加组",
             "addRule": "添加规则"
         }
@@ -231,6 +258,7 @@
         "color": "颜色",
         "createdAt": "创建时间",
         "lastModifiedAt": "修改时间",
+        "lastModified": "最后修改",
         "actions": "操作",
         "noResults": "未找到结果。",
         "rowsPerPage": "每页行数",
@@ -279,11 +307,10 @@
         "systemMode": "系统",
         "account": "账户",
         "logout": "注销",
-        "customizeUI": "自定义 UI"
+        "customizeUI": "自定义界面"
     },
     "languages": {
-        "en": "English",
-        "ko": "한국어",
+        "en": "英语",
         "zh": "中文"
     },
     "form": {
@@ -304,7 +331,27 @@
         "ofTotal": "总错误中",
         "targets": "个目标",
         "andMoreCount": "以及另外 {{count}} 个",
-        "viewAll": "查看全部"
+        "viewAll": "查看全部",
+        "notAvailable": "不可用"
+    },
+    "footer": {
+        "rightsReserved": "Zota Web。保留所有权利。"
+    },
+    "errorBoundary": {
+        "tryAgain": "重试",
+        "goHome": "返回首页",
+        "reportIssue": "报告问题",
+        "developmentDetails": "错误详情（仅开发环境）",
+        "errorMessage": "错误信息：",
+        "stackTrace": "堆栈跟踪：",
+        "componentStack": "组件堆栈：",
+        "widgetError": "组件错误",
+        "unknownError": "发生未知错误",
+        "networkError": "网络连接错误，请检查网络连接后重试。",
+        "timeoutError": "请求超时，服务器可能响应缓慢或暂时不可用。",
+        "sessionExpired": "会话已过期，请重新登录。",
+        "forbidden": "您没有访问此资源的权限。",
+        "unexpectedError": "发生意外错误"
     },
     "columnCustomizer": {
         "title": "自定义列",
@@ -329,9 +376,10 @@
     "optional": "可选",
     "noDescription": "无描述",
     "uiSettings": {
-        "title": "UI 自定义",
+        "title": "界面自定义",
         "description": "自定义应用程序标题徽标。更改保存在您的浏览器中。",
         "headerLogo": "标题徽标",
+        "logoPreview": "徽标预览",
         "defaultLogo": "默认徽标",
         "imageSource": "图片来源",
         "enterUrl": "输入图片网址...",
@@ -343,7 +391,7 @@
         "or": "- 或 -",
         "messages": {
             "tooLarge": "图片太大，无法存储在本地存储中。",
-            "saved": "UI 设置已保存",
+            "saved": "界面设置已保存",
             "reset": "已恢复默认设置",
             "onlyImages": "您只能上传图片文件！",
             "sizeLimit": "图片必须小于 2MB！"
@@ -357,7 +405,7 @@
         "errorTitle": "错误",
         "networkError": "网络错误",
         "rolloutFailed": "发布失败",
-        "rolloutFailedDesc": "发布 \"{{name}}\" 失败。"
+        "rolloutFailedDesc": "发布“{{name}}”失败。"
     },
     "errors": {
         "somethingWentWrong": "出现了问题",
@@ -375,7 +423,23 @@
         "selectionStatus": "选择状态",
         "filterSearch": "筛选和搜索",
         "loading": "正在加载内容",
-        "navigateHome": "返回首页"
+        "navigateHome": "返回首页",
+        "openNavigation": "打开导航",
+        "sectionNavigation": "分区导航"
+    },
+    "websocket": {
+        "status": {
+            "connected": "实时",
+            "connecting": "连接中",
+            "error": "错误",
+            "disconnected": "离线"
+        },
+        "tooltip": {
+            "connected": "实时更新已启用",
+            "connecting": "正在建立连接……",
+            "error": "连接错误，当前使用备用模式",
+            "disconnected": "连接已断开，当前使用备用模式"
+        }
     },
     "selection": {
         "allPageSelected": "此页面上的所有 {{count}} 个项目已被选中。",

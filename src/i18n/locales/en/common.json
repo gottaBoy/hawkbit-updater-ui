@@ -3,11 +3,23 @@
     "app": {
         "title": "Updater UI"
     },
+    "roles": {
+        "admin": "Administrator",
+        "operator": "Operator"
+    },
     "updated": "Updated",
     "createdAt": "Created At",
+    "id": "ID",
+    "items": "items",
+    "targets": "targets",
+    "active": "active",
+    "more": "more",
+    "cancel": "Cancel",
+    "error": "Error",
     "nav": {
         "home": "Home",
         "dashboard": "Dashboard",
+        "overview": "Overview",
         "targets": "Targets",
         "targetList": "Targets",
         "viewList": "View List",
@@ -98,7 +110,8 @@
         "live": "Live",
         "idle": "Idle",
         "active": "Active",
-        "locked": "Locked"
+        "locked": "Locked",
+        "current": "Current"
     },
     "actions": {
         "save": "Save",
@@ -135,7 +148,17 @@
         "settings": "Settings",
         "more": "More",
         "filter": "Filter",
-        "clear": "Clear"
+        "clear": "Clear",
+        "all": "All",
+        "showAll": "Show all",
+        "results": "results",
+        "done": "Done",
+        "previous": "Previous",
+        "viewDetails": "View details",
+        "createSet": "Create distribution set",
+        "createModule": "Create software module",
+        "deleteSelected": "Delete selected",
+        "copied": "Copied"
     },
     "messages": {
         "success": "Operation completed successfully.",
@@ -184,6 +207,7 @@
         "ILLEGAL_STATE": "Cannot process request in current state.",
         "LOCKED_BY_OTHER_PROCESS": "Resource is locked by another process.",
         "HAWKBIT_SERVER_ERROR_TARGET_TYPE_INCOMPATIBLE": "Target type is incompatible.",
+        "NETWORK_ERROR": "Network request failed.",
         "generic": {
             "400": "Bad Request.",
             "401": "Authentication required.",
@@ -242,6 +266,7 @@
         "color": "Color",
         "createdAt": "Created At",
         "lastModifiedAt": "Last Modified",
+        "lastModified": "Last Modified",
         "actions": "Actions",
         "noResults": "No results found.",
         "rowsPerPage": "Rows per page",
@@ -301,7 +326,6 @@
     },
     "languages": {
         "en": "English",
-        "ko": "한국어",
         "zh": "中文"
     },
     "form": {
@@ -325,6 +349,25 @@
         "andMoreCount": "and {{count}} more",
         "viewAll": "View All",
         "notAvailable": "N/A"
+    },
+    "footer": {
+        "rightsReserved": "Zota Web. All rights reserved."
+    },
+    "errorBoundary": {
+        "tryAgain": "Try again",
+        "goHome": "Go home",
+        "reportIssue": "Report issue",
+        "developmentDetails": "Error details (development only)",
+        "errorMessage": "Error message:",
+        "stackTrace": "Stack trace:",
+        "componentStack": "Component stack:",
+        "widgetError": "Widget error",
+        "unknownError": "An unknown error occurred",
+        "networkError": "Network connection error. Please check your internet connection and try again.",
+        "timeoutError": "The request timed out. The server might be slow or unavailable.",
+        "sessionExpired": "Your session has expired. Please log in again.",
+        "forbidden": "You do not have permission to access this resource.",
+        "unexpectedError": "An unexpected error occurred"
     },
     "columnCustomizer": {
         "title": "Customize Columns",
@@ -351,6 +394,7 @@
         "title": "UI Customization",
         "description": "Customize the application header logo. Changes are saved to your browser.",
         "headerLogo": "Header Logo",
+        "logoPreview": "Logo preview",
         "defaultLogo": "Default Logo",
         "imageSource": "Image Source",
         "enterUrl": "Enter image URL...",
@@ -394,7 +438,23 @@
         "selectionStatus": "Selection status",
         "filterSearch": "Filter and search",
         "loading": "Loading content",
-        "navigateHome": "Navigate to home"
+        "navigateHome": "Navigate to home",
+        "openNavigation": "Open navigation",
+        "sectionNavigation": "Section navigation"
+    },
+    "websocket": {
+        "status": {
+            "connected": "Live",
+            "connecting": "Connecting",
+            "error": "Error",
+            "disconnected": "Offline"
+        },
+        "tooltip": {
+            "connected": "Real-time updates active",
+            "connecting": "Establishing connection...",
+            "error": "Connection error - using backup mode",
+            "disconnected": "Disconnected - using backup mode"
+        }
     },
     "selection": {
         "allPageSelected": "All {{count}} items on this page are selected.",

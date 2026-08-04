@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Table, Button, Modal, Form, Input, message, Space, Popconfirm, type TableProps } from 'antd';
 import { PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
 import type { TFunction } from 'i18next';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 
 interface MetadataBase {
     key: string;
@@ -142,16 +143,19 @@ export const GenericMetadataTab = <TMetadata extends MetadataBase, TCreateVariab
             title: t('metadataTab.key'),
             dataIndex: 'key',
             key: 'key',
+            width: TABLE_COLUMN_WIDTH.longName,
         },
         {
             title: t('metadataTab.value'),
             dataIndex: 'value',
             key: 'value',
+            width: TABLE_COLUMN_WIDTH.description,
         },
         ...(extraColumns || []),
         {
             title: t('list.columns.actions'),
             key: 'actions',
+            width: TABLE_COLUMN_WIDTH.actions,
             render: (_: unknown, record: TMetadata) => (
                 <Space>
                     {isAdmin && (
@@ -190,6 +194,7 @@ export const GenericMetadataTab = <TMetadata extends MetadataBase, TCreateVariab
                 rowKey={rowKey}
                 loading={isLoading}
                 pagination={false}
+                scroll={{ x: TABLE_SCROLL_X }}
             />
 
             <Modal

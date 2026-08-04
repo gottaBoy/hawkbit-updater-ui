@@ -17,6 +17,7 @@ import { useListFilterStore } from '@/stores/useListFilterStore';
 import { useServerTable } from '@/hooks/useServerTable';
 import { ListSummary } from '@/components/common';
 import { buildQueryFromFilterValues, buildWildcardSearch } from '@/utils/fiql';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 
 interface DistributionSetTypeListProps {
     standalone?: boolean;
@@ -175,7 +176,7 @@ const DistributionSetTypeList: React.FC<DistributionSetTypeListProps> = ({ stand
             title: t('typeManagement.columns.key'),
             dataIndex: 'key',
             key: 'key',
-            width: 150,
+            width: TABLE_COLUMN_WIDTH.key,
             sorter: true,
             render: (text: string) => <Tag style={{ fontSize: 'var(--ant-font-size-sm)', margin: 0 }}>{text}</Tag>,
         },
@@ -274,7 +275,7 @@ const DistributionSetTypeList: React.FC<DistributionSetTypeListProps> = ({ stand
                         pagination={false}
                         loading={isLoading || isFetching}
                         onChange={handleTableChange}
-                        scroll={{ x: 800 }}
+                        scroll={{ x: TABLE_SCROLL_X }}
                         onFetchNextPage={fetchNextPage}
                         hasNextPage={hasNextPage}
                         isFetchingNextPage={isFetchingNextPage}

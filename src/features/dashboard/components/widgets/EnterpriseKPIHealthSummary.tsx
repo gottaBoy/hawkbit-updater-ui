@@ -389,7 +389,7 @@ export const EnterpriseKPIHealthSummary: React.FC<EnterpriseKPIHealthSummaryProp
                     <span>
                         {overallStatus === 'healthy' && t('snapshot.stable', 'Healthy')}
                         {overallStatus === 'warning' && t('snapshot.attention', 'Warning')}
-                        {overallStatus === 'critical' && 'Critical'}
+                        {overallStatus === 'critical' && t('snapshot.critical')}
                     </span>
                 </StatusBadge>
             </CardHeader>
@@ -399,13 +399,13 @@ export const EnterpriseKPIHealthSummary: React.FC<EnterpriseKPIHealthSummaryProp
                     <MetricHeader>
                         <MetricLabel>
                             {t('snapshot.onlineRate', 'Device Availability')}
-                            <Tooltip title="Percentage of devices currently online and responsive">
+                            <Tooltip title={t('accessibility.deviceAvailability')}>
                                 <InfoCircleOutlined style={{ fontSize: '12px', cursor: 'help' }} />
                             </Tooltip>
                         </MetricLabel>
                         <TrendIndicator $trend={getTrendIndicator(onlineRate, { good: 90, bad: 70 })}>
                             {renderTrendIcon(getTrendIndicator(onlineRate, { good: 90, bad: 70 }))}
-                            {onlineRate !== null ? `${onlineRate.toFixed(1)}%` : 'N/A'}
+                            {onlineRate !== null ? `${onlineRate.toFixed(1)}%` : t('kpi.notAvailable')}
                         </TrendIndicator>
                     </MetricHeader>
                     <EnhancedProgressBar>
@@ -427,13 +427,13 @@ export const EnterpriseKPIHealthSummary: React.FC<EnterpriseKPIHealthSummaryProp
                     <MetricHeader>
                         <MetricLabel>
                             {t('snapshot.deploymentRate', 'Deployment Progress')}
-                            <Tooltip title="Percentage of targets with completed deployments">
+                            <Tooltip title={t('accessibility.deploymentProgress')}>
                                 <InfoCircleOutlined style={{ fontSize: '12px', cursor: 'help' }} />
                             </Tooltip>
                         </MetricLabel>
                         <TrendIndicator $trend={getTrendIndicator(deploymentRate, { good: 80, bad: 50 })}>
                             {renderTrendIcon(getTrendIndicator(deploymentRate, { good: 80, bad: 50 }))}
-                            {deploymentRate !== null ? `${deploymentRate.toFixed(1)}%` : 'N/A'}
+                            {deploymentRate !== null ? `${deploymentRate.toFixed(1)}%` : t('kpi.notAvailable')}
                         </TrendIndicator>
                     </MetricHeader>
                     <EnhancedProgressBar>
@@ -455,13 +455,13 @@ export const EnterpriseKPIHealthSummary: React.FC<EnterpriseKPIHealthSummaryProp
                     <MetricHeader>
                         <MetricLabel>
                             {t('snapshot.errorRate', 'Error Rate (1h)')}
-                            <Tooltip title="Percentage of actions that failed in the last hour">
+                            <Tooltip title={t('accessibility.errorRate')}>
                                 <InfoCircleOutlined style={{ fontSize: '12px', cursor: 'help' }} />
                             </Tooltip>
                         </MetricLabel>
                         <TrendIndicator $trend={errorRate !== null && errorRate > 2 ? 'down' : 'up'}>
                             {errorRate !== null && errorRate > 2 ? <ArrowUpOutlined /> : <CheckCircleFilled />}
-                            {errorRate !== null ? `${errorRate.toFixed(1)}%` : 'N/A'}
+                            {errorRate !== null ? `${errorRate.toFixed(1)}%` : t('kpi.notAvailable')}
                         </TrendIndicator>
                     </MetricHeader>
                     <EnhancedProgressBar>
@@ -484,7 +484,7 @@ export const EnterpriseKPIHealthSummary: React.FC<EnterpriseKPIHealthSummaryProp
                         <MetricHeader>
                             <MetricLabel>
                                 {t('snapshot.securityCoverage', 'Security Coverage')}
-                                <Tooltip title="Percentage of devices with security tokens enabled">
+                                <Tooltip title={t('accessibility.securityCoverage')}>
                                     <InfoCircleOutlined style={{ fontSize: '12px', cursor: 'help' }} />
                                 </Tooltip>
                             </MetricLabel>

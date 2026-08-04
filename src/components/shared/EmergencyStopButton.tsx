@@ -307,7 +307,7 @@ export const EmergencyStopButton: React.FC<EmergencyStopButtonProps> = ({
                                                 </Text>
                                             </RolloutInfo>
                                             <Tag color="processing" style={{ borderRadius: 2 }}>
-                                                {t('status.running', { ns: 'common' })}
+                                                {t('common:status.running')}
                                             </Tag>
                                         </RolloutItem>
                                     )}

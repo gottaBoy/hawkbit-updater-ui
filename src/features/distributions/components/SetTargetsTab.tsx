@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import dayjs from 'dayjs';
 import type { ColumnsType } from '@/types/rc-table';
 import type { MgmtTarget } from '@/api/generated/model';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 
 const { Text } = Typography;
 
@@ -46,6 +47,7 @@ const SetTargetsTab: React.FC<SetTargetsTabProps> = ({ distributionSetId }) => {
             title: t('targets:table.controllerId'),
             dataIndex: 'controllerId',
             key: 'controllerId',
+            width: TABLE_COLUMN_WIDTH.name,
             render: (_text: string, record: MgmtTarget) => {
                 const targetId = getTargetId(record);
                 return targetId ? (
@@ -59,18 +61,21 @@ const SetTargetsTab: React.FC<SetTargetsTabProps> = ({ distributionSetId }) => {
             title: t('targets:table.name'),
             dataIndex: 'name',
             key: 'name',
+            width: TABLE_COLUMN_WIDTH.name,
             render: (text: string, record: MgmtTarget) => text || record.controllerId || <Text type="secondary">-</Text>,
         },
         {
             title: t('targets:form.description'),
             dataIndex: 'description',
             key: 'description',
-            ellipsis: true,
+            width: TABLE_COLUMN_WIDTH.description,
+            ellipsis: { showTitle: false },
             render: (text: string | undefined) => text || <Text type="secondary">-</Text>,
         },
         {
             title: t('targets:table.lastControllerRequest'),
             key: 'lastContact',
+            width: TABLE_COLUMN_WIDTH.dateTime,
             render: (_value: unknown, record: MgmtTarget) => {
                 const timestamp = view === 'installed'
                     ? record.installedAt
@@ -114,6 +119,7 @@ const SetTargetsTab: React.FC<SetTargetsTabProps> = ({ distributionSetId }) => {
                     }}
                     onChange={(p) => setPagination({ current: p.current || 1, pageSize: p.pageSize || 10 })}
                     size="small"
+                    scroll={{ x: TABLE_SCROLL_X }}
                 />
             )}
         </Space>

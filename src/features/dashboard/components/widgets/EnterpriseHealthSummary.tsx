@@ -377,11 +377,11 @@ export const EnterpriseHealthSummary: React.FC<EnterpriseHealthSummaryProps> = (
     const getStatusLabel = (status: HealthStatus) => {
         switch (status) {
             case 'SAFE':
-                return t('actionActivity.status.normal', 'System Healthy');
+                return t('actionActivity.status.normal');
             case 'WARNING':
-                return t('actionActivity.status.warning', 'Attention Required');
+                return t('actionActivity.status.warning');
             case 'CRITICAL':
-                return t('actionActivity.status.critical', 'Critical Issues');
+                return t('actionActivity.status.critical');
         }
     };
 
@@ -414,7 +414,7 @@ export const EnterpriseHealthSummary: React.FC<EnterpriseHealthSummaryProps> = (
             onClick={isClickable ? onAnalysisClick : undefined}
             role={isClickable ? 'button' : 'region'}
             tabIndex={isClickable ? 0 : -1}
-            aria-label="System health summary"
+            aria-label={t('accessibility.healthSummary')}
             aria-pressed={isClickable ? 'false' : undefined}
             onKeyDown={(e) => {
                 if (isClickable && (e.key === 'Enter' || e.key === ' ')) {
@@ -535,7 +535,7 @@ export const EnterpriseHealthSummary: React.FC<EnterpriseHealthSummaryProps> = (
                         onAnalysisClick();
                     }}
                 >
-                    {t('health.viewAnalysis', 'Analyze Issues')}
+                    {t('health.viewAnalysis')}
                 </ActionCTA>
             )}
         </EnterpriseContainer>

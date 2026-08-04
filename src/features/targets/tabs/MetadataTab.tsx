@@ -3,6 +3,7 @@ import { Table, Typography, Skeleton, Empty, Button, Space, Tooltip } from 'antd
 import type { TableProps } from 'antd';
 import { EditOutlined, DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 import type { PagedListMgmtMetadata, MgmtMetadata } from '@/api/generated/model';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 
 const { Text } = Typography;
 
@@ -42,13 +43,14 @@ const MetadataTab: React.FC<MetadataTabProps> = ({
             title: t('metadata.key'),
             dataIndex: 'key',
             key: 'key',
-            width: 250,
+            width: TABLE_COLUMN_WIDTH.longName,
             render: (text: string) => <Text strong>{text}</Text>,
         },
         {
             title: t('metadata.value'),
             dataIndex: 'value',
             key: 'value',
+            width: TABLE_COLUMN_WIDTH.description,
             render: (text: string) => (
                 <Text copyable style={{ wordBreak: 'break-all' }}>
                     {text || '-'}
@@ -62,7 +64,7 @@ const MetadataTab: React.FC<MetadataTabProps> = ({
         columns.push({
             title: t('table.actions'),
             key: 'actions',
-            width: 100,
+            width: TABLE_COLUMN_WIDTH.actions,
             render: (_, record) => (
                 <Space size="small">
                     <Tooltip title={t('common:actions.edit')}>
@@ -97,7 +99,8 @@ const MetadataTab: React.FC<MetadataTabProps> = ({
             <Table<MgmtMetadata>
                 columns={columns}
                 dataSource={metadata}
-                rowKey="key"
+            rowKey="key"
+            scroll={{ x: TABLE_SCROLL_X }}
                 pagination={metadata.length > 10 ? { pageSize: 10 } : false}
                 size="middle"
                 locale={{ emptyText: <Empty description={t('metadata.emptyText')} /> }}

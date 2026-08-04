@@ -5,22 +5,24 @@ import styled from 'styled-components';
 
 const StyledModal = styled(Modal)`
     .ant-modal-content {
-        border-radius: var(--ant-border-radius-lg, 20px);
+        border-radius: var(--ant-border-radius-lg, 8px);
+        background: var(--ant-color-bg-elevated);
+        backdrop-filter: none;
         overflow: hidden;
     }
 
     .ant-modal-header {
-        padding: var(--ant-padding-lg, 24px);
+        padding: var(--ant-padding-lg, 20px);
         margin: 0;
         border-bottom: 1px solid var(--ant-color-border-secondary);
     }
 
     .ant-modal-body {
-        padding: var(--ant-padding-lg, 24px);
+        padding: var(--ant-padding-lg, 20px);
     }
 
     .ant-modal-footer {
-        padding: var(--ant-padding-lg, 24px);
+        padding: var(--ant-padding-lg, 20px);
         border-top: 1px solid var(--ant-color-border-secondary);
     }
 `;

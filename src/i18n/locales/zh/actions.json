@@ -17,9 +17,9 @@
         "actions": "操作"
     },
     "forceTypes": {
-        "soft": "软 (Soft)",
-        "hard": "硬 (Hard)",
-        "forced": "强制 (Forced)"
+        "soft": "软",
+        "hard": "硬",
+        "forced": "强制"
     },
     "typeLabels": {
         "forced": "强制",
@@ -32,6 +32,7 @@
     },
     "filter": {
         "searchPlaceholder": "按目标搜索...",
+        "search": "搜索",
         "statusPlaceholder": "按状态筛选",
         "pending": "挂起",
         "running": "运行中",
@@ -85,8 +86,8 @@
         "addActionComingSoon": "操作创建功能即将推出。"
     },
     "polling": {
-        "live": "实时 (5s)",
-        "idle": "空闲 (30s)"
+        "live": "实时（5s）",
+        "idle": "空闲（30s）"
     },
     "lastUpdated": "更新于",
     "bulk": {
@@ -101,6 +102,7 @@
     },
     "detail": {
         "pageTitle": "操作详情",
+        "invalidId": "操作 ID 无效",
         "description": "操作执行时间轴、状态更新和目标反馈",
         "back": "返回",
         "backToActions": "返回操作列表",
@@ -121,8 +123,8 @@
             "createdAt": "创建时间",
             "lastModified": "最后修改",
             "detailStatus": "详细状态",
-            "rollout": "Rollout",
-            "rolloutName": "Rollout 名称",
+            "rollout": "发布",
+            "rolloutName": "发布名称",
             "weight": "权重",
             "target": "目标",
             "distributionSet": "分发集"
@@ -157,7 +159,7 @@
         "statusDistribution": "操作状态分布",
         "activeSummary": "活动摘要",
         "activeActions": "活动操作",
-        "recentActions": "最近操作 (24h)",
+        "recentActions": "最近操作（24h）",
         "noActiveActions": "无活动操作",
         "noRecentActions": "无最近操作",
         "viewAllActions": "查看所有操作"
@@ -174,5 +176,6 @@
     },
     "history": {
         "title": "操作历史"
-    }
+    },
+    "empty": "暂无操作"
 }

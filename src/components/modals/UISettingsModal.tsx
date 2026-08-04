@@ -115,7 +115,7 @@ export const UISettingsModal: React.FC<UISettingsModalProps> = ({ open, onClose 
 
             <PreviewContainer>
                 {tempLogo ? (
-                    <img src={tempLogo} alt="Logo Preview" />
+                    <img src={tempLogo} alt={t('uiSettings.logoPreview')} />
                 ) : (
                     <Text type="secondary">{t('uiSettings.defaultLogo')}</Text>
                 )}

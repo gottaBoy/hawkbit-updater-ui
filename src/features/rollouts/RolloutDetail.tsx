@@ -47,6 +47,7 @@ import { StatusTag } from '@/components/common';
 import { PageLayout, SectionCard } from '@/components/patterns';
 import RolloutActionConfirmModal, { type RolloutActionType } from './components/RolloutActionConfirmModal';
 import { useNotification } from '@/hooks/useNotification';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 
 const { Text } = Typography;
 
@@ -290,13 +291,13 @@ const RolloutDetail: React.FC = () => {
     const finishedTargets = statusPerTarget.finished || 0;
     const errorTargets = statusPerTarget.error || 0;
 
-    const canStart = rolloutData?.status === 'ready';
-    const canPause = rolloutData?.status === 'running';
-    const canResume = rolloutData?.status === 'paused';
-    const canApprove = rolloutData?.status === 'waiting_for_approval';
+    const canStart = isAdmin && rolloutData?.status === 'ready';
+    const canPause = isAdmin && rolloutData?.status === 'running';
+    const canResume = isAdmin && rolloutData?.status === 'paused';
+    const canApprove = isAdmin && rolloutData?.status === 'waiting_for_approval';
     // hawkBit only allows POST …/retry when rollout status is FINISHED; API has no rollout "error" state (failed targets are in totalTargetsPerStatus.error).
-    const canRetry = rolloutData?.status === 'finished' && errorTargets > 0;
-    const canDelete = ['ready', 'finished', 'error'].includes(rolloutData?.status || '');
+    const canRetry = isAdmin && rolloutData?.status === 'finished' && errorTargets > 0;
+    const canDelete = isAdmin && ['ready', 'finished', 'error'].includes(rolloutData?.status || '');
 
     // Calculate overall progress
     // If rollout is finished, always show 100%
@@ -309,18 +310,20 @@ const RolloutDetail: React.FC = () => {
             title: t('columns.id'),
             dataIndex: 'id',
             key: 'id',
-            width: 80,
+            width: TABLE_COLUMN_WIDTH.id,
         },
         {
             title: t('columns.name'),
             dataIndex: 'name',
             key: 'name',
+            width: TABLE_COLUMN_WIDTH.name,
+            ellipsis: true,
         },
         {
             title: t('columns.status'),
             dataIndex: 'status',
             key: 'status',
-            width: 120,
+            width: TABLE_COLUMN_WIDTH.status,
             render: (status: string) => (
                 <StatusTag status={status} />
             ),
@@ -328,13 +331,13 @@ const RolloutDetail: React.FC = () => {
         {
             title: t('columns.totalTargets'),
             key: 'totalTargets',
-            width: 120,
+            width: TABLE_COLUMN_WIDTH.number,
             render: (_, record) => (record as unknown as { totalTargets?: number }).totalTargets || 0,
         },
         {
             title: t('columns.progress'),
             key: 'progress',
-            width: 200,
+            width: TABLE_COLUMN_WIDTH.progress,
             render: (_, record) => {
                 const rec = record as unknown as {
                     totalTargets?: number;
@@ -348,10 +351,27 @@ const RolloutDetail: React.FC = () => {
                 if (rec.status === 'finished') {
                     percent = 100;
                 }
-                return <Progress percent={percent} size="small" />;
+                const errors = rec.totalTargetsPerStatus?.error || 0;
+                return <Progress percent={percent} size="small" status={errors > 0 ? 'exception' : 'normal'} />;
+            },
+        },
+        {
+            title: t('detail.labels.errorTargets'),
+            key: 'errors',
+            width: TABLE_COLUMN_WIDTH.number,
+            render: (_, record) => {
+                const rec = record as unknown as { totalTargetsPerStatus?: Record<string, number> };
+                const errors = rec.totalTargetsPerStatus?.error || 0;
+                return <Text type={errors > 0 ? 'danger' : 'secondary'} strong={errors > 0}>{errors}</Text>;
             },
         },
     ];
+
+    const deployGroups = [...(groupsData?.content || [])].sort((left, right) => {
+        const leftErrors = (left as unknown as { totalTargetsPerStatus?: Record<string, number> }).totalTargetsPerStatus?.error || 0;
+        const rightErrors = (right as unknown as { totalTargetsPerStatus?: Record<string, number> }).totalTargetsPerStatus?.error || 0;
+        return rightErrors - leftErrors;
+    });
 
     const headerActions = (
         <Space wrap>
@@ -402,19 +422,6 @@ const RolloutDetail: React.FC = () => {
                         {t('detail.controls.deny')}
                     </Button>
                 </>
-            )}
-            {canRetry && (
-                <Popconfirm
-                    title={t('detail.controls.retryConfirm')}
-                    onConfirm={handleRetry}
-                >
-                    <Button
-                        icon={<ReloadOutlined />}
-                        loading={retryMutation.isPending}
-                    >
-                        {t('detail.controls.retry')}
-                    </Button>
-                </Popconfirm>
             )}
             {canDelete && (
                 <Popconfirm
@@ -467,6 +474,46 @@ const RolloutDetail: React.FC = () => {
             loading={isLoading}
             useCardWrapper={false}
         >
+            {errorTargets > 0 && (
+                <Alert
+                    type="error"
+                    showIcon
+                    title={t('detail.risk.failedTitle', { count: errorTargets })}
+                    description={t('detail.risk.failedDescription')}
+                    action={canRetry ? (
+                        <Button
+                            danger
+                            icon={<ReloadOutlined />}
+                            onClick={handleRetry}
+                            loading={retryMutation.isPending}
+                        >
+                            {t('detail.controls.retry')}
+                        </Button>
+                    ) : undefined}
+                    style={{ marginBottom: 16 }}
+                />
+            )}
+
+            {rolloutData?.status === 'waiting_for_approval' && (
+                <Alert
+                    type="warning"
+                    showIcon
+                    title={t('detail.risk.approvalTitle')}
+                    description={t('detail.risk.approvalDescription', { count: totalTargets })}
+                    style={{ marginBottom: 16 }}
+                />
+            )}
+
+            {rolloutData?.status === 'paused' && (
+                <Alert
+                    type="info"
+                    showIcon
+                    title={t('detail.risk.pausedTitle')}
+                    description={t('detail.risk.pausedDescription')}
+                    style={{ marginBottom: 16 }}
+                />
+            )}
+
             {isAdmin && !canStart && !canPause && !canResume && !canApprove && !canRetry && !canDelete && (
                 <SectionCard style={{ marginBottom: 16 }}>
                     <Text type="secondary">{t('detail.noActions')}</Text>
@@ -475,20 +522,28 @@ const RolloutDetail: React.FC = () => {
 
             <SectionCard title={t('detail.overviewTitle')} loading={isLoading} style={{ marginBottom: 16 }}>
                 <Row gutter={[16, 16]}>
-                    <Col xs={24} md={8}>
+                    <Col xs={12} md={8}>
                         <Statistic title={t('detail.labels.totalTargets')} value={totalTargets} />
                     </Col>
-                    <Col xs={24} md={8}>
+                    <Col xs={12} md={8}>
                         <Statistic title={t('detail.labels.finishedTargets')} value={finishedTargets} />
                     </Col>
-                    <Col xs={24} md={8}>
-                        <Statistic title={t('detail.labels.errorTargets')} value={errorTargets} />
+                    <Col xs={12} md={8}>
+                        <Statistic
+                            title={t('detail.labels.errorTargets')}
+                            value={errorTargets}
+                            styles={errorTargets > 0 ? { content: { color: 'var(--ant-color-error)' } } : undefined}
+                        />
                     </Col>
                 </Row>
 
                 <div style={{ marginTop: 16 }}>
                     <Text type="secondary">{t('detail.labels.overallProgress')}</Text>
-                    <Progress percent={overallProgress} style={{ marginTop: 8 }} />
+                    <Progress
+                        percent={overallProgress}
+                        status={errorTargets > 0 ? 'exception' : 'normal'}
+                        style={{ marginTop: 8 }}
+                    />
                 </div>
 
                 <Descriptions bordered column={2} style={{ marginTop: 16 }}>
@@ -502,7 +557,7 @@ const RolloutDetail: React.FC = () => {
                             ? dayjs(rolloutData.createdAt).format('YYYY-MM-DD HH:mm:ss')
                             : '-'}
                     </Descriptions.Item>
-                    <Descriptions.Item label={t('detail.labels.lastModified')}>
+                    <Descriptions.Item label={t('detail.labels.lastModified')} span={2}>
                         {rolloutData?.lastModifiedAt
                             ? dayjs(rolloutData.lastModifiedAt).format('YYYY-MM-DD HH:mm:ss')
                             : '-'}
@@ -517,12 +572,12 @@ const RolloutDetail: React.FC = () => {
 
             <SectionCard title={t('detail.deployGroupsTitle')} loading={groupsLoading}>
                 <Table
-                    dataSource={groupsData?.content || []}
+                    dataSource={deployGroups}
                     columns={groupColumns}
                     rowKey="id"
                     pagination={false}
                     locale={{ emptyText: t('detail.emptyGroups') }}
-                    scroll={{ x: true }}
+                    scroll={{ x: TABLE_SCROLL_X }}
                 />
             </SectionCard>
 

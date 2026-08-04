@@ -94,20 +94,20 @@ export const MetricCard = styled.div`
 
 export const MetricLabel = styled(Text)`
     && {
-        font-size: 12px;
+        font-size: var(--font-size-sm);
         color: var(--ant-color-text-secondary);
         font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 0.02em;
+        letter-spacing: 0;
     }
 `;
 
 export const MetricValue = styled.div<{ $status?: 'normal' | 'warning' | 'critical' }>`
-    font-family: var(--font-mono, 'JetBrains Mono', monospace);
-    font-size: 26px;
-    font-weight: 700;
+    font-family: var(--font-sans);
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
     margin-top: 6px;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
     color: ${({ $status }) =>
         $status === 'critical' ? 'var(--ant-color-error)' :
             $status === 'warning' ? 'var(--ant-color-warning)' :
@@ -121,7 +121,7 @@ export const MetricValue = styled.div<{ $status?: 'normal' | 'warning' | 'critic
 
 export const ThresholdText = styled(Text)`
     && {
-        font-size: 11px;
+        font-size: var(--font-size-xs);
         color: var(--ant-color-text-quaternary);
         font-style: italic;
     }
@@ -146,14 +146,14 @@ export const BottleneckBanner = styled.div<{ $status: 'warning' | 'critical' }>`
 `;
 
 export const BottleneckHeader = styled(Flex) <{ color?: string }>`
-    font-weight: 700;
-    font-size: 14px;
+    font-weight: 600;
+    font-size: var(--font-size-base);
     color: ${({ color }) => color || 'inherit'};
 `;
 
 export const BottleneckDesc = styled(Text)`
     && {
-        font-size: 11px;
+        font-size: var(--font-size-xs);
         color: var(--ant-color-text-secondary);
         display: block;
         line-height: 1.4;

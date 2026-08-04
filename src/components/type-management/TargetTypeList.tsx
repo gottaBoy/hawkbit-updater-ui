@@ -25,6 +25,7 @@ import { useListFilterStore } from '@/stores/useListFilterStore';
 import { useServerTable } from '@/hooks/useServerTable';
 import { ListSummary } from '@/components/common';
 import { buildQueryFromFilterValues, buildWildcardSearch } from '@/utils/fiql';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 
 interface TargetTypeListProps {
     standalone?: boolean;
@@ -253,7 +254,7 @@ const TargetTypeList: React.FC<TargetTypeListProps> = ({ standalone = true }) =>
             title: t('typeManagement.key'),
             dataIndex: 'key',
             key: 'key',
-            width: 150,
+            width: TABLE_COLUMN_WIDTH.key,
             sorter: true,
             render: (key: string) => <SmallText>{key}</SmallText>,
         },
@@ -355,7 +356,7 @@ const TargetTypeList: React.FC<TargetTypeListProps> = ({ standalone = true }) =>
                         pagination={false}
                         loading={isLoading || isFetching}
                         onChange={handleTableChange}
-                        scroll={{ x: 800 }}
+                        scroll={{ x: TABLE_SCROLL_X }}
                         onFetchNextPage={fetchNextPage}
                         hasNextPage={hasNextPage}
                         isFetchingNextPage={isFetchingNextPage}

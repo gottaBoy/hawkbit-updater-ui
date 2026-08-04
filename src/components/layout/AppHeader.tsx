@@ -1,15 +1,12 @@
 import React from 'react';
-import { Layout, theme, Avatar, Typography, Dropdown, Divider, Badge, Menu, type MenuProps, Popover, Button } from 'antd';
-import { UserOutlined, LogoutOutlined, SettingOutlined, EditOutlined, BellOutlined } from '@ant-design/icons';
+import { Layout, Avatar, Typography, Dropdown, Divider, Badge, Menu, Drawer, type MenuProps, Popover, Button } from 'antd';
+import { UserOutlined, LogoutOutlined, SettingOutlined, EditOutlined, BellOutlined, MenuOutlined } from '@ant-design/icons';
 import {
     MdDashboard,
     MdDevices,
     MdInventory,
     MdRocketLaunch,
-    MdPlayArrow,
     MdAssignment,
-    MdLayers,
-    MdWidgets,
     MdExtension,
 } from 'react-icons/md';
 import styled from 'styled-components';
@@ -27,48 +24,98 @@ const { Header } = Layout;
 const { Text } = Typography;
 
 const StyledHeader = styled(Header)`
-    padding: 0 24px;
+    padding: 0 20px;
     height: 64px;
-    background: var(--glass-bg);
+    background: var(--ant-color-bg-container);
     display: flex;
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid var(--border-color);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
     position: sticky;
     top: 0;
     z-index: 100;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+
+    @media (max-width: 1220px) {
+        padding: 0 12px;
+    }
+
+    @media (max-width: 640px) {
+        height: 56px;
+
+        .ant-input-search {
+            width: 32px;
+
+            .ant-input {
+                width: 0;
+                padding-inline: 0;
+                border: 0;
+                opacity: 0;
+            }
+
+            .ant-input-group-addon,
+            .ant-input-search-button {
+                width: 32px;
+                padding: 0;
+            }
+        }
+    }
 `;
 
 const HeaderLeft = styled.div`
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 20px;
     flex: 1;
     min-width: 0;
+
+    @media (max-width: 640px) {
+        flex: 0 0 auto;
+        gap: 8px;
+    }
 `;
 
 const HeaderRight = styled.div`
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 8px;
+
+    @media (max-width: 640px) {
+        gap: 2px;
+
+        > .ant-divider {
+            display: none;
+        }
+
+        > div:first-child {
+            margin-right: 0 !important;
+        }
+    }
+`;
+
+const MobileMenuButton = styled(Button)`
+    display: none;
+
+    @media (max-width: 1220px) {
+        display: inline-flex;
+        flex: 0 0 auto;
+    }
 `;
 
 const LogoContainer = styled.div`
     display: flex;
     align-items: center;
-    gap: 14px;
+    flex: 0 0 auto;
+    gap: 10px;
     cursor: pointer;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    padding: 8px 12px;
-    border-radius: 12px;
-    margin-left: -8px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    margin-left: -4px;
   
   &:hover {
     background: rgba(var(--color-primary-rgb), 0.08);
-    transform: translateY(-1px);
+    transform: none;
   }
   
   &:active {
@@ -76,28 +123,28 @@ const LogoContainer = styled.div`
   }
   
   .logo-icon {
-    width: 38px;
-    height: 38px;
-    background: linear-gradient(135deg, var(--ant-color-primary) 0%, var(--ant-color-primary-active) 100%);
-    border-radius: 10px;
+    width: 34px;
+    height: 34px;
+    background: var(--ant-color-primary);
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
     font-size: 20px;
     font-weight: 700;
-    box-shadow: 0 4px 12px rgba(var(--color-primary-rgb), 0.3);
-    transition: box-shadow 0.25s ease;
+    box-shadow: none;
+    transition: background-color 0.2s ease;
   }
   
   &:hover .logo-icon {
-    box-shadow: 0 6px 16px rgba(var(--color-primary-rgb), 0.4);
+    background: var(--ant-color-primary-hover);
   }
   
   .logo-text {
-    font-size: 1.25rem;
+    font-size: 1.1rem;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
     color: var(--ant-color-text);
     display: flex;
     align-items: center;
@@ -107,18 +154,27 @@ const LogoContainer = styled.div`
   .version-badge {
     font-size: 0.65rem;
     font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 6px;
+    padding: 2px 6px;
+    border-radius: 4px;
     background: var(--ant-color-primary-bg);
     color: var(--ant-color-primary);
     border: 1px solid var(--ant-color-primary-border);
   }
 
   .custom-logo {
-    height: 38px;
+    height: 34px;
     width: auto;
     max-width: 180px;
     object-fit: contain;
+  }
+
+  @media (max-width: 640px) {
+    padding: 6px 4px;
+
+    .logo-text,
+    .version-badge {
+      display: none;
+    }
   }
 `;
 
@@ -126,7 +182,7 @@ const StyledMenu = styled(Menu)`
     flex: 1;
     border-bottom: none !important;
     background: transparent !important;
-    margin-left: 8px;
+    margin-left: 4px;
     font-weight: 500;
     font-size: 14px;
     line-height: 64px;
@@ -134,7 +190,7 @@ const StyledMenu = styled(Menu)`
     .ant-menu-item, .ant-menu-submenu {
         top: 0 !important;
         margin-bottom: 0 !important;
-        padding: 0 20px !important;
+        padding: 0 14px !important;
         height: 64px !important;
         line-height: 64px !important;
         
@@ -148,6 +204,10 @@ const StyledMenu = styled(Menu)`
     .ant-menu-item:hover, .ant-menu-submenu:hover {
         background: rgba(var(--color-primary-rgb), 0.06) !important;
     }
+
+    @media (max-width: 1220px) {
+        display: none;
+    }
 `;
 
 const SettingsGroup = styled.div`
@@ -156,14 +216,14 @@ const SettingsGroup = styled.div`
     gap: 4px;
     padding: 4px;
     background: var(--ant-color-fill-quaternary);
-    border-radius: 10px;
+    border-radius: 8px;
     border: 1px solid var(--ant-color-border-secondary);
 `;
 
 const HeaderDivider = styled(Divider)`
     && {
         height: 28px;
-        margin: 0 12px;
+        margin: 0 8px;
         border-color: var(--ant-color-border-secondary);
     }
 `;
@@ -175,10 +235,17 @@ const UserSection = styled.div`
     padding: 6px 10px 6px 14px;
     background: var(--ant-color-fill-quaternary);
     border: 1px solid var(--ant-color-border-secondary);
-    border-radius: 12px;
+    border-radius: 8px;
     cursor: pointer;
     transition: all 0.2s ease;
     height: 44px;
+
+    @media (max-width: 640px) {
+        padding: 6px;
+        border-color: transparent;
+        background: transparent;
+        height: 40px;
+    }
     
     &:hover {
         background: var(--ant-color-fill-tertiary);
@@ -194,6 +261,10 @@ const UserInfo = styled.div`
     max-width: 160px;
     min-width: 0;
     gap: 1px;
+
+    @media (max-width: 640px) {
+        display: none;
+    }
 `;
 
 const UserName = styled(Text)`
@@ -216,8 +287,8 @@ const UserRole = styled(Text)`
 `;
 
 const StyledAvatar = styled(Avatar)`
-    background: linear-gradient(135deg, var(--ant-color-primary) 0%, var(--ant-color-primary-active) 100%);
-    box-shadow: 0 2px 8px rgba(var(--color-primary-rgb), 0.3);
+    background: var(--ant-color-primary);
+    box-shadow: none;
     font-size: 14px;
 `;
 
@@ -228,17 +299,16 @@ interface AppHeaderProps {
 
 const AppHeader: React.FC<AppHeaderProps> = () => {
     const { t } = useTranslation();
-    const {
-        token: { colorBgContainer },
-    } = theme.useToken();
     const location = useLocation();
     const { user, role, logout } = useAuthStore();
     const navigate = useNavigate();
     const { customLogo } = useThemeStore();
     const [uiSettingsOpen, setUiSettingsOpen] = React.useState(false);
+    const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
     const { unreadCount } = useNotificationStore();
 
     const handleLogout = () => {
+        setMobileMenuOpen(false);
         logout();
         navigate('/login');
     };
@@ -307,9 +377,29 @@ const AppHeader: React.FC<AppHeaderProps> = () => {
         },
     ];
 
+    const handleNavigation = (path: string) => {
+        setMobileMenuOpen(false);
+        navigate(path);
+    };
+
+    const handleMobileMenuClick = ({ key }: { key: React.Key }) => {
+        const path = key === '/' ? '/' : key === 'targets-menu'
+            ? '/targets/list'
+            : key === 'distributions-menu'
+                ? '/distributions/sets'
+                : '/rollouts/list';
+        handleNavigation(path);
+    };
+
     return (
         <StyledHeader>
             <HeaderLeft>
+                <MobileMenuButton
+                    type="text"
+                    aria-label={t('common:accessibility.openNavigation', 'Open navigation')}
+                    icon={<MenuOutlined />}
+                    onClick={() => setMobileMenuOpen(true)}
+                />
                 <LogoContainer 
                     onClick={() => navigate('/')}
                     onKeyDown={(e) => {
@@ -374,7 +464,9 @@ const AppHeader: React.FC<AppHeaderProps> = () => {
                     <UserSection>
                         <UserInfo>
                             <UserName>{user}</UserName>
-                            <UserRole type="secondary">{role}</UserRole>
+                            <UserRole type="secondary">
+                                {role === 'Admin' ? t('roles.admin') : t('roles.operator')}
+                            </UserRole>
                         </UserInfo>
                         <Badge dot status="success" offset={[-2, 24]}>
                             <StyledAvatar icon={<UserOutlined />} size={30} />
@@ -383,6 +475,21 @@ const AppHeader: React.FC<AppHeaderProps> = () => {
                 </Dropdown>
             </HeaderRight>
             <UISettingsModal open={uiSettingsOpen} onClose={() => setUiSettingsOpen(false)} />
+            <Drawer
+                title={import.meta.env.VITE_LOGIN_TITLE || 'Zota Web'}
+                placement="left"
+                width={280}
+                open={mobileMenuOpen}
+                onClose={() => setMobileMenuOpen(false)}
+                styles={{ body: { padding: 8 }, header: { padding: '16px 20px' } }}
+            >
+                <Menu
+                    mode="inline"
+                    selectedKeys={getSelectedKeys()}
+                    onClick={handleMobileMenuClick}
+                    items={menuItems}
+                />
+            </Drawer>
         </StyledHeader>
     );
 };

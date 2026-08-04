@@ -3,7 +3,9 @@ import { persist, createJSONStorage } from 'zustand/middleware';
 import i18n from '@/i18n';
 import { STORAGE_KEYS } from '@/constants/config';
 
-export type Language = 'ko' | 'en' | 'zh';
+export type Language = 'en' | 'zh';
+
+const normalizeLanguage = (language?: string): Language => language?.toLowerCase().startsWith('zh') ? 'zh' : 'en';
 
 interface LanguageState {
     language: Language;
@@ -13,7 +15,7 @@ interface LanguageState {
 export const useLanguageStore = create<LanguageState>()(
     persist(
         (set) => ({
-            language: (i18n.language?.substring(0, 2) as Language) || 'ko',
+            language: normalizeLanguage(i18n.language),
             setLanguage: (lang) => {
                 i18n.changeLanguage(lang);
                 set({ language: lang });
@@ -24,8 +26,9 @@ export const useLanguageStore = create<LanguageState>()(
             storage: createJSONStorage(() => localStorage),
             onRehydrateStorage: () => (state) => {
                 // Sync i18n with persisted language on rehydration
-                if (state?.language) {
-                    i18n.changeLanguage(state.language);
+                if (state) {
+                    const language = normalizeLanguage(state.language);
+                    state.setLanguage(language);
                 }
             },
         }

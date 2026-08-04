@@ -147,7 +147,7 @@ export const ActionActivityWidget: React.FC<ActionActivityWidgetProps> = ({
                         </MetricValue>
                     </Tooltip>
                     <ThresholdText>
-                        {t('actionActivity.normalRange', 'Normal')}: {'<'} {completionTimeThreshold}m
+                        {t('actionActivity.normalRange', 'Normal')}: {'<'} {t('common:duration.minutes', { count: completionTimeThreshold })}
                     </ThresholdText>
                 </MetricCard>
             </Flex>

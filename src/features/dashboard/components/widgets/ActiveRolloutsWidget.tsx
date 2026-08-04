@@ -159,7 +159,7 @@ const ActiveRolloutItem: React.FC<ActiveRolloutItemProps> = ({
     const total = rollout.totalTargets || 0;
 
     const getStatusLabel = (status?: string) => {
-        if (!status) return 'Unknown';
+        if (!status) return t('common:status.unknown');
         return t(`common:status.${status.toLowerCase()}`, { defaultValue: status.toUpperCase() });
     };
 

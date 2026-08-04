@@ -12,6 +12,10 @@ const LanguageSelect = styled(Select)`
         .ant-select-selector {
             padding-left: 4px !important;
         }
+
+        @media (max-width: 640px) {
+            width: 100px;
+        }
     }
 `;
 
@@ -30,28 +34,14 @@ const FlagIcon = styled.span`
         height: 100%;
         object-fit: cover;
     }
+
+    @media (max-width: 640px) {
+        margin-right: 4px;
+    }
 `;
 
 // Simple SVG Flags
 const Flags = {
-    ko: (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
-            <rect fill="#fff" width="300" height="200" />
-            <circle cx="150" cy="100" r="50" fill="#c60c30" />
-            <path fill="#003478" d="M150 100A50 50 0 0 0 150 150A50 50 0 0 1 150 100z" />
-            <path fill="#c60c30" d="M150 100A50 50 0 0 1 150 50A50 50 0 0 0 150 100z" />
-            <g transform="translate(150,100)" fill="none" stroke="#000" strokeWidth="10" strokeLinecap="square">
-                <g>
-                    <path d="M-70-60l-20-10M-90-40l20 10M-95-50l25 12.5" />
-                    <path d="M-70 60l-20 10M-90 40l20-10M-95 50l25-12.5" strokeDasharray="37.5 5 37.5" />
-                </g>
-                <g transform="scale(-1,1)">
-                    <path d="M-70-60l-20-10M-90-40l20 10M-95-50l25 12.5" strokeDasharray="18 5 18" />
-                    <path d="M-70 60l-20 10M-90 40l20-10M-95 50l25-12.5" strokeDasharray="9 5 9 5 9" />
-                </g>
-            </g>
-        </svg>
-    ),
     en: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7410 3900">
             <rect width="7410" height="3900" fill="#b22234" />
@@ -97,7 +87,6 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className }) => {
     const { language, setLanguage } = useLanguageStore();
 
     const languageOptions = [
-        // { value: 'ko', label: <><FlagIcon>{Flags.ko}</FlagIcon>{t('languages.ko')}</> },
         { value: 'en', label: <><FlagIcon>{Flags.en}</FlagIcon>{t('languages.en')}</> },
         { value: 'zh', label: <><FlagIcon>{Flags.zh}</FlagIcon>{t('languages.zh')}</> },
     ];

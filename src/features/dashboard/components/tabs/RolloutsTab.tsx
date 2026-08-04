@@ -367,7 +367,7 @@ export const RolloutsTab: React.FC = () => {
                                 </IconBadge>
                                 <Flex vertical gap={0}>
                                     <ChartTitle>{t('overview.statusDistribution', 'Rollout Status')}</ChartTitle>
-                                    <ChartSubtitle type="secondary">{totalRollouts} total</ChartSubtitle>
+                                    <ChartSubtitle type="secondary">{totalRollouts} {t('common:table.total')}</ChartSubtitle>
                                 </Flex>
                             </Flex>
                         }
@@ -414,7 +414,7 @@ export const RolloutsTab: React.FC = () => {
                             </IconBadge>
                             <Flex vertical gap={0}>
                                 <ChartTitle>{t('overview.activeRollouts', 'Active Rollouts')}</ChartTitle>
-                                <ChartSubtitle type="secondary">{activeRollouts.length} active</ChartSubtitle>
+                                    <ChartSubtitle type="secondary">{activeRollouts.length} {t('common:status.active')}</ChartSubtitle>
                             </Flex>
                         </Flex>
                     }
@@ -459,7 +459,7 @@ export const RolloutsTab: React.FC = () => {
                                                     </ActivityTag>
                                                 </Flex>
                                                 <ActivityCaption type="secondary">
-                                                    {rollout.totalTargets || 0} targets
+                                                    {rollout.totalTargets || 0} {t('common:labels.targets')}
                                                 </ActivityCaption>
                                             </ActivityMeta>
                                         </ActivityRow>
@@ -496,7 +496,7 @@ export const RolloutsTab: React.FC = () => {
                             </IconBadge>
                             <Flex vertical gap={0}>
                                 <ChartTitle>{t('actions:overview.activeActions', 'Active Actions')}</ChartTitle>
-                                <ChartSubtitle type="secondary">{activeActionsItems.length} active</ChartSubtitle>
+                                    <ChartSubtitle type="secondary">{activeActionsItems.length} {t('common:status.active')}</ChartSubtitle>
                             </Flex>
                         </Flex>
                     }

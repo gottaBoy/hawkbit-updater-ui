@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import styled, { keyframes, css } from 'styled-components';
+import styled, { css } from 'styled-components';
 import { Card, Typography } from 'antd';
 
 import { fadeInUp, pulse, shimmer, IconBadge as SharedIconBadge } from './CommonStyles';
@@ -110,7 +110,7 @@ export const GradientTitle = styled(Typography.Title) <{ $theme?: keyof typeof O
         margin: 0;
         color: var(--ant-color-text);
         font-weight: 600;
-        letter-spacing: -0.01em;
+        letter-spacing: 0;
     }
 `;
 
@@ -119,6 +119,11 @@ export const TopRow = styled.div`
     gap: 10px;
     min-height: 140px;
     flex-shrink: 0;
+
+    @media (max-width: 1100px) {
+        flex-direction: column;
+        min-height: auto;
+    }
 `;
 
 export const BottomRow = styled.div`
@@ -126,6 +131,12 @@ export const BottomRow = styled.div`
     gap: 10px;
     min-height: 200px;
     flex: 1;
+
+    @media (max-width: 640px) {
+        flex-direction: column;
+        min-height: auto;
+        flex: none;
+    }
 `;
 
 export const KPIGridContainer = styled.div`
@@ -134,6 +145,13 @@ export const KPIGridContainer = styled.div`
     gap: 10px;
     flex: 0 0 240px;
     height: 100%;
+
+    @media (max-width: 1100px) {
+        width: 100%;
+        flex: none;
+        height: auto;
+        grid-auto-rows: minmax(112px, auto);
+    }
 `;
 
 export const ChartsContainer = styled.div`
@@ -141,12 +159,25 @@ export const ChartsContainer = styled.div`
     gap: 10px;
     flex: 1;
     min-width: 0;
+
+    @media (max-width: 1100px) {
+        width: 100%;
+        flex: none;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: minmax(220px, auto);
+    }
+
+    @media (max-width: 640px) {
+        grid-template-columns: 1fr;
+        grid-auto-rows: minmax(200px, auto);
+    }
 `;
 
 // Card Components - 심플하고 깔끔한 스타일
 export const OverviewStatsCard = styled(Card) <{ $accentColor?: string; $delay?: number; $pulse?: boolean }>`
     border: 1px solid var(--border-color);
-    border-radius: 12px;
+    border-radius: 8px;
     background: var(--bg-container);
     box-shadow: var(--shadow-sm);
     transition: all var(--transition-normal) var(--transition-gentle);
@@ -169,8 +200,8 @@ export const OverviewStatsCard = styled(Card) <{ $accentColor?: string; $delay?:
     }
 
     &:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--shadow-xl);
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-md);
         border-color: var(--ant-color-primary-border);
         
         &::before {
@@ -191,7 +222,7 @@ export const OverviewStatsCard = styled(Card) <{ $accentColor?: string; $delay?:
 
 export const OverviewChartCard = styled(Card) <{ $delay?: number; $theme?: keyof typeof OVERVIEW_THEMES }>`
     border: 1px solid var(--ant-color-border);
-    border-radius: 12px;
+    border-radius: 8px;
     background: var(--ant-color-bg-container);
     box-shadow: var(--shadow-sm);
     animation: ${fadeInUp} 0.25s ease-out;
@@ -208,8 +239,8 @@ export const OverviewChartCard = styled(Card) <{ $delay?: number; $theme?: keyof
     transition: all 0.2s ease;
 
     &:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--shadow-xl);
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-md);
         border-color: var(--ant-color-primary-border);
     }
     
@@ -243,13 +274,14 @@ export const OverviewListCard = styled(OverviewChartCard)``;
 export const IconBadge = styled(SharedIconBadge)``;
 
 export const BigNumber = styled.div<{ $color?: string }>`
-    font-family: var(--font-mono);
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 1;
+    font-family: var(--font-sans);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
     margin-bottom: 2px;
     color: ${props => props.$color || 'var(--ant-color-text)'};
-    letter-spacing: -0.05em;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
     transition: all 0.3s ease;
 `;
 
@@ -257,11 +289,10 @@ export const LiveIndicator = styled.div<{ $active?: boolean; $color?: string }>`
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.7rem;
+    font-size: var(--font-size-xs);
     color: ${props => props.$active ? (props.$color || 'var(--ant-color-success)') : 'var(--ant-color-text-quaternary)'};
     font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0;
     
     &::before {
         content: '';
@@ -315,9 +346,8 @@ export const StatusBadge = styled.div<{ $status?: string }>`
     padding: 6px 12px;
     border-radius: 8px;
     font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-weight: 600;
+    letter-spacing: 0;
     
     ${props => {
         const status = props.$status?.toLowerCase();

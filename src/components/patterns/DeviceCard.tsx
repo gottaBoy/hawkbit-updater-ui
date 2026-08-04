@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styled, { keyframes, css } from 'styled-components';
-import { Typography, Flex, Tooltip, Tag } from 'antd';
+import { Typography, Flex, Tooltip } from 'antd';
 import {
     ApiOutlined,
     CheckCircleFilled,
@@ -24,119 +24,134 @@ const fadeIn = keyframes`
     to { opacity: 1; transform: scale(1); }
 `;
 
-// Compact premium device card
-const DeviceCardWrapper = styled.div<{ $isOnline?: boolean; $updateStatus?: string; $targetTypeColor?: string }>`
-    border-radius: 14px;
-    background: ${props => {
-        const status = props.$updateStatus?.toLowerCase();
-        if (status === 'pending') return 'linear-gradient(145deg, rgba(var(--ant-color-info-rgb), 0.05) 0%, var(--ant-color-bg-container) 30%)';
-        if (status === 'error') return 'linear-gradient(145deg, rgba(var(--ant-color-error-rgb), 0.05) 0%, var(--ant-color-bg-container) 30%)';
-        if (status === 'in_sync') return 'linear-gradient(145deg, rgba(var(--ant-color-success-rgb), 0.05) 0%, var(--ant-color-bg-container) 30%)';
-        return 'var(--ant-color-bg-container)';
-    }};
-    border: 1px solid ${props => {
-        const status = props.$updateStatus?.toLowerCase();
-        if (status === 'pending') return 'var(--ant-color-info-border)';
-        if (status === 'error') return 'var(--ant-color-error-border)';
-        if (status === 'in_sync') return 'var(--ant-color-success-border)';
-        return 'var(--ant-color-border-secondary)';
-    }};
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+const DeviceCardWrapper = styled.div<{ $isOnline: boolean; $updateStatus?: string }>`
+    border-radius: 8px;
+    background: var(--ant-color-bg-container);
+    border: 1px solid ${props => props.$updateStatus?.toLowerCase() === 'error'
+        ? 'var(--ant-color-error-border)'
+        : 'var(--ant-color-border-secondary)'};
+    box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     cursor: pointer;
     animation: ${fadeIn} 0.3s ease-out;
     overflow: hidden;
     position: relative;
-    padding: 10px 12px;
+    padding: 8px 12px;
 
-    /* Status bar on left */
     &::before {
         content: '';
         position: absolute;
-        top: 0;
+        top: 8px;
         left: 0;
-        width: 3px;
-        height: 100%;
+        width: 2px;
+        height: calc(100% - 16px);
+        border-radius: 0 2px 2px 0;
         background: ${props => {
-        if (props.$targetTypeColor) {
-            return props.$targetTypeColor;
-        }
-        const status = props.$updateStatus?.toLowerCase();
-        if (status === 'pending') return 'var(--ant-color-info)';
-        if (status === 'error') return 'var(--ant-color-error)';
-        if (status === 'in_sync') return 'var(--ant-color-success)';
-        return 'var(--ant-color-text-quaternary)';
-    }};
-        border-radius: 14px 0 0 14px;
+            const status = props.$updateStatus?.toLowerCase();
+            if (status === 'error') return 'var(--ant-color-error)';
+            if (!props.$isOnline) return 'var(--ant-color-warning)';
+            if (status === 'pending') return 'var(--ant-color-info)';
+            return 'transparent';
+        }};
+    }
+
+    &:hover {
+        border-color: var(--ant-color-primary-border-hover);
+        box-shadow: 0 4px 12px rgb(15 23 42 / 8%);
+        transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--ant-color-primary);
+        outline-offset: 2px;
     }
 
     [data-theme='dark'] &,
     .dark-mode & {
-        background: ${props => {
-        const status = props.$updateStatus?.toLowerCase();
-        if (status === 'pending') return 'linear-gradient(145deg, rgba(var(--ant-color-info-rgb), 0.1) 0%, var(--ant-color-bg-container) 30%)';
-        if (status === 'error') return 'linear-gradient(145deg, rgba(var(--ant-color-error-rgb), 0.1) 0%, var(--ant-color-bg-container) 30%)';
-        if (status === 'in_sync') return 'linear-gradient(145deg, rgba(var(--ant-color-success-rgb), 0.1) 0%, var(--ant-color-bg-container) 30%)';
-        return 'var(--ant-color-bg-container)';
-    }};
-        border: 1px solid var(--ant-color-border-secondary);
-        
-        &:hover {
-            border-color: var(--ant-color-primary);
-        }
+        box-shadow: 0 1px 2px rgb(0 0 0 / 24%);
     }
 `;
 
-const OnlineIndicator = styled.div<{ $isOnline: boolean; $typeColor?: string }>`
-    width: 24px;
-    height: 24px;
-    border-radius: 8px;
+const DeviceIcon = styled.div`
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: var(--ant-font-size-sm);
-    background: ${props => {
-        if (props.$typeColor) {
-            return `linear-gradient(135deg, ${props.$typeColor} 0%, ${props.$typeColor}cc 100%)`;
-        }
-        return props.$isOnline
-            ? 'linear-gradient(135deg, var(--ant-color-success) 0%, #059669 100%)'
-            : 'linear-gradient(135deg, var(--ant-color-warning) 0%, #d97706 100%)';
-    }};
-    color: white;
-    box-shadow: 0 2px 6px ${props => {
-        if (props.$typeColor) return `${props.$typeColor}40`;
-        return props.$isOnline ? 'rgba(16, 185, 129, 0.3)' : 'rgba(245, 158, 11, 0.3)';
-    }};
+    background: var(--ant-color-fill-quaternary);
+    border: 1px solid var(--ant-color-border-secondary);
+    color: var(--ant-color-text-secondary);
     flex-shrink: 0;
+    position: relative;
+`;
+
+const ConnectionDot = styled.span<{ $isOnline: boolean }>`
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 2px solid var(--ant-color-bg-container);
+    background: ${props => props.$isOnline ? 'var(--ant-color-success)' : 'var(--ant-color-warning)'};
+`;
+
+const TypeLabel = styled.span`
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    max-width: 110px;
+    padding: 0 5px;
+    border: 1px solid var(--ant-color-border-secondary);
+    border-radius: 4px;
+    color: var(--ant-color-text-secondary);
+    background: var(--ant-color-fill-quaternary);
+    font-size: var(--ant-font-size-sm);
+    line-height: 16px;
+`;
+
+const TypeSwatch = styled.span<{ $color?: string }>`
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    border-radius: 2px;
+    background: ${props => props.$color || 'var(--ant-color-text-quaternary)'};
 `;
 
 const StatusBadge = styled.div<{ $status?: string }>`
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: var(--ant-font-size-sm);
-    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 16px;
     
     ${props => {
         const status = props.$status?.toLowerCase();
         if (status === 'in_sync') return css`
-            background: rgba(16, 185, 129, 0.1);
-            color: #059669;
+            background: var(--ant-color-success-bg);
+            color: var(--ant-color-success-text);
+            border: 1px solid var(--ant-color-success-border);
         `;
         if (status === 'pending') return css`
-            background: rgba(59, 130, 246, 0.1);
-            color: #2563eb;
+            background: var(--ant-color-info-bg);
+            color: var(--ant-color-info-text);
+            border: 1px solid var(--ant-color-info-border);
         `;
         if (status === 'error') return css`
-            background: rgba(239, 68, 68, 0.1);
-            color: #dc2626;
+            background: var(--ant-color-error-bg);
+            color: var(--ant-color-error-text);
+            border: 1px solid var(--ant-color-error-border);
         `;
         return css`
-            background: rgba(148, 163, 184, 0.15);
-            color: #64748b;
+            background: var(--ant-color-fill-quaternary);
+            color: var(--ant-color-text-secondary);
+            border: 1px solid var(--ant-color-border-secondary);
         `;
     }}
 `;
@@ -145,28 +160,29 @@ const ActionBadge = styled.div<{ $status?: string }>`
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 3px 8px;
-    border-radius: 6px;
+    padding: 2px 6px;
+    border-radius: 4px;
     font-size: 0.75rem;
     font-weight: 500;
+    line-height: 16px;
     
     ${props => {
         const s = props.$status?.toLowerCase();
         if (s === 'finished') return css`
-            background: rgba(16, 185, 129, 0.1);
-            color: #059669;
+            background: var(--ant-color-success-bg);
+            color: var(--ant-color-success-text);
         `;
         if (s === 'running' || s === 'retrieving') return css`
-            background: rgba(59, 130, 246, 0.1);
-            color: #2563eb;
+            background: var(--ant-color-info-bg);
+            color: var(--ant-color-info-text);
         `;
         if (s === 'error' || s === 'failed') return css`
-            background: rgba(239, 68, 68, 0.1);
-            color: #dc2626;
+            background: var(--ant-color-error-bg);
+            color: var(--ant-color-error-text);
         `;
         return css`
-            background: rgba(148, 163, 184, 0.1);
-            color: #64748b;
+            background: var(--ant-color-fill-quaternary);
+            color: var(--ant-color-text-secondary);
         `;
     }}
 `;
@@ -176,6 +192,7 @@ interface DeviceCardProps {
     recentAction?: MgmtAction;
     delay?: number;
     targetTypeColor?: string;
+    isDuplicate?: boolean;
 }
 
 const getStatusIcon = (status?: string) => {
@@ -203,7 +220,7 @@ const getActionIcon = (status?: string) => {
     return <ClockCircleFilled />;
 };
 
-const DeviceCard: React.FC<DeviceCardProps> = ({ target, recentAction, targetTypeColor }) => {
+const DeviceCard: React.FC<DeviceCardProps> = ({ target, recentAction, targetTypeColor, isDuplicate = false }) => {
     const { t } = useTranslation(['targets', 'common']);
     const navigate = useNavigate();
 
@@ -221,35 +238,40 @@ const DeviceCard: React.FC<DeviceCardProps> = ({ target, recentAction, targetTyp
         <DeviceCardWrapper
             $isOnline={isOnline}
             $updateStatus={target.updateStatus}
-            $targetTypeColor={targetTypeColor}
-            onClick={() => navigate(`/targets/${target.controllerId}`)}
+            onClick={isDuplicate ? undefined : () => navigate(`/targets/${target.controllerId}`)}
+            onKeyDown={(event) => {
+                if (isDuplicate) return;
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    navigate(`/targets/${target.controllerId}`);
+                }
+            }}
+            role={isDuplicate ? undefined : 'button'}
+            tabIndex={isDuplicate ? -1 : 0}
+            aria-hidden={isDuplicate || undefined}
+            aria-label={target.name || target.controllerId}
         >
-            <Flex vertical gap={10}>
+            <Flex vertical gap={6}>
                 {/* Header Row: Icon + Name + Online Badge */}
                 <Flex align="center" gap={10}>
-                    <OnlineIndicator $isOnline={isOnline} $typeColor={targetTypeColor}>
+                    <DeviceIcon>
                         <ApiOutlined />
-                    </OnlineIndicator>
+                        <ConnectionDot $isOnline={isOnline} />
+                    </DeviceIcon>
                     <Flex vertical gap={2} style={{ flex: 1, minWidth: 0 }}>
-                        <Text strong ellipsis style={{ fontSize: '0.9rem', lineHeight: 1.2 }}>
+                        <Text strong ellipsis={{ tooltip: target.name || target.controllerId }} style={{ fontSize: 'var(--font-size-base)', lineHeight: 1.25 }}>
                             {target.name || target.controllerId}
                         </Text>
-                        <Flex align="center" gap={4} wrap="wrap">
+                        <Flex align="center" gap={6} style={{ minWidth: 0 }}>
                             {target.targetTypeName && (
-                                <Tag
-                                    color={targetTypeColor}
-                                    style={{
-                                        margin: 0,
-                                        fontSize: 'var(--ant-font-size-sm)',
-                                        padding: '0 4px',
-                                        lineHeight: '16px',
-                                        borderRadius: 4
-                                    }}
-                                >
-                                    {target.targetTypeName}
-                                </Tag>
+                                <Tooltip title={target.targetTypeName}>
+                                    <TypeLabel>
+                                        <TypeSwatch $color={targetTypeColor} />
+                                        <Text ellipsis style={{ fontSize: 'inherit', color: 'inherit' }}>{target.targetTypeName}</Text>
+                                    </TypeLabel>
+                                </Tooltip>
                             )}
-                            <Text type="secondary" style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)' }}>
+                            <Text type="secondary" ellipsis style={{ minWidth: 0, fontSize: '0.75rem', fontFamily: 'var(--font-mono)' }}>
                                 {target.ipAddress || target.address || ''}
                             </Text>
                         </Flex>
@@ -263,22 +285,21 @@ const DeviceCard: React.FC<DeviceCardProps> = ({ target, recentAction, targetTyp
                         {getStatusLabel(target.updateStatus, t)}
                     </StatusBadge>
 
-                    {recentAction && (
+                    {recentAction ? (
                         <Tooltip title={`Action #${recentAction.id}`}>
                             <ActionBadge $status={recentAction.status}>
                                 {getActionIcon(recentAction.status)}
                                 {recentAction.status?.toUpperCase()}
                             </ActionBadge>
                         </Tooltip>
-                    )}
+                    ) : lastSeen ? (
+                        <Tooltip title={dayjs(target.pollStatus?.lastRequestAt).format('YYYY-MM-DD HH:mm:ss')}>
+                            <Text type="secondary" ellipsis style={{ maxWidth: 86, fontSize: '0.75rem' }}>
+                                {lastSeen}
+                            </Text>
+                        </Tooltip>
+                    ) : null}
                 </Flex>
-
-                {/* Footer: Last Seen */}
-                {lastSeen && (
-                    <Text type="secondary" style={{ fontSize: '0.75rem' }}>
-                        {isOnline ? t('common:status.active') : ''} {lastSeen}
-                    </Text>
-                )}
             </Flex>
         </DeviceCardWrapper>
     );

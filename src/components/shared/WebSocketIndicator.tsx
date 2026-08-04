@@ -4,6 +4,7 @@ import { WifiOutlined, DisconnectOutlined, LoadingOutlined, WarningOutlined } fr
 import styled, { keyframes, css } from 'styled-components';
 import { useWebSocket } from '@/hooks/useWebSocket';
 import type { WebSocketConnectionState } from '@/api/websocket/types';
+import { useTranslation } from 'react-i18next';
 
 const pulse = keyframes`
     0%, 100% {
@@ -60,6 +61,7 @@ interface WebSocketIndicatorProps {
 
 export const WebSocketIndicator: React.FC<WebSocketIndicatorProps> = ({ showLabel = true }) => {
     const { connectionState } = useWebSocket();
+    const { t } = useTranslation('common');
 
     const getIcon = () => {
         switch (connectionState) {
@@ -77,26 +79,26 @@ export const WebSocketIndicator: React.FC<WebSocketIndicatorProps> = ({ showLabe
     const getStatusText = () => {
         switch (connectionState) {
             case 'CONNECTED':
-                return 'Live';
+                return t('websocket.status.connected');
             case 'CONNECTING':
-                return 'Connecting';
+                return t('websocket.status.connecting');
             case 'ERROR':
-                return 'Error';
+                return t('websocket.status.error');
             case 'DISCONNECTED':
-                return 'Offline';
+                return t('websocket.status.disconnected');
         }
     };
 
     const getTooltipText = () => {
         switch (connectionState) {
             case 'CONNECTED':
-                return 'Real-time updates active';
+                return t('websocket.tooltip.connected');
             case 'CONNECTING':
-                return 'Establishing connection...';
+                return t('websocket.tooltip.connecting');
             case 'ERROR':
-                return 'Connection error - using backup mode';
+                return t('websocket.tooltip.error');
             case 'DISCONNECTED':
-                return 'Disconnected - using backup mode';
+                return t('websocket.tooltip.disconnected');
         }
     };
 

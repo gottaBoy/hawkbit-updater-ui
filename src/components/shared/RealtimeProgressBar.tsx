@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import styled, { keyframes, css } from 'styled-components';
 import { Progress, Tooltip } from 'antd';
 
@@ -78,6 +79,7 @@ export const RealtimeProgressBar: React.FC<RealtimeProgressBarProps> = ({
     isLive = false,
     format,
 }) => {
+    const { t } = useTranslation('common');
     const [displayPercent, setDisplayPercent] = useState(percent);
 
     useEffect(() => {
@@ -109,10 +111,10 @@ export const RealtimeProgressBar: React.FC<RealtimeProgressBarProps> = ({
     return (
         <Container $isLive={isLive}>
             {isLive && (
-                <Tooltip title="Updating in real-time">
+                <Tooltip title={t('status.live')}>
                     <LiveIndicator>
                         <LiveDot />
-                        <span>LIVE</span>
+                        <span>{t('status.live')}</span>
                     </LiveIndicator>
                 </Tooltip>
             )}

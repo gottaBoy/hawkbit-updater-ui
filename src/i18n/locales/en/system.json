@@ -55,8 +55,20 @@
         "versionInfo": "Version Info",
         "versionInfoDesc": "Application version and build information"
     },
+    "keys": {
+        "version": "Version",
+        "buildTime": "Build time"
+    },
     "placeholders": {
-        "array": "value1, value2, ..."
+        "array": "value1, value2, ...",
+        "selectStatus": "Select statuses",
+        "securityToken": "Enter security token...",
+        "tagName": "Tag name",
+        "targetType": "Target type"
+    },
+    "units": {
+        "days": "days",
+        "items": "items"
     },
     "descriptions": {
         "pollingTime": "Default polling interval for targets (HH:mm:ss)",
@@ -100,6 +112,8 @@
     "approvalPolicy": {
         "title": "Approval Policies (Local)",
         "desc": "Define additional approval rules that are enforced by the UI management layer.",
+        "active": "active",
+        "targets": "targets",
         "rules": {
             "target_count": {
                 "title": "Target Limit",

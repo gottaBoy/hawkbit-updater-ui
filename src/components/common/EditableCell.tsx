@@ -12,6 +12,8 @@ const CellWrapper = styled.div<{ $secondary?: boolean }>`
     display: flex;
     align-items: center;
     gap: 4px;
+    min-width: 0;
+    width: 100%;
     min-height: 24px;
     font-size: var(--ant-font-size-sm);
     color: ${props => props.$secondary ? 'var(--ant-color-text-secondary)' : 'var(--ant-color-text)'};
@@ -69,6 +71,8 @@ const EditTextArea = styled(Input.TextArea)`
 
 const CellText = styled(Text) <{ $editable: boolean; $mono?: boolean }>`
     font-size: var(--ant-font-size-sm);
+    min-width: 0;
+    max-width: 100%;
     cursor: ${props => (props.$editable ? 'pointer' : 'default')};
     ${props => props.$mono && `font-family: var(--font-mono) !important;`}
 `;

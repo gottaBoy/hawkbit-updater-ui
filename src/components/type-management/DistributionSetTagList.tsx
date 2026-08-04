@@ -21,6 +21,7 @@ import { useServerTable } from '@/hooks/useServerTable';
 import { ListSummary } from '@/components/common';
 import { useQueryClient } from '@tanstack/react-query';
 import { buildQueryFromFilterValues, buildWildcardSearch } from '@/utils/fiql';
+import { TABLE_SCROLL_X } from '@/constants/table';
 
 interface DistributionSetTagListProps {
     standalone?: boolean;
@@ -297,7 +298,7 @@ const DistributionSetTagList: React.FC<DistributionSetTagListProps> = ({ standal
                         pagination={false}
                         loading={isLoading || isFetching}
                         onChange={handleTableChange}
-                        scroll={{ x: 700 }}
+                        scroll={{ x: TABLE_SCROLL_X }}
                         onFetchNextPage={fetchNextPage}
                         hasNextPage={hasNextPage}
                         isFetchingNextPage={isFetchingNextPage}

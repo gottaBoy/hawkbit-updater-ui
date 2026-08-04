@@ -1,11 +1,11 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Button, Col, Space, Steps, message, theme } from 'antd';
+import { Button, Col, Steps, message, theme } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
 import { useCreate, useStart, getGetRolloutsQueryKey } from '@/api/generated/rollouts/rollouts';
 import { PageHeader, PageLayout } from '@/components/patterns';
-import { ActionsBar, StepsCard, WizardContent, WizardLayout, WizardRightCol, WizardRow, WizardScrollable, WizardShell } from './components/WizardLayout';
+import { ActionGroup, ActionsBar, StepsCard, WizardContent, WizardLayout, WizardRightCol, WizardRow, WizardScrollable, WizardShell } from './components/WizardLayout';
 import { BasicInfoStep } from './steps/BasicInfoStep';
 import { DistributionSetStep } from './steps/DistributionSetStep';
 import { TargetSelectionStep } from './steps/TargetSelectionStep';
@@ -24,6 +24,16 @@ export const RolloutWizard: React.FC<RolloutWizardProps> = ({ isModal, onClose, 
     const queryClient = useQueryClient();
     const { t } = useTranslation(['rollouts', 'common']);
     const { token } = theme.useToken();
+    const creationIntent = useRef<'draft' | 'start'>('draft');
+    const [pendingIntent, setPendingIntent] = useState<'draft' | 'start'>('draft');
+
+    const finishCreation = (rolloutId: number) => {
+        if (isModal && onSuccess) {
+            onSuccess(rolloutId);
+        } else {
+            navigate(`/rollouts/${rolloutId}`);
+        }
+    };
 
     const {
         currentStep,
@@ -33,7 +43,6 @@ export const RolloutWizard: React.FC<RolloutWizardProps> = ({ isModal, onClose, 
         builderState,
         setBuilderState,
         filterMode,
-        dsSearchValue,
         setDsSearchValue,
         dsSearchField,
         setDsSearchField,
@@ -58,6 +67,19 @@ export const RolloutWizard: React.FC<RolloutWizardProps> = ({ isModal, onClose, 
         isLoadingTargets,
     } = useRolloutWizardState();
 
+    const startMutation = useStart({
+        mutation: {
+            onSuccess: (_data, variables) => {
+                message.success(t('detail.messages.startSuccess'));
+                finishCreation(variables.rolloutId);
+            },
+            onError: (_error, variables) => {
+                message.warning(t('wizard.messages.cannotStartImmediately'));
+                finishCreation(variables.rolloutId);
+            },
+        },
+    });
+
     const createMutation = useCreate({
         mutation: {
             onSuccess: async (data) => {
@@ -66,11 +88,11 @@ export const RolloutWizard: React.FC<RolloutWizardProps> = ({ isModal, onClose, 
 
                 if (data.id) {
                     const rolloutId = data.id;
-                    if (isModal && onSuccess) {
-                        onSuccess(rolloutId);
-                    } else {
-                        navigate(`/rollouts/${rolloutId}`);
+                    if (creationIntent.current === 'start') {
+                        startMutation.mutate({ rolloutId });
+                        return;
                     }
+                    finishCreation(rolloutId);
                 }
             },
             onError: (err: unknown) => {
@@ -81,17 +103,6 @@ export const RolloutWizard: React.FC<RolloutWizardProps> = ({ isModal, onClose, 
                     || error.message
                     || t('wizard.messages.createError');
                 message.error(errorMessage);
-            },
-        },
-    });
-
-    const startMutation = useStart({
-        mutation: {
-            onSuccess: () => {
-                message.success(t('detail.messages.startSuccess'));
-            },
-            onError: () => {
-                message.error(t('detail.messages.startError'));
             },
         },
     });
@@ -118,6 +129,49 @@ export const RolloutWizard: React.FC<RolloutWizardProps> = ({ isModal, onClose, 
         { title: t('wizard.steps.groupSettings') },
         { title: t('wizard.steps.review') },
     ], [t]);
+
+    const submitRollout = (intent: 'draft' | 'start') => {
+        creationIntent.current = intent;
+        setPendingIntent(intent);
+        handleCreate({ startImmediately: intent === 'start' });
+    };
+
+    const cancelWizard = () => {
+        if (isModal) {
+            onClose?.();
+            return;
+        }
+        navigate('/rollouts');
+    };
+
+    const renderActions = () => (
+        <ActionsBar>
+            <Button onClick={cancelWizard}>{t('common:actions.cancel')}</Button>
+            <ActionGroup gap={8} wrap>
+                {currentStep > 0 && <Button onClick={handlePrev}>{t('wizard.buttons.previous')}</Button>}
+                {currentStep < steps.length - 1 ? (
+                    <Button type="primary" onClick={handleNext}>{t('wizard.buttons.next')}</Button>
+                ) : (
+                    <>
+                        <Button
+                            onClick={() => submitRollout('draft')}
+                            loading={createMutation.isPending && pendingIntent === 'draft'}
+                        >
+                            {t('wizard.buttons.createDraft')}
+                        </Button>
+                        <Button
+                            type="primary"
+                            danger
+                            onClick={() => submitRollout('start')}
+                            loading={(createMutation.isPending || startMutation.isPending) && pendingIntent === 'start'}
+                        >
+                            {t('wizard.buttons.createAndStart')}
+                        </Button>
+                    </>
+                )}
+            </ActionGroup>
+        </ActionsBar>
+    );
 
     const renderStepContent = () => {
         switch (currentStep) {
@@ -197,7 +251,7 @@ export const RolloutWizard: React.FC<RolloutWizardProps> = ({ isModal, onClose, 
                 <Steps
                     current={currentStep}
                     items={steps}
-                    direction={isModal ? 'horizontal' : 'vertical'}
+                    orientation={isModal ? 'horizontal' : 'vertical'}
                     size="small"
                     responsive={false}
                 />
@@ -207,23 +261,7 @@ export const RolloutWizard: React.FC<RolloutWizardProps> = ({ isModal, onClose, 
                 <WizardScrollable>
                     {renderStepContent()}
                 </WizardScrollable>
-                <ActionsBar>
-                    <Space>
-                        {currentStep > 0 && <Button onClick={handlePrev}>{t('wizard.buttons.previous')}</Button>}
-                        {currentStep < steps.length - 1 ? (
-                            <Button type="primary" onClick={handleNext}>{t('wizard.buttons.next')}</Button>
-                        ) : (
-                            <Button type="primary" onClick={handleCreate} loading={createMutation.isPending || startMutation.isPending}>
-                                {t('wizard.buttons.create')}
-                            </Button>
-                        )}
-                        {isModal ? (
-                            <Button onClick={onClose}>{t('common:actions.cancel')}</Button>
-                        ) : (
-                            <Button onClick={() => navigate('/rollouts')}>{t('common:actions.cancel')}</Button>
-                        )}
-                    </Space>
-                </ActionsBar>
+                {renderActions()}
             </WizardContent>
         </WizardLayout>
     );
@@ -249,26 +287,14 @@ export const RolloutWizard: React.FC<RolloutWizardProps> = ({ isModal, onClose, 
                         <Steps
                             current={currentStep}
                             items={steps}
-                            direction="vertical"
+                            orientation="vertical"
                             size="small"
                         />
                     </StepsCard>
                 </Col>
                 <WizardRightCol xs={24} md={18}>
                     {renderStepContent()}
-                    <ActionsBar>
-                        <Space>
-                            {currentStep > 0 && <Button onClick={handlePrev}>{t('wizard.buttons.previous')}</Button>}
-                            {currentStep < steps.length - 1 ? (
-                                <Button type="primary" onClick={handleNext}>{t('wizard.buttons.next')}</Button>
-                            ) : (
-                                <Button type="primary" onClick={handleCreate} loading={createMutation.isPending || startMutation.isPending}>
-                                    {t('wizard.buttons.create')}
-                                </Button>
-                            )}
-                            <Button onClick={() => navigate('/rollouts')}>{t('common:actions.cancel')}</Button>
-                        </Space>
-                    </ActionsBar>
+                    {renderActions()}
                 </WizardRightCol>
             </WizardRow>
         </PageLayout>

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { PagedListMgmtTarget, PagedListMgmtTargetType, PagedListMgmtTag } from '@/api/generated/model';
 import type { TargetFilterBuilderState } from '../utils/buildTargetFilter';
 import { WizardCard } from '../components/WizardLayout';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 
 const { Text } = Typography;
 
@@ -32,16 +33,16 @@ export const TargetSelectionStep = ({
     const { t } = useTranslation(['rollouts', 'common']);
 
     const previewColumns = [
-        { title: t('wizard.targetFilter.previewColumns.name'), dataIndex: 'name' },
-        { title: t('wizard.targetFilter.previewColumns.ipAddress'), dataIndex: 'ipAddress', render: (ip: string) => ip || '-' },
-        { title: t('wizard.targetFilter.previewColumns.type'), dataIndex: 'targetTypeName', render: (type: string) => type || '-' },
+        { title: t('wizard.targetFilter.previewColumns.name'), dataIndex: 'name', width: TABLE_COLUMN_WIDTH.name, ellipsis: true },
+        { title: t('wizard.targetFilter.previewColumns.ipAddress'), dataIndex: 'ipAddress', width: TABLE_COLUMN_WIDTH.ipAddress, render: (ip: string) => ip || '-' },
+        { title: t('wizard.targetFilter.previewColumns.type'), dataIndex: 'targetTypeName', width: TABLE_COLUMN_WIDTH.type, ellipsis: true, render: (type: string) => type || '-' },
     ];
 
     return (
         <WizardCard title={t('wizard.targetFilter.title')} $isModal={isModal}>
             <div style={{ marginBottom: 24 }}>
                 <Alert
-                    message={t('wizard.targetFilter.builderHint')}
+                    title={t('wizard.targetFilter.builderHint')}
                     type="info"
                     showIcon
                     style={{ marginBottom: 16 }}
@@ -159,7 +160,7 @@ export const TargetSelectionStep = ({
                         size="small"
                         pagination={false}
                         loading={isLoadingTargets}
-                        scroll={{ y: 300 }}
+                        scroll={{ x: TABLE_SCROLL_X, y: 300 }}
                         style={{ marginTop: 8 }}
                         footer={() => (
                             <div style={{ textAlign: 'right', fontSize: '12px', color: 'rgba(0,0,0,0.45)' }}>

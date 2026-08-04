@@ -1,7 +1,5 @@
-import { theme, Card } from 'antd';
+import { Card } from 'antd';
 import styled, { css } from 'styled-components';
-
-const { useToken } = theme;
 
 const scrollStyles = css`
   overflow-y: auto;
@@ -33,12 +31,6 @@ const StyledLayout = styled.div<{ $padding: string; $gap: string; $fullWidth?: b
   gap: ${props => props.$gap};
   background: transparent;
   isolation: isolate;
-  animation: fadeIn 0.4s var(--transition-gentle) forwards;
-  
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
   
   ${props => props.$fullHeight ? css`
     height: 100%;
@@ -66,11 +58,9 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   padding,
   gap,
 }) => {
-  const { token } = useToken();
-
   return (
     <StyledLayout
-      $padding={padding ?? `12px 20px 12px`}
+      $padding={padding ?? `8px 12px 12px`}
       $gap={gap ?? `8px`}
       $fullWidth={fullWidth}
       $fullHeight={fullHeight}
@@ -85,7 +75,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
  * Consistent card styling for all pages
  */
 export const SectionCard = styled(Card)`
-    border-radius: 12px;
+    border-radius: 8px;
     width: 100%;
     border: 1px solid var(--border-color);
     box-shadow: var(--shadow-sm);
@@ -93,22 +83,6 @@ export const SectionCard = styled(Card)`
     position: relative;
     overflow: hidden;
 
-    &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 2px;
-        background: var(--gradient-primary);
-        opacity: 0;
-        transition: opacity 0.3s ease;
-    }
-
-    &:hover::before {
-        opacity: 1;
-    }
-    
     .ant-card-head {
         padding: 8px 16px;
         min-height: 48px;
@@ -116,9 +90,9 @@ export const SectionCard = styled(Card)`
     }
     
     .ant-card-head-title {
-        font-size: var(--ant-font-size-lg);
+        font-size: var(--ant-font-size);
         font-weight: 600;
-        letter-spacing: -0.015em;
+        letter-spacing: 0;
     }
     
     .ant-card-body {

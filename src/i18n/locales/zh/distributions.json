@@ -4,6 +4,13 @@
         "title": "分发管理",
         "subtitle": "管理软件和更新"
     },
+    "menu": {
+        "distributionSets": "分发集",
+        "softwareModules": "软件模块",
+        "tags": "标签",
+        "setTypes": "分发集类型",
+        "moduleTypes": "软件模块类型"
+    },
     "sets": {
         "title": "分发集"
     },
@@ -24,8 +31,8 @@
         "recentModules": "最近的软件模块",
         "total": "总计",
         "typesLabel": "类型",
-        "dsTags": "DS 标签",
-        "dsTypes": "DS 类型",
+        "dsTags": "分发集标签",
+        "dsTypes": "分发集类型",
         "viewSets": "查看分发集",
         "viewModules": "查看模块",
         "assetDistribution": "资产分发",
@@ -94,7 +101,8 @@
         "deleteSelected": "删除选中",
         "createSet": "创建分发集",
         "createModule": "创建软件模块",
-        "edit": "编辑"
+        "edit": "编辑",
+        "upload": "上传"
     },
     "messages": {
         "deleteSetSuccess": "分发集删除成功",
@@ -132,13 +140,16 @@
         "requiredMigration": "需要迁移步骤",
         "placeholders": {
             "name": "输入名称",
-            "version": "输入版本 (例如 1.0.0)",
+            "version": "输入版本（例如 1.0.0）",
             "type": "选择类型",
             "vendor": "输入供应商名称",
             "description": "输入描述"
         }
     },
     "detail": {
+        "invalidId": "资源 ID 无效",
+        "notFound": "未找到资源",
+        "notFoundDescription": "请求的资源不存在或已不可用。",
         "description": "此分发集的详细配置和已分配模块",
         "moduleDescription": "软件模块工件、元数据和使用统计",
         "overview": "概览",
@@ -163,7 +174,7 @@
         "downloadError": "下载工件失败",
         "verification": {
             "title": "工件验证",
-            "hashesTitle": "检查文件完整性 (哈希)",
+            "hashesTitle": "检查文件完整性（哈希）",
             "download": "下载并验证",
             "copyHash": "复制 {{hashType}} 到剪贴板",
             "copySuccess": "{{hashType}} 已复制！",
@@ -187,7 +198,7 @@
         "usageTitle": "使用此模块的分发集",
         "usageEmpty": "此模块未被任何分发集使用。",
         "usageColumns": {
-            "name": "DS 名称",
+            "name": "分发集名称",
             "version": "版本",
             "type": "类型",
             "lastModified": "最后修改"
@@ -216,7 +227,7 @@
             "actions": "操作"
         },
         "monitoring": "监控",
-        "activeRollouts": "活动 Rollout",
+        "activeRollouts": "活动发布",
         "totalActions": "总操作数",
         "autoAssignments": "自动分配",
         "successRate": "成功率",
@@ -311,6 +322,7 @@
     },
     "tagManagement": {
         "title": "分发集标签管理",
+        "description": "管理分发集标签",
         "dsTagTitle": "分发集标签",
         "addTag": "添加标签",
         "editTag": "编辑标签",
@@ -334,7 +346,7 @@
     },
     "bulkAssignment": {
         "title": "批量分配",
-        "pageTitle": "批量分配 - 分发集",
+        "pageTitle": "批量分配 -分发集",
         "instruction": "选择分发集并分配或移动标签",
         "selectedSets": "已选：{{count}} 个分发集",
         "selectedSetsCount": "已选择 {{count}} 个分发集",
@@ -384,6 +396,8 @@
         "step3Title": "工件",
         "step4Title": "审查",
         "dsStep2Title": "分配模块",
+        "dsStep3Title": "元数据",
+        "dsMetadataReviewTitle": "元数据",
         "optionalStep": "(可选)",
         "next": "下一步",
         "prev": "上一步",
@@ -408,6 +422,17 @@
         "noNewModules": "没有要创建的新模块",
         "noModulesSelected": "未分配模块",
         "typeRequired": "请选择一个类型"
+    },
+    "bulkDelete": {
+        "title": "批量删除分发集",
+        "processing": "删除中...",
+        "success": "已删除 {{count}} 个分发集",
+        "partialSuccess": "已删除 {{success}} 个，{{failed}} 个失败",
+        "failed": "删除失败",
+        "confirmMessage": "确定要删除 {{count}} 个分发集吗？",
+        "confirmDesc": "此操作无法撤销。",
+        "errorTitle": "部分分发集删除失败",
+        "andMore": "...以及另外 {{count}} 个"
     },
     "values": {
         "yes": "是",

@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import styled, { keyframes, css } from 'styled-components';
 import { Typography, Badge, Flex } from 'antd';
 import {
@@ -164,6 +165,7 @@ interface LiveActivityFeedProps {
 export const LiveActivityFeed: React.FC<LiveActivityFeedProps> = ({ 
     maxItems = 20,
 }) => {
+    const { t } = useTranslation('dashboard');
     const [events, setEvents] = useState<ActivityEvent[]>([]);
     const listRef = useRef<HTMLDivElement>(null);
 
@@ -257,11 +259,11 @@ export const LiveActivityFeed: React.FC<LiveActivityFeedProps> = ({
         <Container>
             <Header>
                 <Flex align="center" gap={8}>
-                    <Title>Live Activity</Title>
+                    <Title>{t('ticker.title')}</Title>
                     <Badge status="processing" />
                 </Flex>
                 <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-                    {events.length} {events.length === 1 ? 'event' : 'events'}
+                    {events.length} {t('ticker.events')}
                 </Typography.Text>
             </Header>
 
@@ -270,7 +272,7 @@ export const LiveActivityFeed: React.FC<LiveActivityFeedProps> = ({
                     <EmptyState>
                         <ApiOutlined style={{ fontSize: 32, marginBottom: 8 }} />
                         <Typography.Text type="secondary">
-                            Waiting for real-time events...
+                            {t('ticker.empty')}
                         </Typography.Text>
                     </EmptyState>
                 ) : (

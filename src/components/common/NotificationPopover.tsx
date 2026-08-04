@@ -14,7 +14,6 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
-import 'dayjs/locale/ko';
 import 'dayjs/locale/zh-cn';
 
 const { Text, Title } = Typography;
@@ -146,7 +145,6 @@ export const NotificationPopover: React.FC = () => {
 
     const getLocale = () => {
         switch (i18n.language) {
-            case 'ko': return 'ko';
             case 'zh': return 'zh-cn';
             default: return 'en';
         }

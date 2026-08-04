@@ -10,6 +10,7 @@ import type {
 } from '@/api/generated/model';
 import type { WizardFormData } from '../hooks/useRolloutWizardState';
 import { WizardCard } from '../components/WizardLayout';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 
 const { Text } = Typography;
 
@@ -133,6 +134,7 @@ export const DistributionSetStep = ({
                 rowKey="id"
                 size="small"
                 pagination={{ pageSize: 5 }}
+                scroll={{ x: TABLE_SCROLL_X }}
                 expandable={{
                     expandedRowRender: (record) => <ArtifactPreview distributionSetId={record.id} />,
                     rowExpandable: (record) => !!record.id,
@@ -146,12 +148,12 @@ export const DistributionSetStep = ({
                     },
                 }}
                 columns={[
-                    { title: t('wizard.distributionSet.columns.name'), dataIndex: 'name' },
-                    { title: t('wizard.distributionSet.columns.version'), dataIndex: 'version', width: 100 },
+                    { title: t('wizard.distributionSet.columns.name'), dataIndex: 'name', width: TABLE_COLUMN_WIDTH.name, ellipsis: true },
+                    { title: t('wizard.distributionSet.columns.version'), dataIndex: 'version', width: TABLE_COLUMN_WIDTH.version },
                     {
                         title: t('wizard.distributionSet.columns.type'),
                         dataIndex: 'type',
-                        width: 120,
+                        width: TABLE_COLUMN_WIDTH.type,
                         render: (type: string) => <Tag>{type}</Tag>,
                     },
                 ]}

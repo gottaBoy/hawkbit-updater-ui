@@ -268,7 +268,7 @@ const ActionsOverview: React.FC = () => {
                                     </IconBadge>
                                     <Flex vertical gap={0}>
                                         <span style={{ fontSize: 'var(--ant-font-size)', fontWeight: 600 }}>{t('overview.statusDistribution', 'Status Distribution')}</span>
-                                        <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>{totalActions} actions</Text>
+                                        <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>{totalActions} {t('common:nav.actions')}</Text>
                                     </Flex>
                                 </Flex>
                             }
@@ -306,7 +306,7 @@ const ActionsOverview: React.FC = () => {
                                     </IconBadge>
                                     <Flex vertical gap={0}>
                                         <span style={{ fontSize: 'var(--ant-font-size)', fontWeight: 600 }}>{t('overview.activeSummary', 'Active Summary')}</span>
-                                        <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>{runningCount + pendingCount} active</Text>
+                                        <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>{runningCount + pendingCount} {t('common:status.active')}</Text>
                                     </Flex>
                                 </Flex>
                             }
@@ -354,7 +354,7 @@ const ActionsOverview: React.FC = () => {
                                 </IconBadge>
                                 <Flex vertical gap={0}>
                                     <span style={{ fontSize: 'var(--ant-font-size)', fontWeight: 600 }}>{t('overview.activeActions', 'Active Actions')}</span>
-                                    <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>{activeActions.length} active</Text>
+                                    <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>{activeActions.length} {t('common:status.active')}</Text>
                                 </Flex>
                             </Flex>
                         }
@@ -386,7 +386,7 @@ const ActionsOverview: React.FC = () => {
                                 </IconBadge>
                                 <Flex vertical gap={0}>
                                     <span style={{ fontSize: 'var(--ant-font-size)', fontWeight: 600 }}>{t('overview.recentActions', 'Recent Actions (24h)')}</span>
-                                    <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>{recentActions.length} actions</Text>
+                                    <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>{recentActions.length} {t('common:nav.actions')}</Text>
                                 </Flex>
                             </Flex>
                         }

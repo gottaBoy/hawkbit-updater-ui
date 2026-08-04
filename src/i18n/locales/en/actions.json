@@ -32,6 +32,7 @@
     },
     "filter": {
         "searchPlaceholder": "Search by target...",
+        "search": "Search",
         "statusPlaceholder": "Filter by status",
         "pending": "Pending",
         "running": "Running",
@@ -101,6 +102,7 @@
     },
     "detail": {
         "pageTitle": "Action Details",
+        "invalidId": "Invalid action ID",
         "description": "Action execution timeline, status updates, and target feedback",
         "back": "Back",
         "backToActions": "Back to Actions",
@@ -174,5 +176,6 @@
     },
     "history": {
         "title": "Action History"
-    }
+    },
+    "empty": "No actions"
 }

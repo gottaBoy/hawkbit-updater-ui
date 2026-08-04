@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import { fadeIn, staggerChildren, respectMotionPreference } from '../styles/animations';
 import { WidgetCard } from '../styles/widgets';
+import i18n from '@/i18n';
 
 const DashboardContainer = styled.div`
   display: flex;
@@ -131,7 +132,7 @@ export const EnhancedDashboard: React.FC<DashboardSectionProps> = ({
 
       {/* KPI Cards Top Row */}
       {topRow.length > 0 && (
-        <TopRowSection aria-label="Key Performance Indicators">
+        <TopRowSection aria-label={i18n.t('dashboard:accessibility.kpiSection')}>
           {topRow.map((node, index) => (
             <React.Fragment key={`top-${index}`}>{node}</React.Fragment>
           ))}
@@ -140,7 +141,7 @@ export const EnhancedDashboard: React.FC<DashboardSectionProps> = ({
 
       {/* Operations Section */}
       {(opsLeft.length > 0 || opsRight.length > 0) && (
-        <OperationsRow aria-label="Active Operations">
+        <OperationsRow aria-label={i18n.t('dashboard:accessibility.operationsSection')}>
           {opsLeft.length > 0 && (
             <OperationsLeft>
               {opsLeft.map((node, index) => (
@@ -160,7 +161,7 @@ export const EnhancedDashboard: React.FC<DashboardSectionProps> = ({
 
       {/* Trends & Analytics Section */}
       {trends.length > 0 && (
-        <TrendsRow aria-label="Trends and Analytics">
+        <TrendsRow aria-label={i18n.t('dashboard:accessibility.trendsSection')}>
           {trends.map((node, index) => (
             <React.Fragment key={`trend-${index}`}>{node}</React.Fragment>
           ))}
@@ -169,7 +170,7 @@ export const EnhancedDashboard: React.FC<DashboardSectionProps> = ({
 
       {/* Signals & Alerts Section */}
       {signals.length > 0 && (
-        <SignalsRow aria-label="Signals and Alerts">
+        <SignalsRow aria-label={i18n.t('dashboard:accessibility.signalsSection')}>
           {signals.map((node, index) => (
             <React.Fragment key={`signal-${index}`}>{node}</React.Fragment>
           ))}

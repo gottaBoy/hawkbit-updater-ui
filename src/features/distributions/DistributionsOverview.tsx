@@ -293,7 +293,7 @@ const DistributionsOverview: React.FC<DistributionsOverviewProps> = ({ standalon
                                 </IconBadge>
                                 <Flex vertical gap={0}>
                                     <span style={{ fontSize: 'var(--ant-font-size)', fontWeight: 600 }}>{t('overview.distributionByType', 'By Type')}</span>
-                                    <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>{setsCount} sets</Text>
+                                    <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>{setsCount} {t('overview.distributionSets')}</Text>
                                 </Flex>
                             </Flex>
                         }
@@ -369,7 +369,7 @@ const DistributionsOverview: React.FC<DistributionsOverviewProps> = ({ standalon
                                 </IconBadge>
                                 <Flex vertical gap={0}>
                                     <span style={{ fontSize: 'var(--ant-font-size)', fontWeight: 600 }}>{t('overview.completeness', 'Completeness')}</span>
-                                    <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>{setsCount} sets</Text>
+                                    <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>{setsCount} {t('overview.distributionSets')}</Text>
                                 </Flex>
                             </Flex>
                         }
@@ -411,7 +411,7 @@ const DistributionsOverview: React.FC<DistributionsOverviewProps> = ({ standalon
                             </IconBadge>
                             <Flex vertical gap={0}>
                                 <span style={{ fontSize: 'var(--ant-font-size)', fontWeight: 600 }}>{t('overview.recentSets', 'Recent Distribution Sets')}</span>
-                                <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>{recentSets.length} sets</Text>
+                                <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>{recentSets.length} {t('overview.distributionSets')}</Text>
                             </Flex>
                         </Flex>
                     }
@@ -473,7 +473,7 @@ const DistributionsOverview: React.FC<DistributionsOverviewProps> = ({ standalon
                             </IconBadge>
                             <Flex vertical gap={0}>
                                 <span style={{ fontSize: 'var(--ant-font-size)', fontWeight: 600 }}>{t('overview.recentModules', 'Recent Software Modules')}</span>
-                                <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>{recentModules.length} modules</Text>
+                                <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>{recentModules.length} {t('overview.softwareModules')}</Text>
                             </Flex>
                         </Flex>
                     }

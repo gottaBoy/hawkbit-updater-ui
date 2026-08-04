@@ -15,6 +15,7 @@ import dayjs from 'dayjs';
 import { useTargetListData } from './useTargetListData';
 import { useTargetMutations } from './useTargetMutations';
 import { useTargetBulkActions } from './useTargetBulkActions';
+import type { QuickFilterType } from '../components';
 
 export const useTargetListModel = () => {
     const navigate = useNavigate();
@@ -148,6 +149,40 @@ export const useTargetListModel = () => {
         resetPagination();
     }, [setFilters, setSelectedTargetIds, setIsAllMatchingSelected, setTargetPersistentState, resetPagination]);
 
+    const handleQuickFilterChange = useCallback((filter: QuickFilterType) => {
+        const remainingFilters = filters.filter(item => !['status', 'updateStatus'].includes(item.field));
+        let quickFilterValue: FilterValue | undefined;
+
+        if (filter === 'online' || filter === 'offline') {
+            quickFilterValue = {
+                id: `status-${Date.now()}`,
+                field: 'status',
+                fieldLabel: t('table.status'),
+                operator: 'equals',
+                operatorLabel: '=',
+                value: filter,
+                displayValue: t(`status.${filter}`),
+            };
+        } else if (filter !== 'all') {
+            const updateStatus = filter === 'inSync' ? 'in_sync' : filter;
+            quickFilterValue = {
+                id: `updateStatus-${Date.now()}`,
+                field: 'updateStatus',
+                fieldLabel: t('table.updateStatus'),
+                operator: 'equals',
+                operatorLabel: '=',
+                value: updateStatus,
+                displayValue: t(`status.${filter}`),
+            };
+        }
+
+        const nextFilters = quickFilterValue ? [...remainingFilters, quickFilterValue] : remainingFilters;
+        setTargetPersistentState({ filters: nextFilters, quickFilter: filter });
+        setSelectedTargetIds([]);
+        setIsAllMatchingSelected(false);
+        resetPagination();
+    }, [filters, resetPagination, setIsAllMatchingSelected, setSelectedTargetIds, setTargetPersistentState, t]);
+
     useEffect(() => {
         return () => {
             queryClient.removeQueries({ queryKey: ['infinite', '/rest/v1/targets'] });
@@ -253,7 +288,7 @@ export const useTargetListModel = () => {
         drawerTarget, setDrawerTarget,
 
         visibleColumns,
-        quickFilter,
+        quickFilter: quickFilter as QuickFilterType,
 
         targetToDelete,
         editingTarget,
@@ -263,6 +298,7 @@ export const useTargetListModel = () => {
 
         handleTableChange,
         handleFiltersChange,
+        handleQuickFilterChange,
         buildFinalQuery,
         refetchTargets,
         handleAddTarget,

@@ -277,7 +277,7 @@ const RolloutsOverview: React.FC<RolloutsOverviewProps> = ({ standalone = true }
                                     <IconBadge $theme="rollouts"><PlayCircleOutlined /></IconBadge>
                                     <Flex vertical gap={0}>
                                         <ChartTitle>{t('overview.statusDistribution', 'Rollout Status')}</ChartTitle>
-                                        <ChartSubtitle type="secondary">{totalRollouts} total</ChartSubtitle>
+                                        <ChartSubtitle type="secondary">{totalRollouts} {t('overview.total')}</ChartSubtitle>
                                     </Flex>
                                 </Flex>
                             }
@@ -313,7 +313,7 @@ const RolloutsOverview: React.FC<RolloutsOverviewProps> = ({ standalone = true }
                                     <IconBadge $color="linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)"><ThunderboltOutlined /></IconBadge>
                                     <Flex vertical gap={0}>
                                         <ChartTitle>{t('actions:overview.statusDistribution', 'Action Status')}</ChartTitle>
-                                        <ChartSubtitle type="secondary">{totalActions} total</ChartSubtitle>
+                                        <ChartSubtitle type="secondary">{totalActions} {t('common:table.total')}</ChartSubtitle>
                                     </Flex>
                                 </Flex>
                             }
@@ -352,7 +352,7 @@ const RolloutsOverview: React.FC<RolloutsOverviewProps> = ({ standalone = true }
                                 <IconBadge $theme="rollouts"><RocketOutlined /></IconBadge>
                                 <Flex vertical gap={0}>
                                     <ChartTitle>{t('overview.activeRollouts', 'Active Rollouts')}</ChartTitle>
-                                    <ChartSubtitle type="secondary">{activeRollouts.length} active</ChartSubtitle>
+                                    <ChartSubtitle type="secondary">{activeRollouts.length} {t('common:status.active')}</ChartSubtitle>
                                 </Flex>
                             </Flex>
                         }
@@ -385,7 +385,7 @@ const RolloutsOverview: React.FC<RolloutsOverviewProps> = ({ standalone = true }
                                                         <ActivityName strong>{rollout.name}</ActivityName>
                                                         <ActivityTag color={statusColorMap[rollout.status || ''] || 'default'}>{getStatusLabel(rollout.status)}</ActivityTag>
                                                     </Flex>
-                                                    <ActivityCaption type="secondary">{rollout.totalTargets || 0} targets</ActivityCaption>
+                                                    <ActivityCaption type="secondary">{rollout.totalTargets || 0} {t('common:labels.targets')}</ActivityCaption>
                                                 </ActivityMeta>
                                             </ActivityRow>
                                             <Progress
@@ -419,7 +419,7 @@ const RolloutsOverview: React.FC<RolloutsOverviewProps> = ({ standalone = true }
                                 <IconBadge $color="linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)"><ThunderboltOutlined /></IconBadge>
                                 <Flex vertical gap={0}>
                                     <ChartTitle>{t('actions:overview.activeActions', 'Active Actions')}</ChartTitle>
-                                    <ChartSubtitle type="secondary">{activeActions.length} active</ChartSubtitle>
+                                    <ChartSubtitle type="secondary">{activeActions.length} {t('common:status.active')}</ChartSubtitle>
                                 </Flex>
                             </Flex>
                         }

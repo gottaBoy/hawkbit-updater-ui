@@ -20,6 +20,7 @@ import type { ColumnsType } from '@/types/rc-table';
 import { buildQueryFromFilterValues, buildWildcardSearch } from '@/utils/fiql';
 import { getActionDisplayStatus, isActionInProgress, isActionCanceled } from '@/utils/statusUtils';
 import { useListFilterStore } from '@/stores/useListFilterStore';
+import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
 
 dayjs.extend(relativeTime);
 
@@ -306,7 +307,7 @@ const ActionList: React.FC<ActionListProps> = ({ standalone = true }) => {
         {
             title: t('columns.target', { defaultValue: 'Target' }),
             key: 'target',
-            width: 160,
+            width: TABLE_COLUMN_WIDTH.longName,
             render: (_, record) => {
                 const targetId = getTargetId(record);
                 if (!targetId) return <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>-</Text>;
@@ -316,12 +317,14 @@ const ActionList: React.FC<ActionListProps> = ({ standalone = true }) => {
                 return (
                     <a
                         onClick={(e) => { e.stopPropagation(); navigate(`/targets/${targetId}`); }}
-                        style={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+                        style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', minWidth: 0 }}
                     >
-                        <Space size={4} align="baseline">
-                            <Text strong style={{ fontSize: 'var(--ant-font-size-sm)', lineHeight: '20px' }}>
+                        <Space size={4} align="baseline" style={{ minWidth: 0 }}>
+                            <Tooltip title={targetName} placement="topLeft">
+                            <Text strong ellipsis style={{ maxWidth: 160, fontSize: 'var(--ant-font-size-sm)', lineHeight: '20px' }}>
                                 <Highlighter text={targetName} search={globalSearch} />
                             </Text>
+                            </Tooltip>
                             {targetIp ? (
                                 <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-xs, 11px)', fontWeight: 400 }}>
                                     <Highlighter text={targetIp} search={globalSearch} />
@@ -336,7 +339,7 @@ const ActionList: React.FC<ActionListProps> = ({ standalone = true }) => {
             title: t('columns.status'),
             dataIndex: 'status',
             key: 'status',
-            width: 140,
+            width: TABLE_COLUMN_WIDTH.status,
             render: (_, record) => {
                 const displayStatus = getActionDisplayStatus(record);
                 return <StatusTag status={displayStatus} showIcon />;
@@ -346,7 +349,7 @@ const ActionList: React.FC<ActionListProps> = ({ standalone = true }) => {
             title: t('columns.type'),
             dataIndex: 'type',
             key: 'type',
-            width: 90,
+            width: TABLE_COLUMN_WIDTH.type,
             render: (type: string) => (
                 <Tag color={type === 'forced' ? 'red' : 'blue'} style={{ borderRadius: 8 }}>
                     <Highlighter text={getTypeLabel(type)} search={globalSearch} />
@@ -356,7 +359,7 @@ const ActionList: React.FC<ActionListProps> = ({ standalone = true }) => {
         {
             title: t('columns.distributionSet'),
             key: 'distributionSet',
-            width: 180,
+            width: TABLE_COLUMN_WIDTH.name,
             render: (_, record) => {
                 const ds = getDistributionInfo(record);
                 if (!ds) return <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>-</Text>;
@@ -365,9 +368,11 @@ const ActionList: React.FC<ActionListProps> = ({ standalone = true }) => {
                         onClick={(e) => { e.stopPropagation(); navigate(`/distributions/sets/${ds.id}`); }}
                         style={{ cursor: 'pointer' }}
                     >
-                        <Text ellipsis style={{ maxWidth: 160, fontSize: 'var(--ant-font-size-sm)' }}>
-                            <Highlighter text={ds.name} search={globalSearch} />
-                        </Text>
+                        <Tooltip title={ds.name} placement="topLeft">
+                            <Text ellipsis style={{ width: '100%', fontSize: 'var(--ant-font-size-sm)' }}>
+                                <Highlighter text={ds.name} search={globalSearch} />
+                            </Text>
+                        </Tooltip>
                     </a>
                 );
             },
@@ -375,7 +380,7 @@ const ActionList: React.FC<ActionListProps> = ({ standalone = true }) => {
         {
             title: t('columns.createdAt', { defaultValue: 'Created' }),
             key: 'createdAt',
-            width: 100,
+            width: TABLE_COLUMN_WIDTH.dateTime,
             render: (_, record) => (
                 <Tooltip title={record.createdAt ? dayjs(record.createdAt).format('YYYY-MM-DD HH:mm:ss') : '-'}>
                     <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>{record.createdAt ? dayjs(record.createdAt).fromNow() : '-'}</Text>
@@ -385,7 +390,7 @@ const ActionList: React.FC<ActionListProps> = ({ standalone = true }) => {
         {
             title: t('columns.actions', { defaultValue: 'Actions' }),
             key: 'actions',
-            width: 80,
+            width: TABLE_COLUMN_WIDTH.actions,
             fixed: 'right',
             render: (_, record) => (
                 <Space size={0} className="action-cell">
@@ -517,7 +522,7 @@ const ActionList: React.FC<ActionListProps> = ({ standalone = true }) => {
                     })}
                     pagination={false}
                     onChange={handleTableChange}
-                    scroll={{ x: 800 }}
+                    scroll={{ x: TABLE_SCROLL_X }}
                     onFetchNextPage={fetchNextPage}
                     hasNextPage={hasNextPage}
                     isFetchingNextPage={isFetchingNextPage}

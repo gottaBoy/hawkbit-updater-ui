@@ -29,7 +29,7 @@
 
 ### Internationalization
 - **Library**: i18next, react-i18next
-- **Languages**: English (en), Korean (ko)
+- **Languages**: English (en), Simplified Chinese (zh)
 
 ## Project Structure
 ```

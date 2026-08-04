@@ -19,7 +19,7 @@ const { Text } = Typography;
 const SummaryLayout = styled.div`
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 20px;
+    gap: 12px;
     height: 100%;
 
     @media (max-width: 1024px) {
@@ -29,8 +29,8 @@ const SummaryLayout = styled.div`
 
 const MetricCard = styled.div`
     background: var(--ant-color-fill-quaternary);
-    padding: 16px;
-    border-radius: 12px;
+    padding: 10px;
+    border-radius: 8px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -38,8 +38,8 @@ const MetricCard = styled.div`
 `;
 
 const MetricValue = styled.div<{ $color: string }>`
-    font-size: 28px;
-    font-weight: 700;
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
     color: ${props => props.$color};
     line-height: 1.2;
 `;
@@ -47,8 +47,8 @@ const MetricValue = styled.div<{ $color: string }>`
 const RecentListContainer = styled.div`
     background: var(--ant-color-bg-container);
     border: 1px solid var(--ant-color-border-secondary);
-    border-radius: 12px;
-    padding: 12px;
+    border-radius: 8px;
+    padding: 10px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -101,17 +101,17 @@ export const DistributionSummaryWidget: React.FC<DistributionSummaryWidgetProps>
             <SummaryLayout>
                 <Flex vertical gap={12}>
                     <MetricCard>
-                        <Flex align="center" gap={12}>
+                        <Flex align="center" gap={8}>
                             <div style={{
-                                width: 40, height: 40, borderRadius: 10,
+                                width: 32, height: 32, borderRadius: 8, flex: '0 0 32px',
                                 background: 'rgba(59, 130, 246, 0.1)',
                                 display: 'flex', alignItems: 'center', justifyContent: 'center'
                             }}>
-                                <AppstoreOutlined style={{ fontSize: 20, color: 'var(--ant-color-primary)' }} />
+                                <AppstoreOutlined style={{ fontSize: 16, color: 'var(--ant-color-primary)' }} />
                             </div>
-                            <Flex vertical>
+                            <Flex vertical style={{ minWidth: 0 }}>
                                 <MetricValue $color="var(--ant-color-text)">{distributionSetsCount.toLocaleString()}</MetricValue>
-                                <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                                <Text type="secondary" style={{ fontSize: 'var(--font-size-sm)', lineHeight: 1.35 }}>
                                     {t('distributions:overview.distributionSets')}
                                 </Text>
                             </Flex>
@@ -119,17 +119,17 @@ export const DistributionSummaryWidget: React.FC<DistributionSummaryWidgetProps>
                     </MetricCard>
 
                     <MetricCard>
-                        <Flex align="center" gap={12}>
+                        <Flex align="center" gap={8}>
                             <div style={{
-                                width: 40, height: 40, borderRadius: 10,
+                                width: 32, height: 32, borderRadius: 8, flex: '0 0 32px',
                                 background: 'rgba(16, 185, 129, 0.1)',
                                 display: 'flex', alignItems: 'center', justifyContent: 'center'
                             }}>
-                                <BuildOutlined style={{ fontSize: 20, color: 'var(--ant-color-success)' }} />
+                                <BuildOutlined style={{ fontSize: 16, color: 'var(--ant-color-success)' }} />
                             </div>
-                            <Flex vertical>
+                            <Flex vertical style={{ minWidth: 0 }}>
                                 <MetricValue $color="var(--ant-color-text)">{softwareModulesCount.toLocaleString()}</MetricValue>
-                                <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                                <Text type="secondary" style={{ fontSize: 'var(--font-size-sm)', lineHeight: 1.35 }}>
                                     {t('distributions:overview.softwareModules')}
                                 </Text>
                             </Flex>

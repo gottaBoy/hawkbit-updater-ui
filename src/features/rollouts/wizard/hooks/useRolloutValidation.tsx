@@ -37,6 +37,10 @@ type UseRolloutValidationParams = {
     createMutation: CreateMutation;
 };
 
+type CreateOptions = {
+    startImmediately?: boolean;
+};
+
 export const useRolloutValidation = ({
     currentStep,
     setCurrentStep,
@@ -113,9 +117,16 @@ export const useRolloutValidation = ({
         setCurrentStep(currentStep - 1);
     }, [currentStep, setCurrentStep]);
 
-    const handleCreate = useCallback(() => {
+    const handleCreate = useCallback((options: CreateOptions = {}) => {
         if (!builderState.allTargets && !formData.targetFilterQuery?.trim()) {
             message.warning(t('wizard.targetFilter.required'));
+            setCurrentStep(2);
+            return;
+        }
+
+        const targetCount = targetsData?.total || 0;
+        if (targetCount === 0) {
+            message.warning(t('wizard.messages.targetMatchingError'));
             setCurrentStep(2);
             return;
         }
@@ -127,8 +138,8 @@ export const useRolloutValidation = ({
         for (const rule of activeRules) {
             if (rule.type === 'target_count') {
                 const threshold = rule.condition.threshold;
-                if ((targetsData?.total || 0) > threshold) {
-                    matchingRules.push(t('approvalPolicy.rules.count.title', { count: threshold }));
+                if (targetCount > threshold) {
+                    matchingRules.push(t('approvalPolicy.rules.target_count.title', { count: threshold }));
                 }
             } else if (rule.type === 'tag') {
                 const tag = rule.condition.tag;
@@ -138,7 +149,7 @@ export const useRolloutValidation = ({
             } else if (rule.type === 'target_type') {
                 const targetType = rule.condition.targetType;
                 if (builderState.targetTypes.includes(targetType)) {
-                    matchingRules.push(t('approvalPolicy.rules.type.title', { type: targetType }));
+                    matchingRules.push(t('approvalPolicy.rules.target_type.title', { type: targetType }));
                 }
             } else if (rule.type === 'time_range') {
                 const now = dayjs();
@@ -157,7 +168,7 @@ export const useRolloutValidation = ({
                 }
 
                 if (isInside) {
-                    matchingRules.push(t('approvalPolicy.rules.time.title', { start: startStr, end: endStr }));
+                    matchingRules.push(t('approvalPolicy.rules.time_range.title', { start: startStr, end: endStr }));
                 }
             }
         }
@@ -170,22 +181,37 @@ export const useRolloutValidation = ({
             createMutation.mutate({ data: payload });
         };
 
-        if (matchingRules.length > 0) {
+        if (matchingRules.length > 0 || options.startImmediately) {
             Modal.confirm({
-                title: t('approvalPolicy.confirmTitle'),
+                title: matchingRules.length > 0
+                    ? t('approvalPolicy.confirmTitle')
+                    : t('wizard.confirm.startTitle'),
                 content: (
                     <Flex vertical gap={12}>
-                        <Text>{t('approvalPolicy.matchingRulesDesc')}</Text>
-                        <ul>
-                            {matchingRules.map((rule, index) => (
-                                <li key={index}><Text strong>{rule}</Text></li>
-                            ))}
-                        </ul>
-                        <Text type="secondary">{t('approvalPolicy.proceedConfirm')}</Text>
+                        <Text>
+                            {options.startImmediately
+                                ? t('wizard.confirm.startDescription')
+                                : t('wizard.confirm.draftDescription')}
+                        </Text>
+                        <Text strong>{t('wizard.confirm.affectedTargets', { count: targetCount })}</Text>
+                        {matchingRules.length > 0 && (
+                            <>
+                                <Text>{t('approvalPolicy.matchingRulesDesc')}</Text>
+                                <ul style={{ margin: 0, paddingInlineStart: 20 }}>
+                                    {matchingRules.map((rule, index) => (
+                                        <li key={index}><Text strong>{rule}</Text></li>
+                                    ))}
+                                </ul>
+                                <Text type="secondary">{t('approvalPolicy.proceedConfirm')}</Text>
+                            </>
+                        )}
                     </Flex>
                 ),
-                okText: t('common:confirm'),
+                okText: options.startImmediately
+                    ? t('wizard.buttons.createAndStart')
+                    : t('wizard.buttons.createDraft'),
                 cancelText: t('common:cancel'),
+                okButtonProps: options.startImmediately ? { danger: true } : undefined,
                 onOk: executeCreate,
             });
         } else {

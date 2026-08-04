@@ -1,14 +1,12 @@
 import React, { useState, useCallback } from 'react';
-import { Button, Popover, Divider, Space } from 'antd';
-import { PlusOutlined, ClearOutlined, ReloadOutlined, SearchOutlined } from '@ant-design/icons';
+import { Button, Popover, Divider, Space, Input } from 'antd';
+import { PlusOutlined, ClearOutlined, ReloadOutlined, SearchOutlined, CloseOutlined } from '@ant-design/icons';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import { FilterChip } from './FilterChip';
 import { FilterCondition, type FilterField, type FilterConditionValue } from './FilterCondition';
 import { SavedFilterDropdown } from './SavedFilterDropdown';
 import { ColumnCustomizer, type ColumnOption } from './ColumnCustomizer';
-import { CloseOutlined } from '@ant-design/icons';
-import { Input } from 'antd';
 import { type ToolbarAction } from '../EnhancedTable/SelectionToolbar';
 import {
     SelectionBarContainer as SelectionBar,
@@ -23,28 +21,64 @@ const Container = styled.div`
     flex-direction: column;
     gap: 12px;
     width: 100%;
+    container-type: inline-size;
 `;
 
 const HeaderRow = styled.div`
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
     gap: 12px;
-    flex-wrap: wrap;
+    width: 100%;
+
+    @container (max-width: 900px) {
+        grid-template-columns: 1fr;
+    }
 `;
 
 const FiltersSection = styled.div`
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     flex-wrap: wrap;
-    flex: 1;
+    min-width: 0;
+    width: 100%;
+
+    .ant-divider-vertical {
+        height: 16px;
+        margin-inline: 2px;
+    }
+
+    @media (max-width: 640px) {
+        gap: 6px;
+    }
 `;
 
 const ActionsSection = styled.div`
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 8px;
+    flex-wrap: wrap;
+    min-width: 0;
+    min-height: 32px;
+    justify-self: end;
+
+    > * {
+        flex: 0 0 auto;
+    }
+
+    @container (max-width: 900px) {
+        width: 100%;
+        justify-content: flex-start;
+        justify-self: stretch;
+        padding-top: 8px;
+        border-top: 1px solid var(--ant-color-border-secondary);
+    }
+
+    @media (max-width: 640px) {
+        gap: 6px;
+    }
 `;
 
 const ChipsContainer = styled.div`
@@ -52,6 +86,7 @@ const ChipsContainer = styled.div`
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
+    min-width: 0;
 `;
 
 const AddFilterButton = styled(Button)`
@@ -69,14 +104,16 @@ const AddFilterButton = styled(Button)`
         &:hover {
             border-style: solid;
             background: rgba(var(--color-primary-rgb), 0.08);
-            transform: translateY(-1px);
         }
     }
 `;
 
 const SearchInput = styled(Input)`
-    &.ant-input-affine-wrapper {
-        width: 260px;
+    &.ant-input-affix-wrapper {
+        flex: 0 1 320px;
+        width: clamp(220px, 28vw, 360px);
+        min-width: 220px;
+        max-width: 360px;
         height: 32px;
         border-radius: 6px;
         background: var(--bg-container);
@@ -84,9 +121,32 @@ const SearchInput = styled(Input)`
         transition: all 0.2s ease;
         font-size: 13px;
 
+        .ant-input-prefix {
+            margin-inline-end: 8px;
+        }
+
+        .ant-input::placeholder {
+            color: var(--ant-color-text-tertiary);
+            opacity: 1;
+        }
+
+        .ant-input-clear-icon {
+            color: var(--ant-color-text-tertiary);
+        }
+
         &:hover, &:focus-within {
             border-color: var(--ant-color-primary);
             box-shadow: 0 0 0 2px rgba(var(--color-primary-rgb), 0.1);
+        }
+    }
+
+    @media (max-width: 640px) {
+        &&.ant-input-affix-wrapper {
+            flex: 1 1 100%;
+            width: 100%;
+            max-width: none;
+            min-width: 0;
+            flex-basis: 100%;
         }
     }
 `;
@@ -150,7 +210,6 @@ export const FilterBuilder: React.FC<FilterBuilderProps> = ({
     extra,
     onApplySavedFilter,
     onManageSavedFilters,
-    buildQuery,
     columns,
     visibleColumns,
     onVisibilityChange,
@@ -250,6 +309,7 @@ export const FilterBuilder: React.FC<FilterBuilderProps> = ({
                     {!hideSearchInput && (
                         <SearchInput
                             placeholder={searchPlaceholder || t('actions.search')}
+                            aria-label={searchPlaceholder || t('actions.search')}
                             prefix={<SearchOutlined style={{ color: 'var(--text-tertiary)' }} />}
                             size="small"
                             allowClear
@@ -280,7 +340,7 @@ export const FilterBuilder: React.FC<FilterBuilderProps> = ({
                                 size="small"
                                 icon={<ClearOutlined />}
                                 onClick={handleClearAll}
-                                style={{ fontSize: 'var(--ant-font-size-sm)' }}
+                                style={{ fontSize: 'var(--ant-font-size-sm)', height: 32 }}
                             >
                                 {t('filter.clear')}
                             </Button>
@@ -303,6 +363,8 @@ export const FilterBuilder: React.FC<FilterBuilderProps> = ({
                             icon={<ReloadOutlined style={{ fontSize: 13 }} />}
                             onClick={onRefresh}
                             loading={loading}
+                            aria-label={t('actions.refresh')}
+                            title={t('actions.refresh')}
                             size="small"
                             style={{ borderRadius: 6, height: 32, width: 32 }}
                         />
@@ -317,8 +379,8 @@ export const FilterBuilder: React.FC<FilterBuilderProps> = ({
                                 boxShadow: 'var(--shadow-sm)',
                                 fontWeight: 600,
                                 borderRadius: 6,
-                                height: 28,
-                                padding: '0 10px',
+                                height: 32,
+                                padding: '0 12px',
                                 fontSize: '13px'
                             }}
                         >

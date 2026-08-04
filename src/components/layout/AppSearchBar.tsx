@@ -9,10 +9,10 @@ const SearchContainer = styled.div`
     position: relative;
     width: 240px;
     transition: all 0.3s var(--transition-gentle);
-    margin-right: 16px;
+    margin-right: 8px;
 
     .ant-input-affix-wrapper {
-        border-radius: 12px;
+        border-radius: 8px;
         background-color: var(--ant-color-fill-quaternary);
         border: 1px solid var(--ant-color-border-secondary);
         transition: all 0.25s ease;
@@ -43,6 +43,48 @@ const SearchContainer = styled.div`
     
     &:has(.ant-input-affix-wrapper:focus-within) {
         width: 300px;
+    }
+
+    @media (max-width: 1024px) {
+        width: 180px;
+
+        &:has(.ant-input-affix-wrapper:focus-within) {
+            width: 240px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        width: 34px;
+        margin-right: 0;
+
+        &:has(.ant-input-affix-wrapper:focus-within) {
+            width: 34px;
+        }
+
+        .ant-input-affix-wrapper {
+            width: 34px;
+            padding: 4px 8px;
+            cursor: pointer;
+
+            input {
+                width: 0;
+                opacity: 0;
+            }
+
+            &:focus-within {
+                position: fixed;
+                top: 8px;
+                right: 12px;
+                left: 50px;
+                z-index: 201;
+                width: auto;
+
+                input {
+                    width: 100%;
+                    opacity: 1;
+                }
+            }
+        }
     }
 `;
 

@@ -20,7 +20,6 @@ import { Popover, List } from 'antd';
 import { useLanguageStore } from '@/stores/useLanguageStore';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
-import 'dayjs/locale/ko';
 import 'dayjs/locale/en';
 import { getStatusLabel, translateStatusMessage, isActionCanceled, isActionInProgress } from '@/utils/statusUtils';
 import { DATE_FORMATS } from '@/constants/config';
