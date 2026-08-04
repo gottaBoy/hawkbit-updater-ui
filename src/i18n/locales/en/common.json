@@ -110,7 +110,7 @@
         "live": "Live",
         "idle": "Idle",
         "active": "Active",
-        "locked": "Locked",
+        "locked": "Version frozen",
         "current": "Current"
     },
     "actions": {

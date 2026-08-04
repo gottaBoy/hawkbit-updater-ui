@@ -47,7 +47,7 @@ export const FormSection: React.FC<FormSectionProps> = ({ title, children }) => 
                     </SectionTitle>
                 </SectionHeader>
             )}
-            <SectionBody direction="vertical" size="middle">
+            <SectionBody orientation="vertical" size="middle">
                 {children}
             </SectionBody>
         </SectionContainer>

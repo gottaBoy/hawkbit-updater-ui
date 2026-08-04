@@ -122,7 +122,7 @@ const BulkDeleteTargetModal: React.FC<BulkDeleteTargetModalProps> = ({
             okButtonProps={{ danger: true, loading }}
             cancelButtonProps={{ disabled: loading }}
             closable={!loading}
-            maskClosable={!loading}
+            mask={{ closable: !loading }}
         >
             {loading ? (
                 <LoadingContainer>
@@ -132,7 +132,7 @@ const BulkDeleteTargetModal: React.FC<BulkDeleteTargetModalProps> = ({
                     </Text>
                 </LoadingContainer>
             ) : (
-                <FullWidthStack direction="vertical" size="middle">
+                <FullWidthStack orientation="vertical" size="middle">
                     <Alert
                         type="warning"
                         showIcon

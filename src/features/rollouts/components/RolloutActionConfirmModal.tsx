@@ -151,7 +151,7 @@ const RolloutActionConfirmModal: React.FC<RolloutActionConfirmModalProps> = ({
             width={440}
         >
             <ModalContent>
-                <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+                <Space orientation="vertical" size="middle" style={{ width: '100%' }}>
                     <div style={{ textAlign: 'center' }}>
                         <IconWrapper $color={config.color}>
                             {config.icon}

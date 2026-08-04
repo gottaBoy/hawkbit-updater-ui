@@ -160,7 +160,7 @@ export const TargetTagsCell: React.FC<TargetTagsCellProps> = ({ controllerId, av
                 {(currentTags || []).length > 3 && (
                     <Tooltip
                         title={
-                            <Space direction="vertical" size={2}>
+                            <Space orientation="vertical" size={2}>
                                 {(currentTags || []).slice(3).map((tag) => (
                                     <Tag key={tag.id} color={tag.colour || 'default'} style={{ margin: 0 }}>
                                         {tag.name}

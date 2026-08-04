@@ -213,7 +213,7 @@ const SetStatisticsTab: React.FC<SetStatisticsTabProps> = ({ distributionSetId }
                 </Col>
                 <Col span={12}>
                     <ChartCard title={t('detail.overallProgress')}>
-                        <FullWidthSpace direction="vertical" size="large">
+                        <FullWidthSpace orientation="vertical" size="large">
                             <CenteredBlock>
                                 <Progress
                                     type="dashboard"
@@ -228,7 +228,7 @@ const SetStatisticsTab: React.FC<SetStatisticsTabProps> = ({ distributionSetId }
                                     <Text strong>{t('detail.overallSuccessRate')}</Text>
                                 </ProgressCaption>
                             </CenteredBlock>
-                            <FullWidthSpace direction="vertical">
+                            <FullWidthSpace orientation="vertical">
                                 {chartData.map((item) => (
                                     <div key={item.key}>
                                         <Flex justify="space-between" align="baseline">

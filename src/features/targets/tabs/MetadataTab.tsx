@@ -88,7 +88,7 @@ const MetadataTab: React.FC<MetadataTabProps> = ({
     }
 
     return (
-        <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+        <Space orientation="vertical" size="middle" style={{ width: '100%' }}>
             {canEdit && (
                 <div style={{ textAlign: 'right' }}>
                     <Button type="primary" icon={<PlusOutlined />} onClick={onAdd}>

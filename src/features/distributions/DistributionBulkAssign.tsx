@@ -181,7 +181,7 @@ const DistributionBulkAssign: React.FC = () => {
                 </Card>
 
                 <Card title={t('bulkAssignment.step2')}>
-                    <FullWidthStack direction="vertical" size="middle">
+                    <FullWidthStack orientation="vertical" size="middle">
                         <Text strong>{t('bulkAssignment.availableTags')}</Text>
                         <TagWrap>
                             {tags.map(tag => (

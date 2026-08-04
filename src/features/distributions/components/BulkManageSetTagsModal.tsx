@@ -96,7 +96,7 @@ const BulkManageSetTagsModal: React.FC<BulkManageSetTagsModalProps> = ({
             okText={mode === 'assign' ? t('bulkAssignment.assign') : t('bulkAssignment.unassign')}
             cancelText={t('common:actions.cancel')}
         >
-            <FullWidthStack direction="vertical" size="middle">
+            <FullWidthStack orientation="vertical" size="middle">
                 <Typography.Text strong>
                     {t('bulkAssignment.selectedSetsCount', { count: setIds.length })}
                 </Typography.Text>

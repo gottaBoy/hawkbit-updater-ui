@@ -59,7 +59,7 @@ const ArtifactPreview: React.FC<{ distributionSetId: number }> = ({ distribution
     return (
         <div style={{ padding: '8px 24px' }}>
             <Typography.Title level={5}>{t('rollouts:wizard.distributionSet.softwareModules')}</Typography.Title>
-            <Space direction="vertical" style={{ width: '100%' }}>
+            <Space orientation="vertical" style={{ width: '100%' }}>
                 {modules.map((mod: MgmtSoftwareModule) => (
                     <div key={mod.id}>
                         <Text strong>{mod.name} ({mod.version})</Text>

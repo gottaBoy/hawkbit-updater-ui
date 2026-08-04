@@ -6,26 +6,26 @@ import { useLanguageStore } from '@/stores/useLanguageStore';
 import type { Language } from '@/stores/useLanguageStore';
 import styled from 'styled-components';
 
-const LanguageSelect = styled(Select)`
+const LanguageSelect = styled(Select)<{ $compact: boolean }>`
     && {
-        width: 130px;
+        width: ${({ $compact }) => ($compact ? '96px' : '130px')};
         .ant-select-selector {
             padding-left: 4px !important;
         }
 
         @media (max-width: 640px) {
-            width: 100px;
+            width: ${({ $compact }) => ($compact ? '96px' : '108px')};
         }
     }
 `;
 
-const FlagIcon = styled.span`
+const FlagIcon = styled.span<{ $compact?: boolean }>`
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 20px;
     height: 15px;
-    margin-right: 8px;
+    margin-right: ${({ $compact }) => ($compact ? '5px' : '8px')};
     border-radius: 2px;
     overflow: hidden;
     
@@ -80,26 +80,37 @@ const Flags = {
 
 interface LanguageSwitcherProps {
     className?: string;
+    compact?: boolean;
 }
 
-const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className }) => {
+const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className, compact = false }) => {
     const { t } = useTranslation('common');
     const { language, setLanguage } = useLanguageStore();
 
     const languageOptions = [
-        { value: 'en', label: <><FlagIcon>{Flags.en}</FlagIcon>{t('languages.en')}</> },
-        { value: 'zh', label: <><FlagIcon>{Flags.zh}</FlagIcon>{t('languages.zh')}</> },
+        {
+            value: 'en',
+            label: <><FlagIcon>{Flags.en}</FlagIcon>{t('languages.en')}</>,
+            compactLabel: <><FlagIcon $compact>{Flags.en}</FlagIcon>EN</>,
+        },
+        {
+            value: 'zh',
+            label: <><FlagIcon>{Flags.zh}</FlagIcon>{t('languages.zh')}</>,
+            compactLabel: <><FlagIcon $compact>{Flags.zh}</FlagIcon>中文</>,
+        },
     ];
 
     return (
         <LanguageSelect
+            $compact={compact}
+            aria-label={t('settings.language')}
             value={language}
             onChange={(value) => setLanguage(value as Language)}
             options={languageOptions}
             suffixIcon={<GlobalOutlined />}
             variant="borderless"
             className={className}
-            optionLabelProp="label"
+            optionLabelProp={compact ? 'compactLabel' : 'label'}
         />
     );
 };

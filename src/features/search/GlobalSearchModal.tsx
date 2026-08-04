@@ -391,7 +391,7 @@ const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onClose, in
                     placeholder={t('search.placeholderGlobal', { defaultValue: 'Search targets, rollouts, distributions, tags, types...' })}
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    bordered={false}
+                    variant="borderless"
                     autoFocus
                     allowClear
                     size="large"

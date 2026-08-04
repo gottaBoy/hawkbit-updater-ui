@@ -137,7 +137,7 @@ const BulkAssignTypeModal: React.FC<BulkAssignTypeModalProps> = ({
                 okText={t('common:actions.assign')}
                 cancelText={t('common:actions.cancel')}
             >
-                <FullWidthStack direction="vertical" size="middle">
+                <FullWidthStack orientation="vertical" size="middle">
                     <Typography.Text strong>
                         {t('bulkAssign.selectedTargetsCount', { count: targetIds.length })}
                     </Typography.Text>

@@ -74,7 +74,7 @@ export const TargetDetailDrawer: React.FC<TargetDetailDrawerProps> = ({
         <Drawer
             title={
                 <DrawerHeader>
-                    <Space direction="vertical" size={0}>
+                    <Space orientation="vertical" size={0}>
                         <Title level={5} style={{ margin: 0 }}>
                             {target?.name || target?.controllerId || t('detail.title')}
                         </Title>
@@ -96,7 +96,7 @@ export const TargetDetailDrawer: React.FC<TargetDetailDrawerProps> = ({
                 </DrawerHeader>
             }
             placement="right"
-            width={480}
+            size={480}
             open={open}
             onClose={onClose}
             closeIcon={<CloseOutlined />}

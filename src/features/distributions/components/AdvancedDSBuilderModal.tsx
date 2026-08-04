@@ -189,7 +189,7 @@ const AdvancedDSBuilderModal: React.FC<AdvancedDSBuilderModalProps> = ({
                     </div>
                     <Divider style={{ margin: '12px 0' }} />
 
-                    <Space direction="vertical" style={{ width: '100%' }} size="middle">
+                    <Space orientation="vertical" style={{ width: '100%' }} size="middle">
                         <Input
                             prefix={<SearchOutlined />}
                             placeholder={t('builder.searchPlaceholder')}

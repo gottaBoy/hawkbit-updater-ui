@@ -114,7 +114,7 @@ export function FormModal<T extends object>({
             centered
             destroyOnHidden={destroyOnHidden}
             closable={!loading}
-            maskClosable={!loading}
+            mask={{ closable: !loading }}
             footer={
                 <Space>
                     <Button onClick={handleCancel} disabled={loading}>

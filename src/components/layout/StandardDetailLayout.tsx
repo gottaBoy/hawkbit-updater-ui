@@ -24,6 +24,8 @@ export interface StandardDetailLayoutProps {
     description?: string;
     /** Entity status to display */
     status?: string;
+    /** Optional explanation shown when hovering the status */
+    statusTooltip?: React.ReactNode;
     /** Back button label */
     backLabel: string;
     /** Back navigation callback */
@@ -90,6 +92,7 @@ export const StandardDetailLayout: React.FC<StandardDetailLayoutProps> = ({
     title,
     description,
     status,
+    statusTooltip,
     backLabel,
     onBack,
     loading = false,
@@ -160,6 +163,7 @@ export const StandardDetailLayout: React.FC<StandardDetailLayoutProps> = ({
                 title={title}
                 description={description}
                 status={status}
+                statusTooltip={statusTooltip}
                 backLabel={backLabel}
                 onBack={onBack}
                 loading={loading}

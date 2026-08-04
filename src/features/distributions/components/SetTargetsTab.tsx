@@ -86,7 +86,7 @@ const SetTargetsTab: React.FC<SetTargetsTabProps> = ({ distributionSetId }) => {
     ];
 
     return (
-        <Space direction="vertical" size="middle" style={{ width: '100%', padding: 16 }}>
+        <Space orientation="vertical" size="middle" style={{ width: '100%', padding: 16 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <Segmented
                     options={[

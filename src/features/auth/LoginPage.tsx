@@ -1,150 +1,440 @@
 import React, { useState } from 'react';
-import { Form, Input, Button, message, Typography } from 'antd';
-import { UserOutlined, LockOutlined } from '@ant-design/icons';
+import { Alert, App as AntdApp, Button, Form, Input, Typography } from 'antd';
+import {
+    ArrowRightOutlined,
+    CloudSyncOutlined,
+    DeploymentUnitOutlined,
+    HistoryOutlined,
+    LockOutlined,
+    SafetyCertificateOutlined,
+    UserOutlined,
+} from '@ant-design/icons';
 import styled from 'styled-components';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import { MdRocketLaunch } from 'react-icons/md';
+import { LanguageSwitcher, ThemeSwitcher } from '@/components/common';
 
-const { Title } = Typography;
+const { Title, Text } = Typography;
 
-const Container = styled.div`
-  display: flex;
-  width: 100%;
-  box-sizing: border-box;
-  min-height: 100vh;
-  padding: 24px;
-  background: var(--ant-color-bg-layout);
+const LoginRoot = styled.main`
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(420px, 0.8fr);
+    min-height: 100vh;
+    background: var(--ant-color-bg-layout);
+    color: var(--ant-color-text);
 
-  @media (max-width: 700px) {
-    padding: 12px;
-  }
+    @media (max-width: 960px) {
+        grid-template-columns: 1fr;
+    }
 `;
 
-const LoginShell = styled.main`
-  display: grid;
-  min-width: 0;
-  grid-template-columns: minmax(260px, 0.8fr) minmax(360px, 1fr);
-  width: min(920px, 100%);
-  min-height: 560px;
-  margin: auto;
-  overflow: hidden;
-  background: var(--ant-color-bg-container);
-  border: 1px solid var(--ant-color-border);
-  border-radius: 8px;
-  box-shadow: var(--shadow-lg);
-
-  @media (max-width: 700px) {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: auto;
-    max-width: calc(100vw - 24px);
-    width: calc(100vw - 24px);
-    justify-self: center;
-  }
-`;
-
-const BrandPanel = styled.section`
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 40px;
-  color: #fff;
-  background: #0f2d4a;
-
-  .brand-mark {
+const HeroPanel = styled.section`
+    position: relative;
     display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 18px;
-    font-weight: 700;
-  }
+    min-width: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: #10242a;
+    color: #f5f8f8;
 
-  .brand-icon {
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background-image: url('/assets/login-truck-desktop.webp');
+        background-position: center;
+        background-size: cover;
+        filter: brightness(1.14) contrast(1.08) saturate(1.18);
+        transform: scale(1.01);
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -26%;
+        z-index: -1;
+        width: 18%;
+        background: linear-gradient(
+            90deg,
+            rgba(104, 215, 202, 0),
+            rgba(104, 215, 202, 0.04),
+            rgba(114, 174, 255, 0.18),
+            rgba(104, 215, 202, 0)
+        );
+        transform: skewX(-14deg);
+        animation: hero-scan 7.2s ease-in-out infinite;
+        pointer-events: none;
+    }
+
+    @keyframes hero-scan {
+        0%, 18% {
+            left: -26%;
+            opacity: 0;
+        }
+
+        28% {
+            opacity: 1;
+        }
+
+        76% {
+            opacity: 0.82;
+        }
+
+        88%, 100% {
+            left: 112%;
+            opacity: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &::after {
+            display: none;
+        }
+    }
+
+    @media (max-width: 960px) {
+        min-height: 280px;
+        height: 280px;
+
+        &::before {
+            background-image: url('/assets/login-truck-tablet.webp');
+            background-position: center;
+        }
+    }
+
+    @media (max-width: 560px) {
+        min-height: 232px;
+        height: 232px;
+
+        &::before {
+            background-image: url('/assets/login-truck-mobile.webp');
+            background-position: center;
+        }
+    }
+`;
+
+const HeroInner = styled.div`
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    padding: clamp(28px, 5vw, 72px);
+`;
+
+const BrandMark = styled.div`
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    color: #0f2d4a;
-    background: #fff;
-    border-radius: 8px;
-    font-size: 22px;
-  }
+    align-self: flex-start;
+    gap: 12px;
+    color: #f8fafc;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0;
 
-  .brand-copy {
-    max-width: 260px;
-    margin: auto 0;
-  }
+    .brand-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border: 1px solid rgba(255, 255, 255, 0.26);
+        border-radius: 10px;
+        color: #0e1c20;
+        background: #f5f8f8;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+        font-size: 22px;
+    }
+`;
 
-  .brand-copy h2 {
-    margin: 0 0 12px;
-    color: #fff;
-    font-size: 28px;
-    line-height: 1.2;
-  }
+const HeroMain = styled.div`
+    max-width: 620px;
+    margin: auto 0 54px;
 
-  .brand-copy p,
-  .brand-meta {
+    @media (max-width: 960px) {
+        margin: 0;
+    }
+
+    @media (max-width: 560px) {
+        margin-bottom: 24px;
+    }
+`;
+
+const HeroEyebrow = styled(Text)`
+    && {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 18px;
+        color: #8ce6d6;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+
+        @media (max-width: 560px) {
+            margin-bottom: 10px;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+        }
+    }
+
+    &::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #8ce6d6;
+        box-shadow: 0 0 0 5px rgba(140, 230, 214, 0.14);
+    }
+`;
+
+const HeroTitle = styled(Title)`
+    && {
+        max-width: 560px;
+        margin: 0 0 18px;
+        color: #f8fafc;
+        font-size: clamp(32px, 4vw, 58px);
+        font-weight: 650;
+        line-height: 1.08;
+        letter-spacing: 0;
+
+        @media (max-width: 560px) {
+            margin-bottom: 10px;
+            font-size: 30px;
+        }
+    }
+`;
+
+const HeroDescription = styled(Text)`
+    && {
+        display: block;
+        max-width: 520px;
+        color: rgba(240, 248, 248, 0.76);
+        font-size: 16px;
+        line-height: 1.7;
+
+        @media (max-width: 960px) {
+            display: none;
+        }
+    }
+`;
+
+const CapabilityList = styled.ul`
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    max-width: 690px;
     margin: 0;
-    color: rgba(255, 255, 255, 0.72);
-    line-height: 1.6;
-  }
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
 
-  .brand-meta {
+    li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        padding: 18px 16px 0 0;
+        color: rgba(240, 248, 248, 0.84);
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    li + li {
+        padding-left: 16px;
+        border-left: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .anticon {
+        flex: 0 0 auto;
+        color: #8ce6d6;
+        font-size: 18px;
+    }
+
+    @media (max-width: 960px) {
+        display: none;
+    }
+`;
+
+const HeroMeta = styled.div`
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    color: rgba(240, 248, 248, 0.62);
     font-size: 12px;
-  }
 
-  @media (max-width: 700px) {
-    min-height: 180px;
-    padding: 24px;
-
-    .brand-copy {
-      margin: 28px 0 0;
+    .anticon {
+        color: #8ce6d6;
+        font-size: 15px;
     }
 
-    .brand-copy h2 {
-      font-size: 22px;
+    @media (max-width: 960px) {
+        display: none;
+    }
+`;
+
+const AuthPanel = styled.section`
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100vh;
+    padding: 28px clamp(24px, 5vw, 76px) 22px;
+    background: var(--ant-color-bg-container);
+    border-left: 1px solid var(--ant-color-border-secondary);
+
+    @media (max-width: 960px) {
+        min-height: 520px;
+        border-top: 1px solid var(--ant-color-border-secondary);
+        border-left: 0;
     }
 
-    .brand-copy p,
-    .brand-meta {
-      display: none;
+    @media (max-width: 560px) {
+        min-height: 540px;
+        padding: 22px 20px 18px;
     }
-  }
 `;
 
-const FormContainer = styled.section`
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 48px 56px;
-  width: 100%;
-  background: var(--bg-container);
+const AuthToolbar = styled.div`
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    min-height: 40px;
 
-  @media (max-width: 700px) {
-    padding: 32px 24px 36px;
-  }
+    .ant-select {
+        width: 96px;
+    }
 `;
 
-const StyledTitle = styled(Title)`
-  margin-bottom: 8px !important;
-  color: var(--ant-color-text) !important;
+const AuthContent = styled.div`
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    width: min(100%, 420px);
+    margin: 0 auto;
+    padding: 42px 0 48px;
+
+    @media (max-width: 560px) {
+        padding: 28px 0 30px;
+    }
 `;
 
-const FormIntro = styled(Typography.Text)`
-  display: block;
-  margin-bottom: 28px;
-  color: var(--ant-color-text-secondary);
+const AccessLabel = styled.div`
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    margin-bottom: 18px;
+    padding: 6px 10px;
+    border: 1px solid var(--ant-color-primary-border);
+    border-radius: 6px;
+    color: var(--ant-color-primary);
+    background: var(--ant-color-primary-bg);
+    font-size: 12px;
+    font-weight: 600;
+
+    .anticon {
+        font-size: 14px;
+    }
 `;
 
-const FullWidthButton = styled(Button)`
-  && {
-      width: 100%;
-  }
+const AuthTitle = styled(Title)`
+    && {
+        margin: 0 0 10px;
+        color: var(--ant-color-text);
+        font-size: clamp(28px, 3vw, 36px);
+        font-weight: 650;
+        line-height: 1.15;
+        letter-spacing: 0;
+    }
+`;
+
+const AuthIntro = styled(Text)`
+    && {
+        display: block;
+        margin-bottom: 30px;
+        color: var(--ant-color-text-secondary);
+        font-size: 15px;
+        line-height: 1.65;
+    }
+`;
+
+const LoginInput = styled(Input)`
+    &&.ant-input-affix-wrapper,
+    &&.ant-input {
+        min-height: 48px;
+        border-radius: 8px;
+        font-size: 15px;
+    }
+
+    &&.ant-input-affix-wrapper {
+        padding-inline: 14px;
+    }
+`;
+
+const PasswordHint = styled(Text)`
+    && {
+        display: block;
+        margin-top: -8px;
+        margin-bottom: 14px;
+        color: var(--ant-color-warning);
+        font-size: 12px;
+    }
+`;
+
+const SubmitButton = styled(Button)`
+    && {
+        width: 100%;
+        height: 48px;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 650;
+        box-shadow: 0 8px 18px rgba(var(--color-primary-rgb), 0.2);
+    }
+`;
+
+const AccessNote = styled.div`
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--ant-color-border-secondary);
+    color: var(--ant-color-text-tertiary);
+    font-size: 12px;
+    line-height: 1.55;
+
+    .anticon {
+        flex: 0 0 auto;
+        margin-top: 1px;
+        color: var(--ant-color-success);
+        font-size: 15px;
+    }
+`;
+
+const AuthFooter = styled.footer`
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--ant-color-text-quaternary);
+    font-size: 11px;
+
+    .version {
+        font-family: var(--font-mono);
+    }
 `;
 
 interface UserInfoResponse {
@@ -152,103 +442,161 @@ interface UserInfoResponse {
     username?: string;
 }
 
+interface LoginValues {
+    username: string;
+    password: string;
+}
+
 const LoginPage: React.FC = () => {
     const { t } = useTranslation('auth');
+    const { message: messageApi } = AntdApp.useApp();
     const [loading, setLoading] = useState(false);
+    const [loginError, setLoginError] = useState<string | null>(null);
+    const [capsLockOn, setCapsLockOn] = useState(false);
     const login = useAuthStore((state) => state.login);
     const navigate = useNavigate();
 
-    const onFinish = async (values: { username: string; password: string }) => {
+    const onFinish = async ({ username, password }: LoginValues) => {
         setLoading(true);
-        const { username, password } = values;
-
-        // Generate Basic Auth token from user input
+        setLoginError(null);
         const apiToken = btoa(`${username}:${password}`);
 
         try {
-            // Verify credentials with HawkBit server
             const response = await axios.get<UserInfoResponse>('/rest/v1/userinfo', {
                 headers: {
                     Authorization: `Basic ${apiToken}`,
                 },
             });
 
-            // Login successful: Store API username (for role determination) and the token
             const apiUsername = response.data.username || username;
             login(apiUsername, apiToken);
-            message.success(t('messages.loginSuccess'));
+            messageApi.success(t('messages.loginSuccess'));
             navigate('/');
         } catch (error: unknown) {
-            // Provide specific error messages for different failure scenarios
+            let errorMessage = t('messages.serverError');
+
             if (axios.isAxiosError(error)) {
                 if (!error.response) {
-                    // Network error - no response received
-                    message.error(t('messages.networkError'));
+                    errorMessage = t('messages.networkError');
                 } else if (error.response.status === 401) {
-                    // Authentication failed
-                    message.error(t('messages.loginFailed'));
+                    errorMessage = t('messages.loginFailed');
                 } else if (error.response.status === 403) {
-                    // Forbidden - account may be locked
-                    message.error(t('messages.accountLocked'));
-                } else if (error.response.status >= 500) {
-                    // Server error
-                    message.error(t('messages.serverError'));
-                } else {
-                    // Other errors
-                    message.error(t('messages.serverError'));
+                    errorMessage = t('messages.accountLocked');
                 }
-            } else {
-                message.error(t('messages.serverError'));
             }
+
+            setLoginError(errorMessage);
         } finally {
             setLoading(false);
         }
     };
 
     return (
-        <Container>
-            <LoginShell>
-                <BrandPanel>
-                    <div className="brand-mark">
+        <LoginRoot>
+            <HeroPanel aria-label={t('login.platformLabel')}>
+                <HeroInner>
+                    <BrandMark>
                         <span className="brand-icon" aria-hidden="true"><MdRocketLaunch /></span>
                         <span>{import.meta.env.VITE_LOGIN_TITLE || import.meta.env.VITE_APP_TITLE || 'Zota Web'}</span>
-                    </div>
-                    <div className="brand-copy">
-                        <h2>{t('login.brandTitle')}</h2>
-                        <p>{t('login.brandDescription')}</p>
-                    </div>
-                    <p className="brand-meta">{t('login.secureAccess')}</p>
-                </BrandPanel>
-                <FormContainer>
-                    <StyledTitle level={3}>{t('login.welcome')}</StyledTitle>
-                    <FormIntro>{t('login.subtitle')}</FormIntro>
+                    </BrandMark>
+
+                    <HeroMain>
+                        <HeroEyebrow>{t('login.sceneLabel')}</HeroEyebrow>
+                        <HeroTitle level={1}>{t('login.brandTitle')}</HeroTitle>
+                        <HeroDescription>{t('login.brandDescription')}</HeroDescription>
+                        <HeroMeta>
+                            <CloudSyncOutlined />
+                            <span>{t('login.releaseReady')}</span>
+                        </HeroMeta>
+                    </HeroMain>
+
+                    <CapabilityList aria-label={t('login.capabilitiesLabel')}>
+                        <li><CloudSyncOutlined /><span>{t('login.capabilities.connected')}</span></li>
+                        <li><DeploymentUnitOutlined /><span>{t('login.capabilities.staged')}</span></li>
+                        <li><HistoryOutlined /><span>{t('login.capabilities.traceable')}</span></li>
+                    </CapabilityList>
+                </HeroInner>
+            </HeroPanel>
+
+            <AuthPanel>
+                <AuthToolbar aria-label={t('login.preferencesLabel')}>
+                    <ThemeSwitcher />
+                    <LanguageSwitcher compact />
+                </AuthToolbar>
+
+                <AuthContent>
+                    <AccessLabel><SafetyCertificateOutlined />{t('login.accessLabel')}</AccessLabel>
+                    <AuthTitle level={2}>{t('login.welcome')}</AuthTitle>
+                    <AuthIntro>{t('login.subtitle')}</AuthIntro>
+
+                    {loginError && (
+                        <Alert
+                            type="error"
+                            showIcon
+                            closable
+                            role="alert"
+                            message={loginError}
+                            onClose={() => setLoginError(null)}
+                            style={{ marginBottom: 18 }}
+                        />
+                    )}
+
                     <Form
                         name="login_form"
-                        initialValues={{ remember: true }}
+                        layout="vertical"
+                        requiredMark={false}
                         onFinish={onFinish}
+                        onValuesChange={() => loginError && setLoginError(null)}
                         size="large"
                     >
                         <Form.Item
+                            label={t('login.username')}
                             name="username"
                             rules={[{ required: true, message: t('login.usernameRequired') }]}
                         >
-                            <Input prefix={<UserOutlined />} placeholder={t('login.username')} />
+                            <LoginInput
+                                autoFocus
+                                autoComplete="username"
+                                disabled={loading}
+                                prefix={<UserOutlined />}
+                                placeholder={t('login.usernamePlaceholder')}
+                            />
                         </Form.Item>
                         <Form.Item
+                            label={t('login.password')}
                             name="password"
                             rules={[{ required: true, message: t('login.passwordRequired') }]}
                         >
-                            <Input.Password prefix={<LockOutlined />} placeholder={t('login.password')} />
+                            <Input.Password
+                                autoComplete="current-password"
+                                disabled={loading}
+                                prefix={<LockOutlined />}
+                                placeholder={t('login.passwordPlaceholder')}
+                                onKeyUp={(event) => setCapsLockOn(event.getModifierState('CapsLock'))}
+                                onBlur={() => setCapsLockOn(false)}
+                                style={{ minHeight: 48, borderRadius: 8, fontSize: 15 }}
+                            />
                         </Form.Item>
-                        <Form.Item>
-                            <FullWidthButton type="primary" htmlType="submit" loading={loading}>
-                                {t('login.submit')}
-                            </FullWidthButton>
+                        {capsLockOn && <PasswordHint>{t('login.capsLock')}</PasswordHint>}
+                        <Form.Item style={{ marginBottom: 0 }}>
+                            <SubmitButton type="primary" htmlType="submit" loading={loading} icon={!loading && <ArrowRightOutlined />}>
+                                {loading ? t('login.loggingIn') : t('login.submit')}
+                            </SubmitButton>
                         </Form.Item>
                     </Form>
-                </FormContainer>
-            </LoginShell>
-        </Container>
+
+                    <AccessNote>
+                        <LockOutlined />
+                        <span>{t('login.secureAccess')}</span>
+                    </AccessNote>
+                </AuthContent>
+
+                <AuthFooter>
+                    <span>{t('login.platformLabel')}</span>
+                    <span className="version">v{__APP_VERSION__}</span>
+                </AuthFooter>
+            </AuthPanel>
+        </LoginRoot>
     );
 };
 

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import {
     Modal,
     Steps,
@@ -77,6 +77,7 @@ const CreateModuleWizard: React.FC<CreateModuleWizardProps> = ({
     const [currentStep, setCurrentStep] = useState(0);
     const [basicInfoForm] = Form.useForm();
     const [metadataForm] = Form.useForm();
+    const [basicInfoValues, setBasicInfoValues] = useState<Partial<MgmtSoftwareModuleRequestBodyPost>>({});
     const queryClient = useQueryClient();
 
     // Reset or Set Initial Values when visible changes
@@ -100,7 +101,7 @@ const CreateModuleWizard: React.FC<CreateModuleWizardProps> = ({
 
     // Creation state
     const [creationPhase, setCreationPhase] = useState<CreationPhase>('idle');
-    const artifactUploadIndexRef = useRef(0);
+    const [artifactUploadIndex, setArtifactUploadIndex] = useState(0);
 
     // Mutations
     const createModuleMutation = useCreateSoftwareModules();
@@ -111,10 +112,11 @@ const CreateModuleWizard: React.FC<CreateModuleWizardProps> = ({
         setCurrentStep(0);
         basicInfoForm.resetFields();
         metadataForm.resetFields();
+        setBasicInfoValues({});
         setMetadataList([]);
         setFileList([]);
         setCreationPhase('idle');
-        artifactUploadIndexRef.current = 0;
+        setArtifactUploadIndex(0);
     }, [basicInfoForm, metadataForm]);
 
     const handleCancel = () => {
@@ -228,7 +230,7 @@ const CreateModuleWizard: React.FC<CreateModuleWizardProps> = ({
             if (fileList.length > 0) {
                 setCreationPhase('uploading_artifacts');
                 for (let i = 0; i < fileList.length; i++) {
-                    artifactUploadIndexRef.current = i + 1;
+                    setArtifactUploadIndex(i + 1);
                     await uploadArtifactMutation.mutateAsync({
                         softwareModuleId: newModuleId,
                         data: { file: fileList[i].file },
@@ -264,7 +266,7 @@ const CreateModuleWizard: React.FC<CreateModuleWizardProps> = ({
             case 'adding_metadata':
                 return t('wizard.addingMetadata');
             case 'uploading_artifacts':
-                return `${t('wizard.uploadingArtifacts')} (${artifactUploadIndexRef.current}/${fileList.length})`;
+                return `${t('wizard.uploadingArtifacts')} (${artifactUploadIndex}/${fileList.length})`;
             default:
                 return '';
         }
@@ -274,7 +276,12 @@ const CreateModuleWizard: React.FC<CreateModuleWizardProps> = ({
 
     // Step 1: Basic Information
     const renderStep1 = () => (
-        <Form form={basicInfoForm} layout="vertical" preserve>
+        <Form
+            form={basicInfoForm}
+            layout="vertical"
+            preserve
+            onValuesChange={(_, values) => setBasicInfoValues(values)}
+        >
             <Form.Item
                 name="name"
                 label={t('modal.name')}
@@ -435,7 +442,7 @@ const CreateModuleWizard: React.FC<CreateModuleWizardProps> = ({
 
     // Step 4: Review
     const renderStep4 = () => {
-        const values = basicInfoForm.getFieldsValue();
+        const values = { ...initialValues, ...basicInfoValues };
         const selectedType = typesData?.content?.find((t) => t.key === values.type);
 
         return (
@@ -509,8 +516,8 @@ const CreateModuleWizard: React.FC<CreateModuleWizardProps> = ({
 
     const steps = [
         { title: t('wizard.step1Title') },
-        { title: t('wizard.step2Title'), description: t('wizard.optionalStep') },
-        { title: t('wizard.step3Title'), description: t('wizard.optionalStep') },
+        { title: t('wizard.step2Title'), content: t('wizard.optionalStep') },
+        { title: t('wizard.step3Title'), content: t('wizard.optionalStep') },
         { title: t('wizard.step4Title') },
     ];
 
@@ -554,7 +561,9 @@ const CreateModuleWizard: React.FC<CreateModuleWizardProps> = ({
             <div style={{ display: currentStep === 0 ? 'block' : 'none' }}>{renderStep1()}</div>
             <div style={{ display: currentStep === 1 ? 'block' : 'none' }}>{renderStep2()}</div>
             <div style={{ display: currentStep === 2 ? 'block' : 'none' }}>{renderStep3()}</div>
-            <div style={{ display: currentStep === 3 ? 'block' : 'none' }}>{renderStep4()}</div>
+            <div style={{ display: currentStep === 3 ? 'block' : 'none' }}>
+                {currentStep === 3 ? renderStep4() : null}
+            </div>
         </Modal>
     );
 };

@@ -259,7 +259,7 @@ const ActionsTab: React.FC<ActionsTabProps> = ({
                 width={680}
             >
                 {selectedAction && (
-                    <Space direction="vertical" size="middle" style={{ width: '100%', paddingTop: 16 }}>
+                    <Space orientation="vertical" size="middle" style={{ width: '100%', paddingTop: 16 }}>
                         <Space align="center" style={{ width: '100%', justifyContent: 'flex-start', flexWrap: 'wrap', gap: 8 }}>
                             <Space>
                                 {getStatusTag(selectedAction.status)}

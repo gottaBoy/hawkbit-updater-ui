@@ -184,7 +184,7 @@ const BulkEditMetadataModal: React.FC<BulkEditMetadataModalProps> = ({
         switch (currentStep) {
             case 0:
                 return (
-                    <Space direction="vertical" style={{ width: '100%' }} size="large">
+                    <Space orientation="vertical" style={{ width: '100%' }} size="large">
                         <div>
                             <Text strong>{t('bulkEdit.selectedTargets')}</Text>
                             <Text type="secondary" style={{ marginLeft: 8 }}>
@@ -206,7 +206,7 @@ const BulkEditMetadataModal: React.FC<BulkEditMetadataModalProps> = ({
 
                         <div>
                             <Text strong>{t('bulkEdit.selectMode')}</Text>
-                            <Space direction="vertical" style={{ width: '100%', marginTop: 12 }} size={12}>
+                            <Space orientation="vertical" style={{ width: '100%', marginTop: 12 }} size={12}>
                                 <ModeCard $selected={mode === 'merge'} onClick={() => setMode('merge')}>
                                     <Flex align="center" gap={12}>
                                         <Radio checked={mode === 'merge'} />
@@ -249,7 +249,7 @@ const BulkEditMetadataModal: React.FC<BulkEditMetadataModalProps> = ({
 
             case 1:
                 return (
-                    <Space direction="vertical" style={{ width: '100%' }} size="large">
+                    <Space orientation="vertical" style={{ width: '100%' }} size="large">
                         <div>
                             <Text strong>{t('bulkEdit.selectTags')}</Text>
                             <Form form={form} layout="vertical" style={{ marginTop: 12 }}>
@@ -321,7 +321,7 @@ const BulkEditMetadataModal: React.FC<BulkEditMetadataModalProps> = ({
 
             case 2:
                 return (
-                    <Space direction="vertical" style={{ width: '100%' }} size="large">
+                    <Space orientation="vertical" style={{ width: '100%' }} size="large">
                         {isProcessing ? (
                             <>
                                 <Progress

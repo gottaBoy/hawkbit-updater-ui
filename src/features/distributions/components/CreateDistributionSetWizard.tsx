@@ -545,7 +545,7 @@ const CreateDistributionSetWizard: React.FC<CreateDistributionSetWizardProps> = 
     const steps = [
         { title: t('wizard.step1Title') },
         { title: t('wizard.dsStep2Title') },
-        { title: t('wizard.dsStep3Title', 'Metadata'), description: t('wizard.optionalStep') },
+        { title: t('wizard.dsStep3Title', 'Metadata'), content: t('wizard.optionalStep') },
         { title: t('wizard.step4Title') },
     ];
 

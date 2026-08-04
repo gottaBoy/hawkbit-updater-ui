@@ -331,7 +331,7 @@ export function EnhancedTable<T extends object>({
             role="region"
             aria-label={t('accessibility.dataTable')}
         >
-            <Spin spinning={!!isLoading} size="large" wrapperClassName="h-full flex flex-col">
+            <Spin spinning={!!isLoading} size="large" classNames={{ root: 'h-full flex flex-col' }}>
                 {selectedRowKeys.length > 0 && totalItems !== undefined && totalItems > selectedRowKeys.length && !isAllMatchingSelected && onSelectAllMatching && (
                     <div 
                         role="status"

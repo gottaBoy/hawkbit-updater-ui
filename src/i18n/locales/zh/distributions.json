@@ -52,7 +52,7 @@
     "status": {
         "complete": "完整",
         "incomplete": "不完整",
-        "locked": "已锁定"
+        "locked": "版本已冻结"
     },
     "list": {
         "title": "分发集",
@@ -186,7 +186,7 @@
         "dragDropTitle": "点击或拖动文件到此区域以上传",
         "dragDropHint": "将您的工件拖放到此处。",
         "dragDropHintMulti": "选择或拖放多个文件。每个文件将按顺序上传并在下方显示状态。",
-        "lockedHint": "此模块已锁定，无法接受新工件。",
+        "lockedHint": "此版本内容已用于分发或发布。为保证版本一致性，不能再添加、删除或修改工件。",
         "uploadListTitle": "上传队列",
         "uploadStatus": {
             "queued": "排队中",

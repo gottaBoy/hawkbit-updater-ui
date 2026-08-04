@@ -31,7 +31,7 @@ const TagsTab: React.FC<TagsTabProps> = ({ data, loading }) => {
                             borderLeft: `4px solid ${tag.colour || 'var(--ant-color-primary)'}`,
                         }}
                     >
-                        <Space direction="vertical" size="small" style={{ width: '100%' }}>
+                        <Space orientation="vertical" size="small" style={{ width: '100%' }}>
                             <Space>
                                 <TagOutlined style={{ color: tag.colour || 'var(--ant-color-primary)' }} />
                                 <Text strong>{tag.name}</Text>

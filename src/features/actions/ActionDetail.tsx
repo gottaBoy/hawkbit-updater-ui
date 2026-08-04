@@ -322,7 +322,7 @@ const ActionDetail: React.FC = () => {
 
             {/* Overview */}
             <SectionCard title={t('detail.overviewTitle')} loading={isLoading}>
-                <Descriptions bordered column={2}>
+                <Descriptions bordered column={2} size="small">
                     <Descriptions.Item label={t('detail.labels.id')}>{actionData?.id}</Descriptions.Item>
                     <Descriptions.Item label={t('detail.labels.status')}>
                         <StatusTag status={actionData?.status} />

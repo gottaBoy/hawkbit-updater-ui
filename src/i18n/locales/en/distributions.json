@@ -52,7 +52,7 @@
     "status": {
         "complete": "Complete",
         "incomplete": "Incomplete",
-        "locked": "Locked"
+        "locked": "Version frozen"
     },
     "list": {
         "title": "Distribution Sets",
@@ -186,7 +186,7 @@
         "dragDropTitle": "Click or drag file to this area to upload",
         "dragDropHint": "Drag and drop your artifact here.",
         "dragDropHintMulti": "Select or drop multiple files. Each file uploads sequentially and shows its status below.",
-        "lockedHint": "This module is locked and cannot accept new artifacts.",
+        "lockedHint": "This version is already used for distribution or rollout. To preserve consistency, its artifacts can no longer be added, removed, or changed.",
         "uploadListTitle": "Upload queue",
         "uploadStatus": {
             "queued": "Queued",

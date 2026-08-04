@@ -163,7 +163,7 @@ export const getTargetColumns = ({
             render: (_, record) => {
                 const dsInfo = getInstalledDsInfo(record);
                 return dsInfo ? (
-                    <Space direction="vertical" size={0} style={{ width: '100%', minWidth: 0 }}>
+                    <Space orientation="vertical" size={0} style={{ width: '100%', minWidth: 0 }}>
                         <Link to={`/distributions/sets/${dsInfo.id}`}>
                             <Tooltip title={dsInfo.label} placement="topLeft">
                                 <Text strong ellipsis style={{ width: '100%', fontSize: 'var(--ant-font-size-sm)' }}>{dsInfo.label}</Text>

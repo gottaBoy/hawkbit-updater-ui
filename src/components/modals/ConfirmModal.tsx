@@ -131,7 +131,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
             width={width}
             centered
             closable={!loading}
-            maskClosable={!loading}
+            mask={{ closable: !loading }}
             footer={
                 <Space style={{ width: '100%', justifyContent: 'center' }}>
                     <Button onClick={onCancel} disabled={loading}>

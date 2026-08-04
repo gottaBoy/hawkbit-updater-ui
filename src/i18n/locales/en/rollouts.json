@@ -109,7 +109,7 @@
         "resumeSuccess": "Rollout resumed",
         "resumeError": "Failed to resume rollout"
     },
-    "detail": {
+  "detail": {
         "invalidId": "Invalid rollout ID",
         "deleteRolloutConfirmTitle": "Delete rollouts",
         "deleteRolloutConfirmDesc": "Are you sure you want to delete the selected rollouts?",
@@ -120,7 +120,8 @@
         "notFoundDesc": "The requested rollout does not exist.",
         "controlsTitle": "Rollout Controls",
         "overviewTitle": "Overview",
-        "deployGroupsTitle": "Deploy Groups",
+    "deployGroupsTitle": "Deploy Groups",
+    "progressCount": "{{finished}} / {{total}} completed",
         "noActions": "No actions available for this status",
         "risk": {
             "failedTitle": "{{count}} target(s) failed",
@@ -134,10 +135,13 @@
             "id": "ID",
             "name": "Name",
             "status": "Status",
-            "totalTargets": "Total Targets",
-            "finishedTargets": "Finished Targets",
+      "totalTargets": "Total Targets",
+      "pendingTargets": "Pending Targets",
+      "runningTargets": "Running Targets",
+      "finishedTargets": "Finished Targets",
             "errorTargets": "Error Targets",
-            "overallProgress": "Overall Progress",
+      "overallProgress": "Overall Progress",
+      "distributionSet": "Distribution Set",
             "createdAt": "Created At",
             "lastModified": "Last Modified",
             "description": "Description"

@@ -81,7 +81,7 @@ const OverviewTab: React.FC<OverviewTabProps> = ({
                 <Descriptions
                     bordered
                     column={{ xxl: 2, xl: 2, lg: 2, md: 1, sm: 1, xs: 1 }}
-                    size="middle"
+                    size="small"
                 >
                     {[1, 2, 3, 4, 5, 6].map(i => (
                         <Descriptions.Item label={<Skeleton.Input active size="small" />} key={i}>
@@ -177,7 +177,7 @@ const OverviewTab: React.FC<OverviewTabProps> = ({
             <Descriptions
                 bordered
                 column={{ xxl: 2, xl: 2, lg: 2, md: 1, sm: 1, xs: 1 }}
-                size="middle"
+                size="small"
             >
                 <Descriptions.Item label={t('table.controllerId')}>
                     <Text strong copyable style={{ fontFamily: 'var(--font-mono)' }}>
@@ -235,7 +235,7 @@ const OverviewTab: React.FC<OverviewTabProps> = ({
                     {autoConfirmLoading ? (
                         <Skeleton.Input active size="small" />
                     ) : autoConfirmData ? (
-                        <Space direction="vertical" size={8}>
+                        <Space orientation="vertical" size={8}>
                             <Space>
                                 <Tag
                                     icon={autoConfirmData.active ? <CheckCircleOutlined /> : <CloseCircleOutlined />}

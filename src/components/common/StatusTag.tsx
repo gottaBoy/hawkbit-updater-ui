@@ -1,5 +1,5 @@
 import React from 'react';
-import { Tag } from 'antd';
+import { Tag, Tooltip } from 'antd';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import { getStatusColor, getStatusLabel } from '@/utils/statusUtils';
@@ -15,6 +15,7 @@ import {
 interface StatusTagProps {
     status?: string;
     showIcon?: boolean;
+    tooltip?: React.ReactNode;
     style?: React.CSSProperties;
     className?: string;
 }
@@ -52,7 +53,7 @@ const StyledTag = styled(Tag)`
     border-radius: var(--ant-border-radius-sm, 8px);
 `;
 
-export const StatusTag: React.FC<StatusTagProps> = ({ status, showIcon = false, style, className }) => {
+export const StatusTag: React.FC<StatusTagProps> = ({ status, showIcon = false, tooltip, style, className }) => {
     const { t } = useTranslation(['common']);
 
     if (!status) return null;
@@ -61,9 +62,11 @@ export const StatusTag: React.FC<StatusTagProps> = ({ status, showIcon = false, 
     const label = getStatusLabel(status, t);
     const icon = showIcon ? getStatusIcon(status) : undefined;
 
-    return (
+    const tag = (
         <StyledTag color={color} icon={icon} style={style} className={className}>
             {label}
         </StyledTag>
     );
+
+    return tooltip ? <Tooltip title={tooltip}>{tag}</Tooltip> : tag;
 };

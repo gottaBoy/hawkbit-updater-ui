@@ -347,6 +347,7 @@ const Dashboard: React.FC = () => {
                 activeKey={activeTab}
                 onChange={setActiveTab}
                 items={tabItems}
+                destroyOnHidden
                 type="line"
                 size="large"
                 tabBarStyle={{

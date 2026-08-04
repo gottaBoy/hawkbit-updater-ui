@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
-    Descriptions,
     Button,
     Space,
     Typography,
@@ -10,9 +9,6 @@ import {
     Alert,
     Popconfirm,
     message,
-    Row,
-    Col,
-    Statistic,
 } from 'antd';
 import {
     PlayCircleOutlined,
@@ -22,6 +18,9 @@ import {
     CloseCircleOutlined,
     ReloadOutlined,
     DeleteOutlined,
+    DeploymentUnitOutlined,
+    ClockCircleOutlined,
+    SyncOutlined,
 } from '@ant-design/icons';
 import {
     useGetRollout,
@@ -48,8 +47,187 @@ import { PageLayout, SectionCard } from '@/components/patterns';
 import RolloutActionConfirmModal, { type RolloutActionType } from './components/RolloutActionConfirmModal';
 import { useNotification } from '@/hooks/useNotification';
 import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
+import styled from 'styled-components';
 
 const { Text } = Typography;
+
+type MetricTone = 'primary' | 'warning' | 'processing' | 'success' | 'error';
+
+const RolloutOverviewCard = styled(SectionCard)`
+    flex-shrink: 0;
+
+    .ant-card-body {
+        padding: 16px;
+    }
+`;
+
+const MetricsGrid = styled.div`
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    padding: 8px;
+    border-radius: 6px;
+    background: var(--ant-color-fill-quaternary);
+
+    @media (max-width: 700px) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (max-width: 480px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+`;
+
+const MetricItem = styled.div<{ $tone: MetricTone }>`
+    --metric-color: ${({ $tone }) => {
+        switch ($tone) {
+            case 'warning': return 'var(--ant-color-warning)';
+            case 'processing': return 'var(--ant-color-info)';
+            case 'success': return 'var(--ant-color-success)';
+            case 'error': return 'var(--ant-color-error)';
+            default: return 'var(--ant-color-primary)';
+        }
+    }};
+
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 10px 12px;
+
+    .metric-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 6px;
+        color: var(--metric-color);
+        background: color-mix(in srgb, var(--metric-color) 12%, transparent);
+        font-size: 17px;
+    }
+
+    .metric-label {
+        display: block;
+        overflow: hidden;
+        color: var(--ant-color-text-secondary);
+        font-size: 12px;
+        line-height: 1.35;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .metric-value {
+        display: block;
+        margin-top: 2px;
+        color: var(--ant-color-text);
+        font-size: 22px;
+        font-weight: 650;
+        line-height: 1.2;
+    }
+`;
+
+const ProgressPanel = styled.div`
+    margin-top: 16px;
+
+    .progress-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 8px;
+    }
+
+    .progress-count {
+        flex: 0 0 auto;
+        color: var(--ant-color-text-secondary);
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .ant-progress {
+        margin: 0;
+    }
+`;
+
+const MetaGrid = styled.dl`
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 24px;
+    margin: 18px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--ant-color-border-secondary);
+
+    .meta-item {
+        min-width: 0;
+        margin: 0;
+    }
+
+    .meta-item-wide {
+        grid-column: 1 / -1;
+    }
+
+    dt {
+        margin-bottom: 5px;
+        color: var(--ant-color-text-tertiary);
+        font-size: 12px;
+    }
+
+    dd {
+        min-width: 0;
+        margin: 0;
+        overflow-wrap: anywhere;
+        color: var(--ant-color-text);
+        font-size: 13px;
+        line-height: 1.55;
+    }
+
+    .meta-link {
+        height: auto;
+        padding: 0;
+        font-size: 13px;
+    }
+
+    @media (max-width: 960px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 520px) {
+        grid-template-columns: 1fr;
+    }
+`;
+
+const ProgressCell = styled.div`
+    display: grid;
+    grid-template-columns: minmax(96px, 1fr) 38px;
+    align-items: center;
+    gap: 8px;
+    min-width: 150px;
+
+    .ant-progress {
+        margin: 0;
+    }
+
+    .percent {
+        color: var(--ant-color-text-secondary);
+        font-size: 12px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+    }
+`;
+
+const GroupsCard = styled(SectionCard)`
+    flex-shrink: 0;
+
+    .ant-card-body {
+        padding-top: 10px;
+    }
+
+    .ant-table-tbody > tr > td {
+        height: 52px;
+    }
+`;
 
 const RolloutDetail: React.FC = () => {
     const { t } = useTranslation(['rollouts', 'common']);
@@ -290,6 +468,8 @@ const RolloutDetail: React.FC = () => {
     const statusPerTarget = rolloutData?.totalTargetsPerStatus as Record<string, number> || {};
     const finishedTargets = statusPerTarget.finished || 0;
     const errorTargets = statusPerTarget.error || 0;
+    const runningTargets = statusPerTarget.running || 0;
+    const pendingTargets = (statusPerTarget.notstarted || 0) + (statusPerTarget.scheduled || 0);
 
     const canStart = isAdmin && rolloutData?.status === 'ready';
     const canPause = isAdmin && rolloutData?.status === 'running';
@@ -311,12 +491,13 @@ const RolloutDetail: React.FC = () => {
             dataIndex: 'id',
             key: 'id',
             width: TABLE_COLUMN_WIDTH.id,
+            responsive: ['lg'],
         },
         {
             title: t('columns.name'),
             dataIndex: 'name',
             key: 'name',
-            width: TABLE_COLUMN_WIDTH.name,
+            width: 160,
             ellipsis: true,
         },
         {
@@ -332,12 +513,14 @@ const RolloutDetail: React.FC = () => {
             title: t('columns.totalTargets'),
             key: 'totalTargets',
             width: TABLE_COLUMN_WIDTH.number,
+            responsive: ['sm'],
             render: (_, record) => (record as unknown as { totalTargets?: number }).totalTargets || 0,
         },
         {
             title: t('columns.progress'),
             key: 'progress',
             width: TABLE_COLUMN_WIDTH.progress,
+            responsive: ['sm'],
             render: (_, record) => {
                 const rec = record as unknown as {
                     totalTargets?: number;
@@ -352,13 +535,19 @@ const RolloutDetail: React.FC = () => {
                     percent = 100;
                 }
                 const errors = rec.totalTargetsPerStatus?.error || 0;
-                return <Progress percent={percent} size="small" status={errors > 0 ? 'exception' : 'normal'} />;
+                return (
+                    <ProgressCell>
+                        <Progress percent={percent} size="small" showInfo={false} status={errors > 0 ? 'exception' : 'normal'} />
+                        <span className="percent">{percent}%</span>
+                    </ProgressCell>
+                );
             },
         },
         {
             title: t('detail.labels.errorTargets'),
             key: 'errors',
             width: TABLE_COLUMN_WIDTH.number,
+            responsive: ['lg'],
             render: (_, record) => {
                 const rec = record as unknown as { totalTargetsPerStatus?: Record<string, number> };
                 const errors = rec.totalTargetsPerStatus?.error || 0;
@@ -372,6 +561,50 @@ const RolloutDetail: React.FC = () => {
         const rightErrors = (right as unknown as { totalTargetsPerStatus?: Record<string, number> }).totalTargetsPerStatus?.error || 0;
         return rightErrors - leftErrors;
     });
+
+    const summaryMetrics: Array<{
+        key: string;
+        label: string;
+        value: number;
+        tone: MetricTone;
+        icon: React.ReactNode;
+    }> = [
+        {
+            key: 'total',
+            label: t('detail.labels.totalTargets'),
+            value: totalTargets,
+            tone: 'primary',
+            icon: <DeploymentUnitOutlined />,
+        },
+        {
+            key: 'pending',
+            label: t('detail.labels.pendingTargets'),
+            value: pendingTargets,
+            tone: 'warning',
+            icon: <ClockCircleOutlined />,
+        },
+        {
+            key: 'running',
+            label: t('detail.labels.runningTargets'),
+            value: runningTargets,
+            tone: 'processing',
+            icon: <SyncOutlined spin={runningTargets > 0} />,
+        },
+        {
+            key: 'finished',
+            label: t('detail.labels.finishedTargets'),
+            value: finishedTargets,
+            tone: 'success',
+            icon: <CheckCircleOutlined />,
+        },
+        {
+            key: 'error',
+            label: t('detail.labels.errorTargets'),
+            value: errorTargets,
+            tone: 'error',
+            icon: <CloseCircleOutlined />,
+        },
+    ];
 
     const headerActions = (
         <Space wrap>
@@ -460,7 +693,7 @@ const RolloutDetail: React.FC = () => {
 
     return (
         <StandardDetailLayout
-            fullHeight={true}
+            fullHeight={false}
             breadcrumbs={[
                 { label: t('list.title'), path: '/rollouts' },
                 { label: rolloutData?.name || rolloutId || '' },
@@ -520,57 +753,86 @@ const RolloutDetail: React.FC = () => {
                 </SectionCard>
             )}
 
-            <SectionCard title={t('detail.overviewTitle')} loading={isLoading} style={{ marginBottom: 16 }}>
-                <Row gutter={[16, 16]}>
-                    <Col xs={12} md={8}>
-                        <Statistic title={t('detail.labels.totalTargets')} value={totalTargets} />
-                    </Col>
-                    <Col xs={12} md={8}>
-                        <Statistic title={t('detail.labels.finishedTargets')} value={finishedTargets} />
-                    </Col>
-                    <Col xs={12} md={8}>
-                        <Statistic
-                            title={t('detail.labels.errorTargets')}
-                            value={errorTargets}
-                            styles={errorTargets > 0 ? { content: { color: 'var(--ant-color-error)' } } : undefined}
-                        />
-                    </Col>
-                </Row>
+            <RolloutOverviewCard title={t('detail.overviewTitle')} loading={isLoading} style={{ marginBottom: 16 }}>
+                <MetricsGrid>
+                    {summaryMetrics.map((metric) => (
+                        <MetricItem key={metric.key} $tone={metric.tone}>
+                            <span className="metric-icon" aria-hidden="true">{metric.icon}</span>
+                            <span>
+                                <span className="metric-label">{metric.label}</span>
+                                <span className="metric-value">{metric.value}</span>
+                            </span>
+                        </MetricItem>
+                    ))}
+                </MetricsGrid>
 
-                <div style={{ marginTop: 16 }}>
-                    <Text type="secondary">{t('detail.labels.overallProgress')}</Text>
+                <ProgressPanel>
+                    <div className="progress-heading">
+                        <Text strong>{t('detail.labels.overallProgress')}</Text>
+                        <span className="progress-count">
+                            {t('detail.progressCount', { finished: finishedTargets, total: totalTargets })}
+                        </span>
+                    </div>
                     <Progress
                         percent={overallProgress}
                         status={errorTargets > 0 ? 'exception' : 'normal'}
-                        style={{ marginTop: 8 }}
+                        showInfo={false}
                     />
-                </div>
+                </ProgressPanel>
 
-                <Descriptions bordered column={2} style={{ marginTop: 16 }}>
-                    <Descriptions.Item label={t('detail.labels.id')}>{rolloutData?.id}</Descriptions.Item>
-                    <Descriptions.Item label={t('detail.labels.name')}>{rolloutData?.name}</Descriptions.Item>
-                    <Descriptions.Item label={t('detail.labels.status')}>
-                        <StatusTag status={rolloutData?.status} />
-                    </Descriptions.Item>
-                    <Descriptions.Item label={t('detail.labels.createdAt')}>
+                <MetaGrid>
+                    <div className="meta-item">
+                        <dt>{t('detail.labels.id')}</dt>
+                        <dd>{rolloutData?.id}</dd>
+                    </div>
+                    <div className="meta-item">
+                        <dt>{t('detail.labels.distributionSet')}</dt>
+                        <dd>
+                            {rolloutData?.distributionSetId ? (
+                                <Button
+                                    className="meta-link"
+                                    type="link"
+                                    onClick={() => navigate(`/distributions/${rolloutData.distributionSetId}`)}
+                                >
+                                    #{rolloutData.distributionSetId}
+                                </Button>
+                            ) : '-'}
+                        </dd>
+                    </div>
+                    <div className="meta-item">
+                        <dt>{t('detail.labels.createdAt')}</dt>
+                        <dd>
                         {rolloutData?.createdAt
                             ? dayjs(rolloutData.createdAt).format('YYYY-MM-DD HH:mm:ss')
                             : '-'}
-                    </Descriptions.Item>
-                    <Descriptions.Item label={t('detail.labels.lastModified')} span={2}>
+                        </dd>
+                    </div>
+                    <div className="meta-item">
+                        <dt>{t('detail.labels.lastModified')}</dt>
+                        <dd>
                         {rolloutData?.lastModifiedAt
                             ? dayjs(rolloutData.lastModifiedAt).format('YYYY-MM-DD HH:mm:ss')
                             : '-'}
-                    </Descriptions.Item>
+                        </dd>
+                    </div>
                     {rolloutData?.description && (
-                        <Descriptions.Item label={t('detail.labels.description')} span={2}>
-                            {rolloutData.description}
-                        </Descriptions.Item>
+                        <div className="meta-item meta-item-wide">
+                            <dt>{t('detail.labels.description')}</dt>
+                            <dd>{rolloutData.description}</dd>
+                        </div>
                     )}
-                </Descriptions>
-            </SectionCard>
+                </MetaGrid>
+            </RolloutOverviewCard>
 
-            <SectionCard title={t('detail.deployGroupsTitle')} loading={groupsLoading}>
+            <GroupsCard
+                title={(
+                    <Space size={6}>
+                        <span>{t('detail.deployGroupsTitle')}</span>
+                        <Text type="secondary">({deployGroups.length})</Text>
+                    </Space>
+                )}
+                loading={groupsLoading}
+            >
                 <Table
                     dataSource={deployGroups}
                     columns={groupColumns}
@@ -578,8 +840,10 @@ const RolloutDetail: React.FC = () => {
                     pagination={false}
                     locale={{ emptyText: t('detail.emptyGroups') }}
                     scroll={{ x: TABLE_SCROLL_X }}
+                    size="middle"
+                    tableLayout="fixed"
                 />
-            </SectionCard>
+            </GroupsCard>
 
             {/* Action Confirmation Modal */}
             {currentAction && (

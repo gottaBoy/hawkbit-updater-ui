@@ -110,7 +110,7 @@
         "live": "实时",
         "idle": "空闲",
         "active": "活动",
-        "locked": "已锁定",
+        "locked": "版本已冻结",
         "current": "当前"
     },
     "actions": {

@@ -125,7 +125,7 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
             <Drawer
                 title={title}
                 placement="left"
-                width={280}
+                size={280}
                 open={mobileOpen}
                 onClose={() => setMobileOpen(false)}
                 styles={{ body: { padding: 8 } }}

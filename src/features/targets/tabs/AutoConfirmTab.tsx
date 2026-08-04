@@ -65,7 +65,7 @@ const AutoConfirmTab: React.FC<AutoConfirmTabProps> = ({
                 style={{ marginBottom: 24 }}
             />
 
-            <Descriptions bordered column={1} size="middle">
+            <Descriptions bordered column={1} size="small">
                 <Descriptions.Item label={t('overview.status')}>
                     <Tag
                         icon={isActive ? <CheckCircleOutlined /> : <CloseCircleOutlined />}

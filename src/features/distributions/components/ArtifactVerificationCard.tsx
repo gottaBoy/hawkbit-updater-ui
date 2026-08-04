@@ -195,7 +195,7 @@ const ArtifactVerificationCard: React.FC<ArtifactVerificationCardProps> = ({
             <Divider style={{ margin: '16px 0' }}>{t('detail.verification.hashesTitle')}</Divider>
 
             {/* Hash Values */}
-            <Space direction="vertical" style={{ width: '100%' }} size={0}>
+            <Space orientation="vertical" style={{ width: '100%' }} size={0}>
                 {hashes.map(({ type, value, color }) => (
                     <HashRow key={type}>
                         <Tag color={color} style={{ minWidth: 70, textAlign: 'center' }}>

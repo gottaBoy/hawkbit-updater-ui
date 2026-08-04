@@ -109,7 +109,7 @@
         "resumeSuccess": "发布已恢复",
         "resumeError": "恢复发布失败"
     },
-    "detail": {
+  "detail": {
         "invalidId": "发布ID 无效",
         "deleteRolloutConfirmTitle": "删除发布",
         "deleteRolloutConfirmDesc": "确定要删除选中的发布吗？",
@@ -120,7 +120,8 @@
         "notFoundDesc": "请求的发布不存在。",
         "controlsTitle": "发布控制",
         "overviewTitle": "概览",
-        "deployGroupsTitle": "部署分组",
+    "deployGroupsTitle": "部署分组",
+    "progressCount": "已完成 {{finished}} / {{total}}",
         "noActions": "此状态无可用操作",
         "risk": {
             "failedTitle": "{{count}} 台设备发布失败",
@@ -134,10 +135,13 @@
             "id": "ID",
             "name": "名称",
             "status": "状态",
-            "totalTargets": "总目标数",
-            "finishedTargets": "已完成目标",
+      "totalTargets": "总目标数",
+      "pendingTargets": "待执行目标",
+      "runningTargets": "执行中目标",
+      "finishedTargets": "已完成目标",
             "errorTargets": "错误目标",
-            "overallProgress": "总体进度",
+      "overallProgress": "总体进度",
+      "distributionSet": "分发集",
             "createdAt": "创建时间",
             "lastModified": "最后修改",
             "description": "描述"

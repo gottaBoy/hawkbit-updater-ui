@@ -21,6 +21,8 @@ export interface DetailPageHeaderProps {
     description?: string;
     /** Status string for StatusTag component */
     status?: string;
+    /** Optional explanation shown when hovering the status */
+    statusTooltip?: React.ReactNode;
     /** Back button label */
     backLabel: string;
     /** Callback when back button is clicked */
@@ -41,6 +43,7 @@ export const DetailPageHeader: React.FC<DetailPageHeaderProps> = ({
     title,
     description,
     status,
+    statusTooltip,
     backLabel,
     onBack,
     loading = false,
@@ -55,7 +58,7 @@ export const DetailPageHeader: React.FC<DetailPageHeaderProps> = ({
             description={description}
             extra={(status || extra) && (
                 <ExtraGroup size="small">
-                    {status && <StatusTag status={status} />}
+                    {status && <StatusTag status={status} tooltip={statusTooltip} />}
                     {extra}
                 </ExtraGroup>
             )}

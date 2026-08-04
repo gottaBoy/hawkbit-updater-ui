@@ -83,7 +83,7 @@ const TargetTypeTab: React.FC<TargetTypeTabProps> = ({
             <Card>
                 {hasType ? (
                     <>
-                        <Space direction="vertical" size="large" style={{ width: '100%' }}>
+                        <Space orientation="vertical" size="large" style={{ width: '100%' }}>
                             <Space align="center">
                                 <Title level={5} style={{ margin: 0 }}>{t('targetType.current')}</Title>
                                 <Tag color={currentTypeColour || 'default'}>{currentTypeName}</Tag>
@@ -120,7 +120,7 @@ const TargetTypeTab: React.FC<TargetTypeTabProps> = ({
                 ) : (
                     <Empty
                         description={
-                            <Space direction="vertical" align="center">
+                            <Space orientation="vertical" align="center">
                                 <Text>{t('targetType.noAssigned')}</Text>
                                 {canEdit && (
                                     <Button
@@ -148,7 +148,7 @@ const TargetTypeTab: React.FC<TargetTypeTabProps> = ({
                 }}
                 confirmLoading={actionLoading}
             >
-                <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+                <Space orientation="vertical" size="middle" style={{ width: '100%' }}>
                     <Text>{t('targetType.select')}:</Text>
                     <Select
                         placeholder={t('targetType.select')}

@@ -201,7 +201,7 @@ const SoftwareModuleDetail: React.FC = () => {
     };
 
     const overviewTab = (
-        <Descriptions bordered column={1}>
+        <Descriptions bordered column={1} size="small">
             <Descriptions.Item label={t('detail.labels.name')}>{moduleData?.name}</Descriptions.Item>
             <Descriptions.Item label={t('detail.labels.version')}>{moduleData?.version}</Descriptions.Item>
             <Descriptions.Item label={t('detail.labels.type')}>{moduleData?.typeName}</Descriptions.Item>
@@ -219,7 +219,7 @@ const SoftwareModuleDetail: React.FC = () => {
     );
 
     const artifactsTab = (
-        <FullWidthSpace direction="vertical" size="middle">
+        <FullWidthSpace orientation="vertical" size="middle">
             {isAdmin && (
                 <Upload.Dragger
                     beforeUpload={handleBeforeUpload}
@@ -287,7 +287,7 @@ const SoftwareModuleDetail: React.FC = () => {
                         key: 'hashes',
                         width: TABLE_COLUMN_WIDTH.description,
                         render: (_, record: MgmtArtifact) => (
-                            <Space direction="vertical" size="small">
+                            <Space orientation="vertical" size="small">
                                 <Tag style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--ant-font-size-sm)' }}>MD5: {record.hashes?.md5?.substring(0, 8)}...</Tag>
                                 <Tag style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--ant-font-size-sm)' }}>SHA1: {record.hashes?.sha1?.substring(0, 8)}...</Tag>
                                 <Tag style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--ant-font-size-sm)' }}>SHA256: {record.hashes?.sha256?.substring(0, 8)}...</Tag>
@@ -393,7 +393,8 @@ const SoftwareModuleDetail: React.FC = () => {
             onBack={() => navigate('/distributions/modules')}
             loading={isModuleLoading}
             headerExtra={titleExtra}
-            status={moduleData?.locked ? t('status.locked') : undefined}
+            status={moduleData?.locked ? 'locked' : undefined}
+            statusTooltip={moduleData?.locked ? t('detail.lockedHint') : undefined}
             tabs={tabItems}
             activeTabKey={activeTab}
             onTabChange={setActiveTab}

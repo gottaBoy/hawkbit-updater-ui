@@ -151,7 +151,7 @@ const DistributionSetDetail: React.FC = () => {
     };
 
     const overviewTab = (
-        <Descriptions bordered column={1}>
+        <Descriptions bordered column={1} size="small">
             <Descriptions.Item label={t('detail.labels.name')}>{setData?.name}</Descriptions.Item>
             <Descriptions.Item label={t('detail.labels.version')}>{setData?.version}</Descriptions.Item>
             <Descriptions.Item label={t('detail.labels.type')}>{setData?.typeName}</Descriptions.Item>
@@ -210,7 +210,7 @@ const DistributionSetDetail: React.FC = () => {
     ];
 
     const modulesTab = (
-        <FullWidthSpace direction="vertical" size="middle">
+        <FullWidthSpace orientation="vertical" size="middle">
             {isAdmin && (
                 <Button
                     type="primary"

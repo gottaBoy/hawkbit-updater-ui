@@ -121,10 +121,10 @@ export const UISettingsModal: React.FC<UISettingsModalProps> = ({ open, onClose 
                 )}
             </PreviewContainer>
 
-            <Space direction="vertical" style={{ width: '100%' }} size="large">
+            <Space orientation="vertical" style={{ width: '100%' }} size="large">
                 <div>
                     <Divider style={{ margin: '0 0 16px 0', fontSize: '14px' }}>{t('uiSettings.imageSource')}</Divider>
-                    <Space direction="vertical" style={{ width: '100%' }}>
+                    <Space orientation="vertical" style={{ width: '100%' }}>
                         <Input
                             placeholder={t('uiSettings.enterUrl')}
                             prefix={<LinkOutlined />}

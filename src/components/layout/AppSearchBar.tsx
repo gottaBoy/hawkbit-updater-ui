@@ -119,7 +119,7 @@ export const AppSearchBar: React.FC = () => {
                 onChange={(e) => setSearchValue(e.target.value)}
                 onKeyDown={handleKeyDown}
                 allowClear
-                bordered={false}
+                variant="borderless"
             />
             <GlobalSearchModal
                 open={isModalOpen}

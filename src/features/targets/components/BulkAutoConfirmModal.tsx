@@ -127,7 +127,7 @@ export const BulkAutoConfirmModal: React.FC<BulkAutoConfirmModalProps> = ({
             }}
             cancelButtonProps={{ disabled: processing }}
             closable={!processing}
-            maskClosable={!processing}
+            mask={{ closable: !processing }}
         >
             {!processing && progress === 0 && (
                 <>
@@ -176,7 +176,7 @@ export const BulkAutoConfirmModal: React.FC<BulkAutoConfirmModalProps> = ({
                                 defaultValue: 'Completed with errors'
                             })}
                             description={
-                                <Space direction="vertical">
+                                <Space orientation="vertical">
                                     <Badge status="success" text={`${results.success.length} succeeded`} />
                                     <Badge status="error" text={`${results.failed.length} failed`} />
                                     <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>

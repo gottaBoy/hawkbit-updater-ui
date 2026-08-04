@@ -154,7 +154,7 @@ const SetTagsTab: React.FC<SetTagsTabProps> = ({
     }
 
     return (
-        <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+        <Space orientation="vertical" size="middle" style={{ width: '100%' }}>
             {/* Assigned Tags Display */}
             <Space wrap>
                 {assignedTags.length === 0 ? (

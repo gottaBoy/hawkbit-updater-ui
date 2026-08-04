@@ -98,7 +98,7 @@ const BulkDeleteDistributionSetModal: React.FC<BulkDeleteDistributionSetModalPro
             okButtonProps={{ danger: true, loading }}
             cancelButtonProps={{ disabled: loading }}
             closable={!loading}
-            maskClosable={!loading}
+            mask={{ closable: !loading }}
             width={500}
         >
             {loading ? (
@@ -109,7 +109,7 @@ const BulkDeleteDistributionSetModal: React.FC<BulkDeleteDistributionSetModalPro
                     </Text>
                 </div>
             ) : (
-                <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+                <Space orientation="vertical" size="middle" style={{ width: '100%' }}>
                     <Alert
                         type="warning"
                         showIcon

@@ -267,7 +267,7 @@ const AssignDSModal: React.FC<AssignDSModalProps> = ({
                                     label={`${ds.name} v${ds.version}`}
                                 >
                                     <Flex justify="space-between" align="center">
-                                        <Space direction="vertical" size={0}>
+                                        <Space orientation="vertical" size={0}>
                                             <Text strong>{ds.name}</Text>
                                             <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>
                                                 {ds.description || t('common:noDescription')}
@@ -301,7 +301,7 @@ const AssignDSModal: React.FC<AssignDSModalProps> = ({
                     >
                         {filteredTypeOptions.map((opt) => (
                             <Select.Option key={opt.value} value={opt.value} label={opt.label}>
-                                <Space direction="vertical" size={0}>
+                                <Space orientation="vertical" size={0}>
                                     <Text strong>{opt.label}</Text>
                                     <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>
                                         {opt.description}
@@ -328,7 +328,7 @@ const AssignDSModal: React.FC<AssignDSModalProps> = ({
                 </Flex>
 
                 {(showAdvanced || selectedType === 'timeforced') && (
-                    <Space direction="vertical" style={{ width: '100%' }} size={16}>
+                    <Space orientation="vertical" style={{ width: '100%' }} size={16}>
                         {/* Confirmation & Weight Row */}
                         <Flex gap={16}>
                             <Form.Item

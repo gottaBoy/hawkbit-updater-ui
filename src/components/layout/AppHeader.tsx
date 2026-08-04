@@ -478,7 +478,7 @@ const AppHeader: React.FC<AppHeaderProps> = () => {
             <Drawer
                 title={import.meta.env.VITE_LOGIN_TITLE || 'Zota Web'}
                 placement="left"
-                width={280}
+                size={280}
                 open={mobileMenuOpen}
                 onClose={() => setMobileMenuOpen(false)}
                 styles={{ body: { padding: 8 }, header: { padding: '16px 20px' } }}
