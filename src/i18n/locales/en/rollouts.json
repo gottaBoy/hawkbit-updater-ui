@@ -279,7 +279,7 @@
             "impactTitle": "Deployment impact",
             "targetCount": "Affected targets",
             "estimatedGroupSize": "Targets per group (max)",
-            "allTargetsWarning": "This rollout targets the entire fleet",
+            "allTargetsWarning": "This rollout targets all devices",
             "allTargetsWarningDescription": "All {{count}} currently matching targets are included. Verify the distribution set and thresholds before starting.",
             "executionTitle": "Choose when deployment begins",
             "executionDescription": "Create draft saves the rollout in Ready state. Create and start begins deployment immediately after creation and requires confirmation.",

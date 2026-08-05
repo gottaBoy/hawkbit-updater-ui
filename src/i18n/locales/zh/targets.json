@@ -219,9 +219,9 @@
         "disconnectedDevices": "未连接设备",
         "disconnectedDescription": "{{offline}} 台离线，{{never}} 台从未连接。",
         "reviewTargets": "查看设备",
-        "fleetAnalysis": "设备群分析",
-        "fleetAnalysisDescription": "查看连接状态、更新状态和设备类型分布。",
-        "deviceGridDescription": "查看当前监控设备群的近期活动。",
+        "vehicleAnalysis": "车辆概览",
+        "vehicleAnalysisDescription": "查看车辆连接状态、更新状态和类型分布。",
+        "deviceGridDescription": "查看当前监控车辆的近期活动。",
         "viewAll": "查看全部设备"
     },
     "status": {
@@ -273,14 +273,6 @@
         "back": "返回",
         "done": "完成",
         "previous": "上一步"
-    },
-    "search": {
-        "placeholder": "按{{field}}搜索",
-        "fields": {
-            "name": "名称",
-            "description": "描述",
-            "controllerId": "控制 ID"
-        }
     },
     "filters": {
         "savedFilter": "保存的筛选器：{{name}}",

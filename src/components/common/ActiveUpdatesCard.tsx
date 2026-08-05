@@ -73,7 +73,7 @@ const ListContainer = styled.div`
     }
     &::-webkit-scrollbar-thumb {
         background: var(--ant-color-fill-secondary);
-        border-radius: 10px;
+        border-radius: 3px;
     }
 `;
 
@@ -111,7 +111,7 @@ const MainContent = styled.div`
 const IconBadge = styled.div<{ $status?: string }>`
     width: 40px;
     height: 40px;
-    border-radius: 12px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;

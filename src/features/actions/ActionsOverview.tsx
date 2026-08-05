@@ -47,7 +47,7 @@ const ACTION_COLORS = {
     running: 'var(--ant-color-primary)',
     pending: 'var(--ant-color-warning)',
     error: 'var(--ant-color-error)',
-    canceled: '#94a3b8',
+    canceled: 'var(--text-tertiary)',
 };
 
 const ActionsOverview: React.FC = () => {
@@ -130,7 +130,7 @@ const ActionsOverview: React.FC = () => {
                 <ChartLegendItem key={entry.name}>
                     <Flex align="center" gap={6}>
                         <div style={{ width: 10, height: 10, borderRadius: 3, background: entry.color, boxShadow: `0 1px 3px ${entry.color}40` }} />
-                        <Text style={{ fontSize: 'var(--ant-font-size-sm)', color: '#475569' }}>{entry.name}</Text>
+                        <Text style={{ fontSize: 'var(--ant-font-size-sm)', color: 'var(--ant-color-text-secondary)' }}>{entry.name}</Text>
                     </Flex>
                     <Text strong style={{ fontSize: 'var(--ant-font-size-sm)', color: entry.color }}>{entry.value}</Text>
                 </ChartLegendItem>
@@ -181,7 +181,7 @@ const ActionsOverview: React.FC = () => {
                 <TopRow>
                     <KPIGridContainer>
                         <OverviewStatsCard
-                            $accentColor="linear-gradient(135deg, var(--ant-color-primary) 0%, #6366f1 100%)"
+                            $accentColor="linear-gradient(135deg, var(--ant-color-primary) 0%, var(--ant-color-primary-active) 100%)"
                             $delay={1}
                             onClick={() => navigate('/actions')}
                         >
@@ -198,13 +198,13 @@ const ActionsOverview: React.FC = () => {
                             )}
                         </OverviewStatsCard>
                         <OverviewStatsCard
-                            $accentColor="linear-gradient(135deg, var(--ant-color-success) 0%, #34d399 100%)"
+                            $accentColor="linear-gradient(135deg, var(--ant-color-success) 0%, var(--ant-color-success-active) 100%)"
                             $delay={2}
                             onClick={() => navigate('/actions')}
                         >
                             {isLoading ? <Skeleton.Avatar active size={40} /> : (
                                 <Flex vertical align="center" gap={4}>
-                                    <IconBadge $color="linear-gradient(135deg, var(--ant-color-success) 0%, #059669 100%)">
+                                    <IconBadge $color="linear-gradient(135deg, var(--ant-color-success) 0%, var(--ant-color-success-active) 100%)">
                                         <CheckCircleOutlined />
                                     </IconBadge>
                                     <BigNumber $color={ACTION_COLORS.finished}>
@@ -221,14 +221,14 @@ const ActionsOverview: React.FC = () => {
                             )}
                         </OverviewStatsCard>
                         <OverviewStatsCard
-                            $accentColor="linear-gradient(135deg, var(--ant-color-warning) 0%, #fbbf24 100%)"
+                            $accentColor="linear-gradient(135deg, var(--ant-color-warning) 0%, var(--ant-color-warning-active) 100%)"
                             $delay={3}
                             $pulse={runningCount > 0}
                             onClick={() => navigate('/actions')}
                         >
                             {isLoading ? <Skeleton.Avatar active size={40} /> : (
                                 <Flex vertical align="center" gap={4}>
-                                    <IconBadge $color="linear-gradient(135deg, var(--ant-color-warning) 0%, #d97706 100%)">
+                                    <IconBadge $color="linear-gradient(135deg, var(--ant-color-warning) 0%, var(--ant-color-warning-active) 100%)">
                                         <PlayCircleOutlined />
                                     </IconBadge>
                                     <BigNumber $color={ACTION_COLORS.running}>{runningCount}</BigNumber>
@@ -239,17 +239,17 @@ const ActionsOverview: React.FC = () => {
                             )}
                         </OverviewStatsCard>
                         <OverviewStatsCard
-                            $accentColor="linear-gradient(135deg, var(--ant-color-error) 0%, #f87171 100%)"
+                            $accentColor="linear-gradient(135deg, var(--ant-color-error) 0%, var(--ant-color-error-active) 100%)"
                             $delay={4}
                             $pulse={errorCount > 0}
                             onClick={() => navigate('/actions')}
                         >
                             {isLoading ? <Skeleton.Avatar active size={40} /> : (
                                 <Flex vertical align="center" gap={4}>
-                                    <IconBadge $color="linear-gradient(135deg, var(--ant-color-error) 0%, #dc2626 100%)">
+                                    <IconBadge $color="linear-gradient(135deg, var(--ant-color-error) 0%, var(--ant-color-error-active) 100%)">
                                         <ExclamationCircleOutlined />
                                     </IconBadge>
-                                    <BigNumber $color={errorCount > 0 ? ACTION_COLORS.error : '#64748b'}>{errorCount}</BigNumber>
+                                    <BigNumber $color={errorCount > 0 ? ACTION_COLORS.error : 'var(--ant-color-text-tertiary)'}>{errorCount}</BigNumber>
                                     <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)', textAlign: 'center' }}>
                                         {t('status.error', 'Error')}
                                     </Text>
@@ -282,10 +282,10 @@ const ActionsOverview: React.FC = () => {
                                         <PieChart>
                                             <Pie data={statusDistribution} innerRadius={28} outerRadius={42} paddingAngle={3} dataKey="value" strokeWidth={0}>
                                                 {statusDistribution.map((entry, index) => (
-                                                    <Cell key={`cell-${index}`} fill={entry.color} style={{ filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))' }} />
+                                                    <Cell key={`cell-${index}`} fill={entry.color} style={{ filter: 'var(--chart-drop-shadow)' }} />
                                                 ))}
                                             </Pie>
-                                            <RechartsTooltip contentStyle={{ borderRadius: 8, border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} />
+                                            <RechartsTooltip contentStyle={{ borderRadius: 8, border: 'none', background: 'var(--ant-color-bg-elevated)', color: 'var(--ant-color-text)', boxShadow: 'var(--shadow-md)' }} />
                                         </PieChart>
                                     </ResponsiveContainer>
                                     {renderCustomLegend(statusDistribution.slice(0, 4))}
@@ -301,7 +301,7 @@ const ActionsOverview: React.FC = () => {
                             $theme="actions"
                             title={
                                 <Flex align="center" gap={10}>
-                                    <IconBadge $color="linear-gradient(135deg, var(--ant-color-success) 0%, #059669 100%)">
+                                    <IconBadge $color="linear-gradient(135deg, var(--ant-color-success) 0%, var(--ant-color-success-active) 100%)">
                                         <SyncOutlined spin={runningCount > 0} />
                                     </IconBadge>
                                     <Flex vertical gap={0}>
@@ -349,7 +349,7 @@ const ActionsOverview: React.FC = () => {
                         $theme="actions"
                         title={
                             <Flex align="center" gap={10}>
-                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-warning) 0%, #d97706 100%)">
+                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-warning) 0%, var(--ant-color-warning-active) 100%)">
                                     <PlayCircleOutlined />
                                 </IconBadge>
                                 <Flex vertical gap={0}>
@@ -409,9 +409,9 @@ const ActionsOverview: React.FC = () => {
                                             <Flex align="center" gap={10} style={{ flex: 1, minWidth: 0 }}>
                                                 <div style={{
                                                     width: 32, height: 32, borderRadius: 8,
-                                                    background: record.status === 'finished' ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(5, 150, 105, 0.1) 100%)' :
-                                                        record.status === 'error' ? 'linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(220, 38, 38, 0.1) 100%)' :
-                                                            'linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(217, 119, 6, 0.1) 100%)',
+                                                    background: record.status === 'finished' ? 'linear-gradient(135deg, rgba(var(--color-success-rgb), 0.15) 0%, rgba(var(--color-success-rgb), 0.1) 100%)' :
+                                                        record.status === 'error' ? 'linear-gradient(135deg, rgba(var(--color-error-rgb), 0.15) 0%, rgba(var(--color-error-rgb), 0.1) 100%)' :
+                                                            'linear-gradient(135deg, rgba(var(--color-warning-rgb), 0.15) 0%, rgba(var(--color-warning-rgb), 0.1) 100%)',
                                                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                                                     flexShrink: 0
                                                 }}>

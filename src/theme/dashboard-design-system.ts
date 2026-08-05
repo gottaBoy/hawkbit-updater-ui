@@ -12,26 +12,26 @@
 export const DASHBOARD_COLORS = {
   // Status Colors (WCAG AA compliant contrast ratios)
   status: {
-    critical: '#dc2626',      // Red-600 - Errors, Critical alerts
-    warning: '#f59e0b',       // Amber-500 - Warnings, Attention needed
-    success: '#10b981',       // Emerald-500 - Success, Healthy status
-    info: '#3b82f6',          // Blue-500 - Information, Running status
-    neutral: '#6b7280',       // Gray-500 - Neutral, Unknown status
-    paused: '#8b5cf6',        // Purple-500 - Paused, Pending approval
+    critical: 'var(--ant-color-error)',      // Errors, Critical alerts
+    warning: 'var(--ant-color-warning)',     // Warnings, Attention needed
+    success: 'var(--ant-color-success)',    // Success, Healthy status
+    info: 'var(--ant-color-info)',          // Information, Running status
+    neutral: 'var(--ant-color-text-tertiary)', // Neutral, Unknown status
+    paused: 'var(--ant-color-purple)',      // Paused, Pending approval
   },
 
   // Chart Colors (Optimized for colorblind users)
   charts: {
     // Categorical data (qualitative) - 8 distinct colors
     categorical: [
-      '#0ea5e9',  // Sky-500
-      '#8b5cf6',  // Purple-500
-      '#ec4899',  // Pink-500
-      '#f59e0b',  // Amber-500
-      '#10b981',  // Emerald-500
-      '#ef4444',  // Red-500
-      '#06b6d4',  // Cyan-500
-      '#f97316',  // Orange-500
+      'var(--ant-color-primary)',   // Blue
+      'var(--ant-color-purple)',    // Purple
+      'var(--ant-color-pink)',      // Pink
+      'var(--ant-color-warning)',   // Amber
+      'var(--ant-color-success)',   // Emerald
+      'var(--ant-color-error)',     // Red
+      'var(--ant-color-cyan)',      // Cyan
+      'var(--ant-color-info)',      // Info
     ],
     
     // Sequential data (quantitative low → high) - 5 steps
@@ -45,27 +45,27 @@ export const DASHBOARD_COLORS = {
     diverging: ['#dc2626', '#f59e0b', '#fbbf24', '#a3e635', '#10b981'],
   },
 
-  // Gradients (Premium look & feel)
+  // Legacy gradient aliases now resolve to semantic solid colors.
   gradients: {
-    primary: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-    success: 'linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%)',
-    warning: 'linear-gradient(135deg, #f6d365 0%, #fda085 100%)',
-    error: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
-    info: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
-    glass: 'linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%)',
+    primary: 'var(--ant-color-primary)',
+    success: 'var(--ant-color-success)',
+    warning: 'var(--ant-color-warning)',
+    error: 'var(--ant-color-error)',
+    info: 'var(--ant-color-info)',
+    glass: 'var(--ant-color-bg-container)',
   },
 
   // Glass morphism effects
   glass: {
     light: {
-      background: 'rgba(255, 255, 255, 0.7)',
-      border: 'rgba(255, 255, 255, 0.18)',
-      shadow: '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+      background: 'var(--ant-color-bg-container)',
+      border: 'var(--ant-color-border-secondary)',
+      shadow: 'none',
     },
     dark: {
-      background: 'rgba(17, 25, 40, 0.75)',
-      border: 'rgba(255, 255, 255, 0.08)',
-      shadow: '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+      background: 'var(--ant-color-bg-container)',
+      border: 'var(--ant-color-border-secondary)',
+      shadow: 'none',
     },
   },
 } as const;
@@ -77,9 +77,9 @@ export const DASHBOARD_COLORS = {
 export const TYPOGRAPHY = {
   // Font Families
   fontFamily: {
-    sans: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+    sans: '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif',
     mono: '"JetBrains Mono", "Fira Code", "Courier New", monospace',
-    display: '"Inter", -apple-system, BlinkMacSystemFont, sans-serif',
+    display: 'var(--font-sans)',
   },
 
   // Font Sizes
@@ -244,19 +244,19 @@ export const MEDIA_QUERIES = {
 
 export const SHADOWS = {
   none: 'none',
-  sm: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
-  base: '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
-  md: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
-  lg: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
-  xl: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
-  '2xl': '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-  inner: 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.06)',
+  sm: 'var(--shadow-sm)',
+  base: 'var(--shadow-sm)',
+  md: 'var(--shadow-md)',
+  lg: 'var(--shadow-lg)',
+  xl: 'var(--shadow-xl)',
+  '2xl': 'var(--shadow-xl)',
+  inner: 'var(--shadow-inner)',
   
   // Colored shadows for emphasis
-  primaryGlow: '0 0 20px rgba(59, 130, 246, 0.3)',
-  successGlow: '0 0 20px rgba(16, 185, 129, 0.3)',
-  warningGlow: '0 0 20px rgba(245, 158, 11, 0.3)',
-  errorGlow: '0 0 20px rgba(220, 38, 38, 0.3)',
+  primaryGlow: '0 2px 8px rgba(var(--color-primary-rgb), 0.16)',
+  successGlow: '0 2px 8px rgba(var(--color-success-rgb), 0.16)',
+  warningGlow: '0 2px 8px rgba(var(--color-warning-rgb), 0.16)',
+  errorGlow: '0 2px 8px rgba(var(--color-error-rgb), 0.16)',
 } as const;
 
 /* ============================================================================
@@ -266,11 +266,11 @@ export const SHADOWS = {
 export const BORDER_RADIUS = {
   none: '0',
   sm: '0.25rem',    // 4px
-  base: '0.5rem',   // 8px
-  md: '0.75rem',    // 12px
-  lg: '1rem',       // 16px
-  xl: '1.5rem',     // 24px
-  '2xl': '2rem',    // 32px
+  base: '0.375rem',  // 6px
+  md: '0.5rem',     // 8px
+  lg: '0.5rem',     // 8px
+  xl: '0.75rem',    // 12px
+  '2xl': '1rem',    // 16px
   full: '9999px',   // Circular
 } as const;
 
@@ -298,9 +298,9 @@ export const TRANSITIONS = {
   // Duration
   duration: {
     instant: '75ms',
-    fast: '150ms',
-    base: '200ms',
-    moderate: '300ms',
+    fast: '120ms',
+    base: '160ms',
+    moderate: '240ms',
     slow: '500ms',
   },
 
@@ -315,12 +315,12 @@ export const TRANSITIONS = {
   },
 
   // Common transitions
-  default: 'all 200ms cubic-bezier(0.4, 0, 0.2, 1)',
-  fast: 'all 150ms cubic-bezier(0.4, 0, 0.2, 1)',
-  slow: 'all 300ms cubic-bezier(0.4, 0, 0.2, 1)',
-  color: 'color 200ms cubic-bezier(0.4, 0, 0.2, 1), background-color 200ms cubic-bezier(0.4, 0, 0.2, 1)',
-  transform: 'transform 200ms cubic-bezier(0.4, 0, 0.2, 1)',
-  opacity: 'opacity 200ms cubic-bezier(0.4, 0, 0.2, 1)',
+  default: 'color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease',
+  fast: 'color 120ms ease, background-color 120ms ease, border-color 120ms ease',
+  slow: 'color 240ms ease, background-color 240ms ease, border-color 240ms ease',
+  color: 'color 160ms ease, background-color 160ms ease',
+  transform: 'transform 160ms ease',
+  opacity: 'opacity 160ms ease',
 } as const;
 
 /* ============================================================================
@@ -353,19 +353,19 @@ export const WIDGET_PRIORITIES = {
   critical: {
     // Always visible, largest size
     priority: 1,
-    defaultSize: { span: 2, minHeight: 200 },
+    defaultSize: { span: 2, minHeight: 168 },
     collapsible: false,
   },
   high: {
     // Visible on desktop, collapsible on mobile
     priority: 2,
-    defaultSize: { span: 1, minHeight: 160 },
+    defaultSize: { span: 1, minHeight: 144 },
     collapsible: true,
   },
   medium: {
     // Hidden on mobile by default
     priority: 3,
-    defaultSize: { span: 1, minHeight: 140 },
+    defaultSize: { span: 1, minHeight: 128 },
     collapsible: true,
   },
   low: {
@@ -382,8 +382,8 @@ export const WIDGET_PRIORITIES = {
 
 export const CHART_CONFIG = {
   // Default chart dimensions
-  defaultHeight: 300,
-  minHeight: 200,
+  defaultHeight: 240,
+  minHeight: 180,
   maxHeight: 600,
 
   // Animation settings

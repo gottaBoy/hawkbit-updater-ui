@@ -1,15 +1,7 @@
 import React from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import {
-    Descriptions,
-    Tag,
-    Button,
-    Space,
-    Typography,
-    Alert,
-    Popconfirm,
-    message,
-} from 'antd';
+import { Descriptions, Tag, Button, Space, Typography, Alert, Popconfirm } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import {
     StopOutlined,
     ThunderboltOutlined,
@@ -46,6 +38,7 @@ const StatusHistoryScroll = styled.div`
 
 const ActionDetail: React.FC = () => {
     const { t } = useTranslation(['actions', 'common']);
+    const message = useMessage();
     const { actionId } = useParams<{ actionId: string }>();
     const navigate = useNavigate();
     const queryClient = useQueryClient();

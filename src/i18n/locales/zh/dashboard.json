@@ -443,13 +443,13 @@
         "avgSuccessRateTooltip": "所选时间范围内所有操作的平均成功率"
     },
     "hygiene": {
-        "title": "设备卫健度",
+        "title": "车辆健康度",
         "subtitle": "目标分发健康状况",
         "orphan": "未分配目标",
         "orphanTip": "未分配给任何分发集的目标",
         "neverConnected": "从未连接",
         "criticalOffline": "更新期间离线",
-        "fleetCoverage": "设备覆盖率：{{percentage}}%"
+        "vehicleCoverage": "车辆覆盖率：{{percentage}}%"
     },
     "enterFullscreen": "进入全屏",
     "exitFullscreen": "退出全屏",

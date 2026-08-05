@@ -67,7 +67,7 @@ const EventMarker = styled.div<{ $type: 'start' | 'pause' | 'resume' }>`
                 'var(--ant-color-info)'
     };
     color: white;
-    font-size: 10px;
+    font-size: 12px;
 `;
 
 const COLORS = {
@@ -213,7 +213,7 @@ export const StatusTrendChart: React.FC<StatusTrendChartProps> = ({
                                     <stop offset="95%" stopColor={COLORS.error} stopOpacity={0.1} />
                                 </linearGradient>
                             </defs>
-                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(0,0,0,0.05)" />
+                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--ant-color-border-secondary)" />
                             <XAxis
                                 dataKey="hour"
                                 axisLine={false}
@@ -229,9 +229,10 @@ export const StatusTrendChart: React.FC<StatusTrendChartProps> = ({
                             <RechartsTooltip
                                 contentStyle={{
                                     borderRadius: 8,
-                                    border: 'none',
-                                    boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                                    background: 'rgba(255,255,255,0.95)',
+                                    border: '1px solid var(--ant-color-border)',
+                                    boxShadow: 'var(--ant-box-shadow-secondary)',
+                                    background: 'var(--ant-color-bg-elevated)',
+                                    color: 'var(--ant-color-text)',
                                 }}
                                 formatter={((value: number | undefined) => {
                                     if (value === undefined) return ['', ''];

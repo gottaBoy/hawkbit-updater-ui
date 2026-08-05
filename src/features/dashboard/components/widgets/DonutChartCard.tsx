@@ -85,17 +85,19 @@ export const DonutChartCard: React.FC<DonutChartCardProps> = ({
                                     <Cell
                                         key={`cell-${index}`}
                                         fill={entry.color}
-                                        style={showShadow ? { filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))' } : undefined}
+                                        style={showShadow ? { filter: 'var(--chart-drop-shadow)' } : undefined}
                                     />
                                 ))}
                             </Pie>
-                            <RechartsTooltip
-                                contentStyle={{
-                                    borderRadius: 8,
-                                    border: 'none',
-                                    boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
-                                }}
-                            />
+                           <RechartsTooltip
+                               contentStyle={{
+                                   borderRadius: 8,
+                                   border: 'none',
+                                    background: 'var(--ant-color-bg-elevated)',
+                                    color: 'var(--ant-color-text)',
+                                    boxShadow: 'var(--shadow-md)'
+                               }}
+                           />
                         </PieChart>
                     </ResponsiveContainer>
                     <Flex vertical gap={legendGap} style={{ flex: 1, minWidth: 0 }}>

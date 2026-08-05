@@ -31,45 +31,45 @@ export const SYSTEM_THEME = {
 export const GROUP_THEMES = {
     polling: {
         gradient: 'var(--ant-color-primary)',
-        light: 'rgba(59, 130, 246, 0.06)',
-        border: 'rgba(59, 130, 246, 0.12)',
         color: 'var(--ant-color-primary)',
+        light: 'var(--ant-color-primary-bg)',
+        border: 'var(--ant-color-primary-border)',
     },
     auth: {
         gradient: 'var(--ant-color-success)',
-        light: 'rgba(16, 185, 129, 0.06)',
-        border: 'rgba(16, 185, 129, 0.12)',
         color: 'var(--ant-color-success)',
+        light: 'var(--ant-color-success-bg)',
+        border: 'var(--ant-color-success-border)',
     },
     rollout: {
         gradient: 'var(--ant-color-warning)',
-        light: 'rgba(245, 158, 11, 0.06)',
-        border: 'rgba(245, 158, 11, 0.12)',
         color: 'var(--ant-color-warning)',
+        light: 'var(--ant-color-warning-bg)',
+        border: 'var(--ant-color-warning-border)',
     },
     repo: {
-        gradient: '#8b5cf6',
-        light: 'rgba(139, 92, 246, 0.06)',
-        border: 'rgba(139, 92, 246, 0.12)',
-        color: '#8b5cf6',
+        gradient: 'var(--ant-color-purple)',
+        light: 'var(--ant-color-purple-bg)',
+        border: 'var(--ant-color-purple-border)',
+        color: 'var(--ant-color-purple)',
     },
     download: {
-        gradient: '#06b6d4',
-        light: 'rgba(6, 182, 212, 0.06)',
-        border: 'rgba(6, 182, 212, 0.12)',
-        color: '#06b6d4',
+        gradient: 'var(--ant-color-info)',
+        light: 'var(--ant-color-info-bg)',
+        border: 'var(--ant-color-info-border)',
+        color: 'var(--ant-color-info)',
     },
     assignment: {
-        gradient: '#ec4899',
-        light: 'rgba(236, 72, 153, 0.06)',
-        border: 'rgba(236, 72, 153, 0.12)',
-        color: '#ec4899',
+        gradient: 'var(--ant-color-pink)',
+        light: 'var(--ant-color-pink-bg)',
+        border: 'var(--ant-color-pink-border)',
+        color: 'var(--ant-color-pink)',
     },
     other: {
-        gradient: '#64748b',
-        light: 'rgba(100, 116, 139, 0.06)',
-        border: 'rgba(100, 116, 139, 0.12)',
-        color: '#64748b',
+        gradient: 'var(--ant-color-text-tertiary)',
+        light: 'var(--ant-color-fill-tertiary)',
+        border: 'var(--ant-color-border-secondary)',
+        color: 'var(--ant-color-text-tertiary)',
     },
 };
 
@@ -124,10 +124,10 @@ export const StatusIndicator = styled.div<{ $isEdit?: boolean }>`
     font-size: var(--ant-font-size-sm);
     font-weight: 500;
     background: ${props => props.$isEdit
-        ? 'rgba(245, 158, 11, 0.1)'
-        : 'rgba(59, 130, 246, 0.1)'
+        ? 'var(--ant-color-warning-bg)'
+        : 'var(--ant-color-primary-bg)'
     };
-    color: ${props => props.$isEdit ? '#d97706' : 'var(--ant-color-primary)'};
+    color: ${props => props.$isEdit ? 'var(--ant-color-warning)' : 'var(--ant-color-primary)'};
     
     &::before {
         content: '';
@@ -159,7 +159,7 @@ export const ConfigGroupsContainer = styled.div`
 // Group Card
 export const ConfigGroupCard = styled(Card) <{ $themeKey?: GroupThemeKey; $delay?: number }>`
     border: 1px solid var(--ant-color-border);
-    border-radius: 12px;
+    border-radius: 8px;
     background: var(--ant-color-bg-container);
     box-shadow: var(--shadow-sm);
     animation: ${fadeInUp} 0.3s ease-out;
@@ -207,13 +207,13 @@ export const ConfigGroupCard = styled(Card) <{ $themeKey?: GroupThemeKey; $delay
 export const GroupIconBadge = styled.div<{ $themeKey?: GroupThemeKey }>`
     width: 36px;
     height: 36px;
-    border-radius: 10px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
     background: ${props => {
         const theme = props.$themeKey ? GROUP_THEMES[props.$themeKey] : null;
-        return theme?.light || 'rgba(59, 130, 246, 0.1)';
+        return theme?.light || 'var(--ant-color-primary-bg)';
     }};
     color: ${props => {
         const theme = props.$themeKey ? GROUP_THEMES[props.$themeKey] : null;
@@ -322,10 +322,10 @@ export const BooleanTag = styled.span<{ $enabled?: boolean }>`
     font-size: var(--ant-font-size-sm);
     font-weight: 500;
     background: ${props => props.$enabled
-        ? 'rgba(16, 185, 129, 0.1)'
-        : 'rgba(100, 116, 139, 0.1)'
+        ? 'var(--ant-color-success-bg)'
+        : 'var(--ant-color-fill-tertiary)'
     };
-    color: ${props => props.$enabled ? 'var(--ant-color-success)' : '#64748b'};
+    color: ${props => props.$enabled ? 'var(--ant-color-success)' : 'var(--ant-color-text-tertiary)'};
 `;
 
 // Value Display for non-boolean
@@ -349,13 +349,8 @@ export const ArrayTag = styled.span`
     font-size: 0.75rem;
     padding: 3px 8px;
     border-radius: 4px;
-    background: rgba(99, 102, 241, 0.1);
-    color: #6366f1;
-    
-    [data-theme='dark'] & {
-        background: rgba(139, 92, 246, 0.15);
-        color: #a5b4fc;
-    }
+    background: var(--ant-color-info-bg);
+    color: var(--ant-color-info);
 `;
 
 // Empty Value

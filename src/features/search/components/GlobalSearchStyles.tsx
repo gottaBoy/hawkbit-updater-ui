@@ -19,12 +19,11 @@ export const fadeIn = keyframes`
 `;
 
 export const StyledModal = styled(Modal)`
-    .ant-modal-content {
+    .ant-modal-container {
         padding: 0;
         overflow: hidden;
-        border-radius: 16px;
+        border-radius: var(--ant-border-radius-lg, 8px);
         background: var(--ant-color-bg-container);
-        backdrop-filter: blur(20px);
         border: 1px solid var(--ant-color-border-secondary);
     }
     .ant-modal-body {
@@ -129,7 +128,7 @@ export const ResultCard = styled.div<{ $isClickable?: boolean }>`
     display: flex;
     align-items: center;
     padding: 12px 14px;
-    border-radius: 10px;
+    border-radius: 8px;
     background: var(--ant-color-bg-container);
     border: 1px solid var(--ant-color-border-secondary);
     margin-bottom: 8px;
@@ -152,7 +151,7 @@ export const ResultCard = styled.div<{ $isClickable?: boolean }>`
 export const IconWrapper = styled.div<{ $bgColor?: string; $iconColor?: string }>`
     width: 40px;
     height: 40px;
-    border-radius: 10px;
+    border-radius: 8px;
     background: ${props => props.$bgColor || 'linear-gradient(135deg, var(--ant-color-primary-bg) 0%, var(--ant-color-primary-bg-hover) 100%)'};
     color: ${props => props.$iconColor || 'var(--ant-color-primary)'};
     display: flex;
@@ -203,8 +202,8 @@ export const ColorDot = styled.div<{ $color?: string }>`
     height: 16px;
     border-radius: 4px;
     background: ${props => props.$color || 'var(--ant-color-text-quaternary)'};
-    border: 2px solid rgba(255, 255, 255, 0.8);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: 2px solid var(--ant-color-bg-container);
+    box-shadow: var(--shadow-sm);
 `;
 
 export const EmptyState = styled.div`
@@ -247,7 +246,7 @@ export const ShortcutBadge = styled.span`
     border-radius: 4px;
     background: var(--ant-color-bg-container);
     border: 1px solid var(--ant-color-border-secondary);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 500;
     margin-left: 4px;
 `;
@@ -272,7 +271,7 @@ export const ViewAllButton = styled(Button)`
 
 export const TabBadge = styled(Badge)`
     .ant-badge-count {
-        font-size: 10px;
+        font-size: 12px;
         min-width: 18px;
         height: 18px;
         line-height: 18px;
@@ -282,13 +281,13 @@ export const TabBadge = styled(Badge)`
 `;
 
 export const CATEGORY_COLORS = {
-    targets: { bg: 'linear-gradient(135deg, var(--ant-color-primary) 0%, #1d4ed8 100%)', icon: 'var(--ant-color-primary)' },
-    rollouts: { bg: 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)', icon: '#f97316' },
-    distSets: { bg: 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)', icon: '#22c55e' },
-    modules: { bg: 'linear-gradient(135deg, #a855f7 0%, #7c3aed 100%)', icon: '#a855f7' },
-    targetTags: { bg: 'linear-gradient(135deg, #ec4899 0%, #db2777 100%)', icon: '#ec4899' },
-    dsTags: { bg: 'linear-gradient(135deg, #14b8a6 0%, #0d9488 100%)', icon: '#14b8a6' },
-    targetTypes: { bg: 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)', icon: '#6366f1' },
-    dsTypes: { bg: 'linear-gradient(135deg, var(--ant-color-warning) 0%, #d97706 100%)', icon: 'var(--ant-color-warning)' },
-    smTypes: { bg: 'linear-gradient(135deg, #84cc16 0%, #65a30d 100%)', icon: '#84cc16' },
+    targets: { bg: 'linear-gradient(135deg, var(--ant-color-primary) 0%, var(--ant-color-primary-active) 100%)', icon: 'var(--ant-color-primary)' },
+    rollouts: { bg: 'linear-gradient(135deg, var(--ant-color-warning) 0%, var(--ant-color-warning-active) 100%)', icon: 'var(--ant-color-warning)' },
+    distSets: { bg: 'linear-gradient(135deg, var(--ant-color-success) 0%, var(--ant-color-success-active) 100%)', icon: 'var(--ant-color-success)' },
+    modules: { bg: 'linear-gradient(135deg, var(--ant-color-purple) 0%, var(--ant-color-purple-active) 100%)', icon: 'var(--ant-color-purple)' },
+    targetTags: { bg: 'linear-gradient(135deg, var(--ant-color-pink) 0%, var(--ant-color-pink-active) 100%)', icon: 'var(--ant-color-pink)' },
+    dsTags: { bg: 'linear-gradient(135deg, var(--ant-color-cyan) 0%, var(--ant-color-cyan-active) 100%)', icon: 'var(--ant-color-cyan)' },
+    targetTypes: { bg: 'linear-gradient(135deg, var(--ant-color-geekblue) 0%, var(--ant-color-geekblue-active) 100%)', icon: 'var(--ant-color-geekblue)' },
+    dsTypes: { bg: 'linear-gradient(135deg, var(--ant-color-warning) 0%, var(--ant-color-warning-active) 100%)', icon: 'var(--ant-color-warning)' },
+    smTypes: { bg: 'linear-gradient(135deg, var(--ant-color-lime) 0%, var(--ant-color-lime-active) 100%)', icon: 'var(--ant-color-lime)' },
 };

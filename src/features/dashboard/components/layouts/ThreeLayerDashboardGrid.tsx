@@ -77,7 +77,7 @@ const MonitoringLayer = styled.section`
 `;
 
 const SectionLabel = styled.div`
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;

@@ -2,8 +2,6 @@ import React, { useMemo } from 'react';
 import styled, { keyframes, css } from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import { Flex, Typography, Tooltip, Button, Progress } from 'antd';
-import type { GlobalToken } from 'antd';
-import { theme } from 'antd';
 import {
     CheckCircleFilled,
     WarningFilled,
@@ -16,7 +14,6 @@ import EmergencyStopButton from '@/components/shared/EmergencyStopButton';
 import { DASHBOARD_COLORS, TYPOGRAPHY, SPACING, SHADOWS, TRANSITIONS } from '@/theme/dashboard-design-system';
 
 const { Text } = Typography;
-const { useToken } = theme;
 
 export type HealthStatus = 'SAFE' | 'WARNING' | 'CRITICAL';
 
@@ -38,15 +35,6 @@ const pulseAnimation = keyframes`
     }
 `;
 
-const shimmerAnimation = keyframes`
-    0% {
-        background-position: -1000px 0;
-    }
-    100% {
-        background-position: 1000px 0;
-    }
-`;
-
 const glowAnimation = keyframes`
     0%, 100% {
         filter: drop-shadow(0 0 8px rgba(220, 38, 38, 0.4));
@@ -59,11 +47,11 @@ const glowAnimation = keyframes`
 const EnterpriseContainer = styled.div<{ $status: HealthStatus }>`
     position: relative;
     background: var(--ant-color-bg-container);
-    border-radius: 16px;
-    padding: ${SPACING[6]};
+    border-radius: 8px;
+    padding: ${SPACING[4]};
     display: flex;
     flex-direction: column;
-    gap: ${SPACING[5]};
+    gap: ${SPACING[3]};
     height: 100%;
     min-height: 0;
     overflow: hidden;
@@ -92,11 +80,6 @@ const EnterpriseContainer = styled.div<{ $status: HealthStatus }>`
         animation: ${pulseAnimation} 2.5s ease-in-out infinite;
     `}
 
-    &:hover {
-        transform: translateY(-3px);
-        box-shadow: ${SHADOWS.xl};
-    }
-
     @media (prefers-reduced-motion: reduce) {
         animation: none !important;
     }
@@ -111,14 +94,13 @@ const StatusHeader = styled(Flex)`
 const StatusBadge = styled.div<{ $status: HealthStatus }>`
     display: inline-flex;
     align-items: center;
-    gap: ${SPACING[2]};
-    padding: ${SPACING[2]} ${SPACING[4]};
-    border-radius: 24px;
-    font-weight: ${TYPOGRAPHY.fontWeight.extrabold};
-    font-size: ${TYPOGRAPHY.fontSize.sm};
-    letter-spacing: ${TYPOGRAPHY.letterSpacing.wider};
-    text-transform: uppercase;
-    border: 2px solid;
+    gap: ${SPACING[1]};
+    padding: ${SPACING[1]} ${SPACING[2]};
+    border-radius: 6px;
+    font-weight: ${TYPOGRAPHY.fontWeight.semibold};
+    font-size: ${TYPOGRAPHY.fontSize.xs};
+    letter-spacing: 0;
+    border: 1px solid;
     transition: ${TRANSITIONS.default};
     
     background: ${props => {
@@ -135,7 +117,7 @@ const StatusBadge = styled.div<{ $status: HealthStatus }>`
     }};
 
     svg {
-        font-size: ${TYPOGRAPHY.fontSize.lg};
+        font-size: ${TYPOGRAPHY.fontSize.sm};
     }
 
     ${props => props.$status === 'CRITICAL' && css`
@@ -146,14 +128,14 @@ const StatusBadge = styled.div<{ $status: HealthStatus }>`
 const MetricsGrid = styled.div`
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: ${SPACING[5]};
+    gap: ${SPACING[3]};
     width: 100%;
 `;
 
 const MetricItem = styled.div`
     display: flex;
     flex-direction: column;
-    gap: ${SPACING[2]};
+    gap: ${SPACING[1]};
 `;
 
 const MetricLabel = styled(Text)`
@@ -169,7 +151,7 @@ const MetricLabel = styled(Text)`
 
 const MetricValue = styled.div`
     font-family: ${TYPOGRAPHY.fontFamily.mono};
-    font-size: ${TYPOGRAPHY.fontSize['3xl']};
+    font-size: ${TYPOGRAPHY.fontSize['2xl']};
     font-weight: ${TYPOGRAPHY.fontWeight.bold};
     color: var(--ant-color-text);
     line-height: 1.1;
@@ -185,8 +167,8 @@ const MetricSubtext = styled(Text)`
 const ReasonsPanel = styled.div<{ $status: HealthStatus }>`
     display: flex;
     flex-direction: column;
-    gap: ${SPACING[2]};
-    padding: ${SPACING[4]};
+    gap: ${SPACING[1]};
+    padding: ${SPACING[3]};
     background: ${props => {
         if (props.$status === 'CRITICAL') return 'rgba(220, 38, 38, 0.08)';
         if (props.$status === 'WARNING') return 'rgba(245, 158, 11, 0.08)';
@@ -224,12 +206,11 @@ const ReasonItem = styled.div<{ $severity: 'error' | 'warning' | 'info' }>`
 const ActionCTA = styled(Button)<{ $status: HealthStatus }>`
     margin-top: auto;
     width: 100%;
-    height: 44px;
-    border-radius: 10px;
+    height: 36px;
+    border-radius: 6px;
     font-weight: ${TYPOGRAPHY.fontWeight.semibold};
-    font-size: ${TYPOGRAPHY.fontSize.base};
-    text-transform: uppercase;
-    letter-spacing: ${TYPOGRAPHY.letterSpacing.wide};
+    font-size: ${TYPOGRAPHY.fontSize.sm};
+    letter-spacing: 0;
     transition: ${TRANSITIONS.default};
     border: 2px solid;
 
@@ -244,7 +225,6 @@ const ActionCTA = styled(Button)<{ $status: HealthStatus }>`
                     background: ${DASHBOARD_COLORS.status.critical} !important;
                     border-color: ${DASHBOARD_COLORS.status.critical} !important;
                     filter: brightness(1.1);
-                    transform: translateY(-2px);
                     box-shadow: ${SHADOWS.lg};
                 }
             `;
@@ -259,7 +239,6 @@ const ActionCTA = styled(Button)<{ $status: HealthStatus }>`
                     background: ${DASHBOARD_COLORS.status.warning} !important;
                     border-color: ${DASHBOARD_COLORS.status.warning} !important;
                     filter: brightness(1.1);
-                    transform: translateY(-2px);
                     box-shadow: ${SHADOWS.md};
                 }
             `;
@@ -273,7 +252,6 @@ const ActionCTA = styled(Button)<{ $status: HealthStatus }>`
                 background: ${DASHBOARD_COLORS.status.success} !important;
                 border-color: ${DASHBOARD_COLORS.status.success} !important;
                 color: white !important;
-                transform: translateY(-2px);
                 box-shadow: ${SHADOWS.md};
             }
         `;
@@ -288,9 +266,9 @@ const ActionCTA = styled(Button)<{ $status: HealthStatus }>`
 
 const ErrorRateIndicator = styled.div<{ $rate: number }>`
     width: 100%;
-    height: 8px;
+    height: 6px;
     background: var(--ant-color-border-secondary);
-    border-radius: 4px;
+    border-radius: 3px;
     overflow: hidden;
     margin-top: ${SPACING[2]};
 
@@ -328,8 +306,6 @@ export const EnterpriseHealthSummary: React.FC<EnterpriseHealthSummaryProps> = (
     onAnalysisClick,
 }) => {
     const { t } = useTranslation(['dashboard', 'common']);
-    const { token } = useToken();
-
     const healthData = useMemo((): HealthData => {
         const errorRate = totalTargets > 0 ? (errorActions1h / totalTargets) * 100 : 0;
         const reasons: string[] = [];

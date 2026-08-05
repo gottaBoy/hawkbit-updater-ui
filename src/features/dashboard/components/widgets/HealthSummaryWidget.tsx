@@ -89,7 +89,7 @@ const StatusBadge = styled.div<{ $status: HealthStatus; $token: GlobalToken }>`
         return props.$token.colorSuccessBorder;
     }};
     font-weight: 800;
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.05em;
     text-transform: uppercase;
 `;
@@ -106,7 +106,7 @@ const MetricItem = styled.div`
 `;
 
 const MetricLabel = styled(Text)`
-    font-size: 10px;
+    font-size: 12px;
     color: var(--ant-color-text-tertiary);
     text-transform: uppercase;
     letter-spacing: 0.08em;

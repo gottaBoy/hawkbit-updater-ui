@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { Space, Spin, Typography } from 'antd';
 import { useGetAssignedSoftwareModules } from '@/api/generated/distribution-sets/distribution-sets';
 import { Link } from 'react-router-dom';
@@ -14,7 +14,7 @@ const ModuleTag = styled.div`
     background: var(--ant-color-fill-alter);
     border: 1px solid var(--ant-color-border-secondary);
     border-radius: var(--ant-border-radius-sm);
-    font-size: 11px;
+    font-size: 12px;
     margin-right: 4px;
     margin-bottom: 4px;
     transition: all 0.2s;

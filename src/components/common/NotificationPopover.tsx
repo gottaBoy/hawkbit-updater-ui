@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import { Typography, Button, List, Empty, Badge, Tag, Tooltip } from 'antd';
+import { Typography, Button, Empty, Tooltip } from 'antd';
 import {
     CheckCircleOutlined,
     InfoCircleOutlined,
@@ -107,7 +107,7 @@ const ItemHeader = styled.div`
 `;
 
 const TimeText = styled(Text)`
-    font-size: 11px;
+    font-size: 12px;
     color: var(--ant-color-text-tertiary);
     white-space: nowrap;
 `;

@@ -27,7 +27,7 @@ const EnterpriseCard = styled(Card) <{ $accentColor?: string; $variant?: string 
     position: relative;
     overflow: hidden;
     border: none;
-    border-radius: 16px;
+    border-radius: 8px;
     box-shadow: var(--shadow-sm);
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     

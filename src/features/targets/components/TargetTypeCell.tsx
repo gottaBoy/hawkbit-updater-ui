@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Tag, Popover, Select, Button, Typography, message, Divider, Modal, Form, Input } from 'antd';
+import { Tag, Popover, Select, Button, Typography,  Divider, Modal, Form, Input } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { EditOutlined, PlusOutlined } from '@ant-design/icons';
 import { useGetTargetTypes, useCreateTargetTypes, getGetTargetTypesQueryKey } from '@/api/generated/target-types/target-types';
 import { useAssignTargetType, useUnassignTargetType, getGetTargetsQueryKey } from '@/api/generated/targets/targets';
@@ -19,12 +20,13 @@ interface TargetTypeCellProps {
 }
 
 export const TargetTypeCell: React.FC<TargetTypeCellProps> = ({
-    controllerId,
+controllerId,
     currentTypeId,
     currentTypeName,
     currentTypeColour,
 }) => {
     const { t } = useTranslation(['targets', 'common']);
+    const message = useMessage();
     const queryClient = useQueryClient();
     const { role } = useAuthStore();
     const isAdmin = role === 'Admin';
@@ -123,7 +125,7 @@ export const TargetTypeCell: React.FC<TargetTypeCellProps> = ({
                     value: type.id,
                     label: <Tag color={type.colour || 'default'}>{type.name}</Tag>,
                 }))}
-                dropdownRender={(menu) => (
+                popupRender={(menu) => (
                     <>
                         {menu}
                         <Divider style={{ margin: '8px 0' }} />
@@ -185,7 +187,8 @@ export const TargetTypeCell: React.FC<TargetTypeCellProps> = ({
                     form.resetFields();
                 }}
                 confirmLoading={createTypeMutation.isPending}
-                destroyOnHidden
+                forceRender
+                destroyOnHidden={false}
             >
                 <Form form={form} layout="vertical">
                     <Form.Item

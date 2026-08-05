@@ -1,5 +1,6 @@
 import React, { useMemo, useCallback } from 'react';
-import { Tag, message, Modal } from 'antd';
+import { Tag,  Modal } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import type { ColumnsType } from '@/types/rc-table';
 import {
     useGetDistributionSetTypesInfinite,
@@ -25,12 +26,13 @@ interface DistributionSetTypeListProps {
 
 const DistributionSetTypeList: React.FC<DistributionSetTypeListProps> = ({ standalone = true }) => {
     const { t } = useTranslation(['distributions', 'common']);
+    const message = useMessage();
     const { role } = useAuthStore();
     const isAdmin = role === 'Admin';
 
     // List Filter Store Integration
     const {
-        distributionSetTypes: persistentState,
+distributionSetTypes: persistentState,
         setDistributionSetTypes: setPersistentState
     } = useListFilterStore();
 

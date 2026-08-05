@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Modal, Select, Tag, Space, message, Typography, Button, Divider } from 'antd';
+import { Modal, Select, Tag, Space,  Typography, Button, Divider } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { PlusOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
@@ -16,12 +17,13 @@ interface BulkAssignTagsModalProps {
 }
 
 const BulkAssignTagsModal: React.FC<BulkAssignTagsModalProps> = ({
-    open,
+open,
     targetIds,
     onCancel,
     onSuccess,
 }) => {
     const { t } = useTranslation(['targets', 'common']);
+    const message = useMessage();
     const queryClient = useQueryClient();
     const [selectedTagIds, setSelectedTagIds] = useState<number[]>([]);
     const [assigning, setAssigning] = useState(false);
@@ -120,7 +122,7 @@ const BulkAssignTagsModal: React.FC<BulkAssignTagsModalProps> = ({
                                 </Space>
                             ),
                         }))}
-                        dropdownRender={(menu) => (
+                        popupRender={(menu) => (
                             <>
                                 {menu}
                                 <Divider style={{ margin: '8px 0' }} />

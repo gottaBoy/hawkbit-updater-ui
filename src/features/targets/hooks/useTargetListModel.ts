@@ -1,5 +1,6 @@
 import { useState, useCallback, useMemo, useEffect } from 'react';
-import { message, type TableProps } from 'antd';
+import { type TableProps } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/stores/useAuthStore';
@@ -18,7 +19,8 @@ import { useTargetBulkActions } from './useTargetBulkActions';
 import type { QuickFilterType } from '../components';
 
 export const useTargetListModel = () => {
-    const navigate = useNavigate();
+        const message = useMessage();
+const navigate = useNavigate();
     const { role } = useAuthStore();
     const isAdmin = role === 'Admin';
     const { t } = useTranslation('targets');

@@ -127,21 +127,24 @@ const TypeManagement: React.FC = () => {
 
     return (
         <PageLayout fullHeight>
-            <Breadcrumb>
-                <Breadcrumb.Item>
-                    <Link to="/">
-                        {t('common:nav.home')}
-                    </Link>
-                </Breadcrumb.Item>
-                <Breadcrumb.Item>
-                    {t('common:nav.system')}
-                </Breadcrumb.Item>
-                <Breadcrumb.Item>{t('typeManagement.title')}</Breadcrumb.Item>
-            </Breadcrumb>
+            <Breadcrumb
+                items={[
+                    {
+                        title: <Link to="/">{t('common:nav.home')}</Link>,
+                    },
+                    {
+                        title: t('common:nav.system'),
+                    },
+                    {
+                        title: t('typeManagement.title'),
+                    },
+                ]}
+            />
 
             <PageHeader
                 title={t('typeManagement.title')}
                 description={t('typeManagement.description')}
+                compact
             />
 
             <TypeManagementBody>

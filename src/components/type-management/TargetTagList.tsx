@@ -1,5 +1,6 @@
 import React, { useMemo, useCallback } from 'react';
-import { message, Modal } from 'antd';
+import { Modal } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
 import {
@@ -34,6 +35,7 @@ interface TargetTagListProps {
 
 const TargetTagList: React.FC<TargetTagListProps> = ({ standalone = true }) => {
     const queryClient = useQueryClient();
+    const message = useMessage();
     const { role } = useAuthStore();
     const isAdmin = role === 'Admin';
     const { t } = useTranslation(['targets', 'common']);
@@ -47,7 +49,7 @@ const TargetTagList: React.FC<TargetTagListProps> = ({ standalone = true }) => {
     const { filters, visibleColumns } = persistentState;
 
     const setFilters = useCallback((newFilters: FilterValue[]) => {
-        setPersistentState({ filters: newFilters });
+setPersistentState({ filters: newFilters });
     }, [setPersistentState]);
 
     const setVisibleColumns = useCallback((columns: string[]) => {

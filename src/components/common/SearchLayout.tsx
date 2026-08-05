@@ -12,7 +12,7 @@ const Container = styled.div<{ $withBackground?: boolean }>`
     gap: 16px;
     padding: ${props => props.$withBackground ? '16px' : '0'};
     background: ${props => props.$withBackground ? 'var(--ant-color-bg-container)' : 'transparent'};
-    border-radius: ${props => props.$withBackground ? '12px' : '0'};
+    border-radius: ${props => props.$withBackground ? '8px' : '0'};
     box-shadow: ${props => props.$withBackground ? 'var(--ant-box-shadow-tertiary)' : 'none'};
 `;
 

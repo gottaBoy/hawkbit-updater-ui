@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useCallback } from 'react';
-import { Space, Button, Typography, Progress, Tooltip, message, Modal } from 'antd';
+import { Space, Button, Typography, Progress, Tooltip,  Modal } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { EyeOutlined, EditOutlined, PauseCircleOutlined, PlayCircleOutlined, DeleteOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import { useGetRolloutsInfinite, usePause, useResume } from '@/api/generated/rollouts/rollouts';
@@ -26,6 +27,7 @@ interface RolloutListProps {
 
 const RolloutList: React.FC<RolloutListProps> = ({ standalone = true }) => {
     const { t } = useTranslation(['rollouts', 'common']);
+    const message = useMessage();
     const navigate = useNavigate();
     const { role } = useAuthStore();
     const isAdmin = role === 'Admin';
@@ -34,7 +36,7 @@ const RolloutList: React.FC<RolloutListProps> = ({ standalone = true }) => {
 
     // List Filter Store Integration
     const {
-        rollouts: rolloutPersistentState,
+rollouts: rolloutPersistentState,
         setRollouts: setRolloutPersistentState
     } = useListFilterStore();
 

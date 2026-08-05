@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Modal, Table, message } from 'antd';
+import { Modal, Table } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import type { TableProps } from 'antd';
 import { useGetSoftwareModules } from '@/api/generated/software-modules/software-modules';
 import type { MgmtSoftwareModule } from '@/api/generated/model';
@@ -18,7 +19,7 @@ interface AssignModuleModalProps {
 import { useTranslation } from 'react-i18next';
 
 const AssignModuleModal: React.FC<AssignModuleModalProps> = ({
-    visible,
+visible,
     onCancel,
     onAssign,
     isAssigning,
@@ -28,6 +29,7 @@ const AssignModuleModal: React.FC<AssignModuleModalProps> = ({
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
     const [searchQuery, setSearchQuery] = useState<string>('');
     const [pagination, setPagination] = useState({ current: 1, pageSize: 10 });
+    const message = useMessage();
 
     const offset = (pagination.current - 1) * pagination.pageSize;
 

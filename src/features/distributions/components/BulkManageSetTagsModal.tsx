@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Select, Tag, Space, message, Typography, Radio } from 'antd';
+import { Select, Tag, Space,  Typography, Radio } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
 import {
@@ -14,7 +15,7 @@ import { StandardModal } from '@/components/patterns';
 
 const FullWidthStack = styled(Space)`
     && {
-        width: 100%;
+width: 100%;
     }
 `;
 
@@ -38,6 +39,7 @@ const BulkManageSetTagsModal: React.FC<BulkManageSetTagsModalProps> = ({
     onSuccess,
 }) => {
     const { t } = useTranslation(['distributions', 'common']);
+    const message = useMessage();
     const queryClient = useQueryClient();
     const [selectedTagIds, setSelectedTagIds] = useState<number[]>([]);
     const [mode, setMode] = useState<'assign' | 'unassign'>('assign');

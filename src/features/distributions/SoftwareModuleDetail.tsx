@@ -1,6 +1,7 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Descriptions, Table, Button, Upload, message, Modal, Space, Tag, Tooltip, List, Badge, Typography } from 'antd';
+import { Descriptions, Table, Button, Upload,  Modal, Space, Tag, Tooltip, List, Badge, Typography } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 const { Text } = Typography;
 import { DeleteOutlined, DownloadOutlined, FileOutlined, InboxOutlined, InfoCircleOutlined, EyeOutlined } from '@ant-design/icons';
 import ArtifactVerificationCard from './components/ArtifactVerificationCard';
@@ -34,7 +35,8 @@ const ErrorHintIcon = styled(InfoCircleOutlined)`
 `;
 
 const SoftwareModuleDetail: React.FC = () => {
-    const { t } = useTranslation(['distributions', 'common']);
+        const message = useMessage();
+const { t } = useTranslation(['distributions', 'common']);
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
     const notify = useNotification();
@@ -201,12 +203,12 @@ const SoftwareModuleDetail: React.FC = () => {
     };
 
     const overviewTab = (
-        <Descriptions bordered column={1} size="small">
+        <Descriptions bordered column={{ xs: 1, sm: 1, md: 2 }} size="small">
             <Descriptions.Item label={t('detail.labels.name')}>{moduleData?.name}</Descriptions.Item>
             <Descriptions.Item label={t('detail.labels.version')}>{moduleData?.version}</Descriptions.Item>
             <Descriptions.Item label={t('detail.labels.type')}>{moduleData?.typeName}</Descriptions.Item>
             <Descriptions.Item label={t('detail.labels.vendor')}>{moduleData?.vendor}</Descriptions.Item>
-            <Descriptions.Item label={t('detail.labels.description')}>{moduleData?.description}</Descriptions.Item>
+            <Descriptions.Item label={t('detail.labels.description')} span={2}>{moduleData?.description}</Descriptions.Item>
             <Descriptions.Item label={t('detail.labels.createdBy')}>{moduleData?.createdBy}</Descriptions.Item>
             <Descriptions.Item label={t('detail.labels.createdAt')}>
                 <Text style={{ fontFamily: 'var(--font-mono)' }}>{moduleData?.createdAt ? dayjs(moduleData.createdAt).format('YYYY-MM-DD HH:mm:ss') : '-'}</Text>

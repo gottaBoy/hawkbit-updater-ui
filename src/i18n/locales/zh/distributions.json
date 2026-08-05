@@ -74,9 +74,9 @@
         "addSet": "添加分发集",
         "addModule": "添加软件模块",
         "refresh": "刷新",
-        "search": "搜索",
-        "searchPlaceholder": "按{{field}}搜索",
-        "searchFields": {
+       "search": "搜索",
+        "searchPlaceholder": "搜索名称...",
+       "searchFields": {
             "name": "名称",
             "version": "版本",
             "description": "描述"

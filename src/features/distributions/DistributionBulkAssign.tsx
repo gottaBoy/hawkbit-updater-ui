@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Card, Table, Typography, Space, Button, message, Tag, Breadcrumb } from 'antd';
+import { Card, Table, Typography, Space, Button,  Tag, Breadcrumb } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { useNavigate } from 'react-router-dom';
 import { useGetDistributionSets } from '@/api/generated/distribution-sets/distribution-sets';
 import { useGetDistributionSetTags, useAssignDistributionSets, useUnassignDistributionSets } from '@/api/generated/distribution-set-tags/distribution-set-tags';
@@ -18,7 +19,7 @@ const AssignmentGrid = styled.div`
     gap: var(--ant-margin-lg, 24px);
 
     @media (max-width: 1200px) {
-        grid-template-columns: 1fr;
+grid-template-columns: 1fr;
     }
 `;
 
@@ -85,6 +86,7 @@ const DistributionBulkAssign: React.FC = () => {
 
     const assignMutation = useAssignDistributionSets();
     const unassignMutation = useUnassignDistributionSets();
+    const message = useMessage();
 
     const handleBulkAssign = async () => {
         if (selectedSetIds.length === 0 || !selectedTagId) {

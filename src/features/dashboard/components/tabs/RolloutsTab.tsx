@@ -301,7 +301,7 @@ export const RolloutsTab: React.FC = () => {
                     >
                         {isLoading ? <Skeleton.Avatar active size={40} /> : (
                             <Flex vertical align="center" gap={4}>
-                                <IconBadge $color="linear-gradient(135deg, #38bdf8 0%, #2563eb 100%)">
+                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-info) 0%, var(--ant-color-info-active) 100%)">
                                     <RocketOutlined />
                                 </IconBadge>
                                 <BigNumber $color={ROLLOUT_COLORS.running}>{runningRolloutCount}</BigNumber>
@@ -320,7 +320,7 @@ export const RolloutsTab: React.FC = () => {
                     >
                         {isLoading ? <Skeleton.Avatar active size={40} /> : (
                             <Flex vertical align="center" gap={4}>
-                                <IconBadge $color="linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)">
+                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-primary) 0%, var(--ant-color-primary-active) 100%)">
                                     <ThunderboltOutlined />
                                 </IconBadge>
                                 <BigNumber $color="var(--ant-color-primary)">{totalActions}</BigNumber>
@@ -339,7 +339,7 @@ export const RolloutsTab: React.FC = () => {
                     >
                         {isLoading ? <Skeleton.Avatar active size={40} /> : (
                             <Flex vertical align="center" gap={4}>
-                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-success) 0%, #059669 100%)">
+                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-success) 0%, var(--ant-color-success-active) 100%)">
                                     <CheckCircleOutlined />
                                 </IconBadge>
                                 <BigNumber $color={ACTION_COLORS.finished}>
@@ -384,11 +384,11 @@ export const RolloutsTab: React.FC = () => {
                                                 <Cell
                                                     key={`rollout-cell-${index}`}
                                                     fill={entry.color}
-                                                    style={{ filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))' }}
+                                                    style={{ filter: 'var(--chart-drop-shadow)' }}
                                                 />
                                             ))}
                                         </Pie>
-                                        <RechartsTooltip contentStyle={{ borderRadius: 8, border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} />
+                                        <RechartsTooltip contentStyle={{ borderRadius: 8, border: 'none', background: 'var(--ant-color-bg-elevated)', color: 'var(--ant-color-text)', boxShadow: 'var(--shadow-md)' }} />
                                     </PieChart>
                                 </ResponsiveContainer>
                                 {renderCustomLegend(rolloutPieData.slice(0, 4))}
@@ -470,7 +470,7 @@ export const RolloutsTab: React.FC = () => {
                                             strokeColor={
                                                 rollout.status === 'running' ? ROLLOUT_COLORS.running :
                                                     rollout.status === 'paused' ? ROLLOUT_COLORS.paused :
-                                                        '#cbd5e1'
+                                                        'var(--ant-color-text-quaternary)'
                                             }
                                             strokeWidth={8}
                                         />
@@ -491,7 +491,7 @@ export const RolloutsTab: React.FC = () => {
                     $theme="actions"
                     title={
                         <Flex align="center" gap={10}>
-                            <IconBadge $color="linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)">
+                            <IconBadge $color="linear-gradient(135deg, var(--ant-color-primary) 0%, var(--ant-color-primary-active) 100%)">
                                 <ThunderboltOutlined />
                             </IconBadge>
                             <Flex vertical gap={0}>

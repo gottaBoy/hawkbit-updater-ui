@@ -1,5 +1,6 @@
 import React, { useMemo, useCallback } from 'react';
-import { Tag, message, Modal } from 'antd';
+import { Tag,  Modal } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import type { ColumnsType } from '@/types/rc-table';
 import {
     useGetTypesInfinite,
@@ -26,12 +27,13 @@ interface SoftwareModuleTypeListProps {
 
 const SoftwareModuleTypeList: React.FC<SoftwareModuleTypeListProps> = ({ standalone = true }) => {
     const { t } = useTranslation(['distributions', 'common']);
+    const message = useMessage();
     const { role } = useAuthStore();
     const isAdmin = role === 'Admin';
 
     // List Filter Store Integration
     const {
-        softwareModuleTypes: persistentState,
+softwareModuleTypes: persistentState,
         setSoftwareModuleTypes: setPersistentState
     } = useListFilterStore();
 

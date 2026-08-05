@@ -32,3 +32,4 @@ docker-images/
 .claude
 .github
 .sisyphus
+.tmp*

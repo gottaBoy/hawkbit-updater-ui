@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Modal, Input, Button, Upload, Divider, Typography, message, Space, Card, Alert } from 'antd';
+import { Modal, Input, Button, Upload, Divider, Typography,  Space, Card, Alert } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { UploadOutlined, DeleteOutlined, LinkOutlined, SaveOutlined } from '@ant-design/icons';
 import { useThemeStore } from '@/stores/useThemeStore';
 import { useTranslation } from 'react-i18next';
@@ -18,7 +19,7 @@ const PreviewContainer = styled.div`
     margin-bottom: 24px;
     
     img {
-        max-height: 80px;
+max-height: 80px;
         max-width: 100%;
         object-fit: contain;
     }
@@ -34,6 +35,7 @@ export const UISettingsModal: React.FC<UISettingsModalProps> = ({ open, onClose 
     const { customLogo, setCustomLogo } = useThemeStore();
     const [logoUrl, setLogoUrl] = useState<string>('');
     const [tempLogo, setTempLogo] = useState<string | null>(null);
+    const message = useMessage();
 
     useEffect(() => {
         if (open) {

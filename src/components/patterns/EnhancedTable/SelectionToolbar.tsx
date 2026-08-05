@@ -1,5 +1,5 @@
 import React from 'react';
-import { Space, Typography } from 'antd';
+import { Space } from 'antd';
 import { CloseOutlined } from '@ant-design/icons';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
@@ -60,7 +60,7 @@ export const SelectionToolbar: React.FC<SelectionToolbarProps> = ({
                 <SelectionText>
                     {selectedCount} {label}
                 </SelectionText>
-                <Separator type="vertical" />
+                <Separator orientation="vertical" />
             </SelectionInfo>
 
             <ActionGroup>

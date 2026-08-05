@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Card, Typography, Space, Button, Tooltip, Tag, Progress, message, Divider, Flex } from 'antd';
+import { Card, Typography, Space, Button, Tooltip, Tag, Progress,  Divider, Flex } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import {
     CopyOutlined,
     DownloadOutlined,
@@ -15,13 +16,13 @@ import { axiosInstance } from '@/api/axios-instance';
 const { Text, Title } = Typography;
 
 const VerificationCard = styled(Card)`
-    background: linear-gradient(135deg, #f6ffed 0%, #d9f7be 100%);
-    border: 1px solid #b7eb8f;
-    border-radius: 12px;
+    background: var(--ant-color-success-bg);
+    border: 1px solid var(--ant-color-success-border);
+    border-radius: var(--ant-border-radius-lg);
     
     .ant-card-head {
-        border-bottom: 1px solid #b7eb8f;
-        background: rgba(255, 255, 255, 0.5);
+border-bottom: 1px solid var(--ant-color-success-border);
+        background: transparent;
     }
     
     .ant-card-body {
@@ -34,14 +35,15 @@ const HashRow = styled.div`
     align-items: center;
     justify-content: space-between;
     padding: 12px 16px;
-    background: rgba(255, 255, 255, 0.8);
-    border-radius: 8px;
+    background: var(--ant-color-bg-container);
+    border: 1px solid var(--ant-color-border-secondary);
+    border-radius: var(--ant-border-radius);
     margin-bottom: 8px;
     transition: all 0.2s ease;
     
     &:hover {
-        background: white;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        background: var(--ant-color-fill-tertiary);
+        border-color: var(--ant-color-border);
     }
     
     &:last-child {
@@ -52,7 +54,7 @@ const HashRow = styled.div`
 const HashValue = styled.code`
     font-family: var(--font-mono);
     font-size: 12px;
-    color: #1a1a1a;
+    color: var(--ant-color-text);
     word-break: break-all;
     flex: 1;
     margin: 0 12px;
@@ -60,8 +62,9 @@ const HashValue = styled.code`
 
 const FileInfoSection = styled.div`
     padding: 16px;
-    background: rgba(255, 255, 255, 0.6);
-    border-radius: 8px;
+    background: var(--ant-color-bg-container);
+    border: 1px solid var(--ant-color-border-secondary);
+    border-radius: var(--ant-border-radius);
     margin-bottom: 16px;
 `;
 
@@ -77,6 +80,7 @@ const ArtifactVerificationCard: React.FC<ArtifactVerificationCardProps> = ({
     onDownloadComplete,
 }) => {
     const { t } = useTranslation(['distributions', 'common']);
+    const message = useMessage();
     const [downloadProgress, setDownloadProgress] = useState<number>(0);
     const [isDownloading, setIsDownloading] = useState(false);
 
@@ -143,7 +147,7 @@ const ArtifactVerificationCard: React.FC<ArtifactVerificationCardProps> = ({
     const hashes = [
         { type: 'SHA256', value: artifact.hashes?.sha256, color: 'var(--ant-color-success)' },
         { type: 'SHA1', value: artifact.hashes?.sha1, color: 'var(--ant-color-primary)' },
-        { type: 'MD5', value: artifact.hashes?.md5, color: '#722ed1' },
+        { type: 'MD5', value: artifact.hashes?.md5, color: 'var(--ant-color-purple)' },
     ].filter(h => h.value);
 
     return (
@@ -185,7 +189,7 @@ const ArtifactVerificationCard: React.FC<ArtifactVerificationCardProps> = ({
                             status="active"
                             strokeColor={{
                                 '0%': 'var(--ant-color-success)',
-                                '100%': '#73d13d',
+                                '100%': 'var(--ant-color-success-active)',
                             }}
                         />
                     </div>
@@ -214,7 +218,7 @@ const ArtifactVerificationCard: React.FC<ArtifactVerificationCardProps> = ({
             </Space>
 
             {/* Verification Tip */}
-            <div style={{ marginTop: 16, padding: 12, background: 'rgba(82, 196, 65, 0.1)', borderRadius: 8 }}>
+            <div style={{ marginTop: 16, padding: 12, background: 'var(--ant-color-success-bg)', borderRadius: 'var(--ant-border-radius)' }}>
                 <Space>
                     <CheckCircleOutlined style={{ color: 'var(--ant-color-success)' }} />
                     <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>

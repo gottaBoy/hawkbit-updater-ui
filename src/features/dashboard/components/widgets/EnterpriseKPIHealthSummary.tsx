@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import styled, { keyframes } from 'styled-components';
-import { Flex, Typography, Skeleton, Tooltip, Progress } from 'antd';
+import { Flex, Typography, Skeleton, Tooltip } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { 
     HeartOutlined, 
@@ -28,12 +28,12 @@ const shimmerAnimation = keyframes`
 const EnterpriseCard = styled.div`
     position: relative;
     background: var(--ant-color-bg-container);
-    border-radius: 16px;
-    padding: ${SPACING[6]};
+    border-radius: 8px;
+    padding: ${SPACING[4]};
     height: 100%;
     display: flex;
     flex-direction: column;
-    gap: ${SPACING[5]};
+    gap: ${SPACING[3]};
     border: 1px solid var(--ant-color-border);
     box-shadow: ${SHADOWS.base};
     transition: ${TRANSITIONS.default};
@@ -50,14 +50,12 @@ const EnterpriseCard = styled.div`
     }
 
     &:hover {
-        transform: translateY(-2px);
-        box-shadow: ${SHADOWS.lg};
         border-color: var(--ant-color-primary-border);
     }
 
     ${MEDIA_QUERIES.maxMd} {
         padding: ${SPACING[4]};
-        gap: ${SPACING[4]};
+        gap: ${SPACING[3]};
     }
 `;
 
@@ -76,9 +74,9 @@ const HeaderTitle = styled.div`
 `;
 
 const IconBadge = styled.div`
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -112,12 +110,11 @@ const Subtitle = styled(Text)`
 `;
 
 const StatusBadge = styled.div<{ $status: 'healthy' | 'warning' | 'critical' }>`
-    padding: ${SPACING[1]} ${SPACING[3]};
-    border-radius: 12px;
+    padding: ${SPACING[1]} ${SPACING[2]};
+    border-radius: 6px;
     font-size: ${TYPOGRAPHY.fontSize.xs};
     font-weight: ${TYPOGRAPHY.fontWeight.semibold};
-    text-transform: uppercase;
-    letter-spacing: ${TYPOGRAPHY.letterSpacing.wide};
+    letter-spacing: 0;
     display: flex;
     align-items: center;
     gap: ${SPACING[1]};
@@ -149,14 +146,14 @@ const StatusBadge = styled.div<{ $status: 'healthy' | 'warning' | 'critical' }>`
 const MetricsContainer = styled.div`
     display: flex;
     flex-direction: column;
-    gap: ${SPACING[4]};
+    gap: ${SPACING[2]};
     flex: 1;
 `;
 
 const MetricRow = styled.div`
     display: flex;
     flex-direction: column;
-    gap: ${SPACING[2]};
+    gap: ${SPACING[1]};
 `;
 
 const MetricHeader = styled(Flex)`
@@ -172,17 +169,6 @@ const MetricLabel = styled.div`
     font-size: ${TYPOGRAPHY.fontSize.sm};
     font-weight: ${TYPOGRAPHY.fontWeight.medium};
     color: var(--ant-color-text-secondary);
-`;
-
-const MetricValue = styled.div<{ $color?: string }>`
-    font-family: ${TYPOGRAPHY.fontFamily.mono};
-    font-size: ${TYPOGRAPHY.fontSize['2xl']};
-    font-weight: ${TYPOGRAPHY.fontWeight.bold};
-    line-height: 1;
-    color: ${props => props.$color || 'var(--ant-color-text)'};
-    display: flex;
-    align-items: center;
-    gap: ${SPACING[2]};
 `;
 
 const TrendIndicator = styled.div<{ $trend: 'up' | 'down' | 'stable' }>`
@@ -221,9 +207,9 @@ const TrendIndicator = styled.div<{ $trend: 'up' | 'down' | 'stable' }>`
 
 const EnhancedProgressBar = styled.div`
     width: 100%;
-    height: 10px;
+    height: 6px;
     background: var(--ant-color-border-secondary);
-    border-radius: 5px;
+    border-radius: 3px;
     overflow: hidden;
     position: relative;
 `;
@@ -232,7 +218,7 @@ const ProgressFill = styled.div<{ $percent: number; $color: string }>`
     height: 100%;
     width: ${props => props.$percent}%;
     background: ${props => props.$color};
-    border-radius: 5px;
+    border-radius: 3px;
     position: relative;
     transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 

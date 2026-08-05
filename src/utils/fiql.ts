@@ -31,7 +31,7 @@ export interface BuildFiqlOptions {
  */
 export const escapeValue = (value: string): string => {
     // If simple alphanumeric, return as is
-    if (/^[a-zA-Z0-9.\-_]+$/.test(value)) {
+    if (/^[a-zA-Z0-9.*\-_]+$/.test(value)) {
         return value;
     }
 

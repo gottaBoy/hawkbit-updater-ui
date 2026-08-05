@@ -20,11 +20,11 @@ interface ActionRequiredWidgetProps {
 const Container = styled.div`
     background: var(--ant-color-bg-container);
     border: 1px solid var(--ant-color-border-secondary);
-    border-radius: 16px;
-    padding: 20px;
+    border-radius: 8px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
     height: 100%;
 `;
 
@@ -34,9 +34,9 @@ const Header = styled(Flex)`
 `;
 
 const IconBadge = styled.div<{ $hasItems: boolean }>`
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -46,15 +46,14 @@ const IconBadge = styled.div<{ $hasItems: boolean }>`
 `;
 
 const ItemRow = styled(List.Item)`
-    padding: 12px 12px !important;
-    border-radius: 12px;
+    padding: 8px 10px !important;
+    border-radius: 8px;
     transition: all 0.2s ease;
     cursor: pointer;
     margin: 4px 0;
 
     &:hover {
         background: var(--ant-color-fill-quaternary);
-        transform: translateX(4px);
     }
 `;
 

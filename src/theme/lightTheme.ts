@@ -36,7 +36,7 @@ export const lightTheme: ThemeConfig = {
         colorBorderSecondary: '#f1f5f9', // Slate-100
 
         // 디자인 토큰 - 더 둥글고 부드러운 느낌
-        borderRadius: 8,
+        borderRadius: 6,
         borderRadiusLG: 8,
         borderRadiusSM: 4,
         borderRadiusXS: 4,
@@ -53,8 +53,8 @@ export const lightTheme: ThemeConfig = {
         fontSizeHeading4: 16,
         fontSizeHeading5: 14,
         fontWeightStrong: 600,
-        lineHeight: 1.5,
-        controlHeight: 34,
+        lineHeight: 1.5715,
+        controlHeight: 32,
         controlHeightSM: 28,
         controlHeightLG: 40,
 
@@ -62,14 +62,14 @@ export const lightTheme: ThemeConfig = {
         marginXS: 8,
         marginSM: 12,
         margin: 16,
-        marginMD: 20,
+        marginMD: 16,
         marginLG: 24,
         marginXL: 32,
 
         // 모션
-        motionDurationFast: '0.1s',
-        motionDurationMid: '0.2s',
-        motionDurationSlow: '0.3s',
+        motionDurationFast: '0.12s',
+        motionDurationMid: '0.16s',
+        motionDurationSlow: '0.24s',
 
         // 그림자 - 레이어드 디자인 (더 넓고 부드럽게)
         boxShadow: '0 1px 2px rgba(15, 23, 42, 0.06)',
@@ -87,7 +87,7 @@ export const lightTheme: ThemeConfig = {
             itemBg: 'transparent',
             itemSelectedBg: '#eff6ff', // Blue-50
             itemHoverBg: '#f1f5f9',    // Slate-100
-            itemBorderRadius: 10,
+            itemBorderRadius: 6,
             itemMarginInline: 8,
             itemPaddingInline: 16,
             iconSize: 18,
@@ -108,31 +108,31 @@ export const lightTheme: ThemeConfig = {
             rowHoverBg: '#f1f5f9',
             borderColor: '#f1f5f9',
             headerBorderRadius: 8,
-            cellPaddingBlock: 10,
+            cellPaddingBlock: 8,
             cellPaddingInline: 12,
         },
         Button: {
-            borderRadius: 8,
+            borderRadius: 6,
             borderRadiusLG: 8,
             borderRadiusSM: 4,
             paddingInline: 12,
             paddingInlineLG: 16,
             fontWeight: 500,
-            primaryShadow: '0 4px 12px rgba(37, 99, 235, 0.2)',
-            defaultShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
-            controlHeight: 34,
+            primaryShadow: 'none',
+            defaultShadow: 'none',
+            controlHeight: 32,
         },
         Input: {
-            borderRadius: 8,
+            borderRadius: 6,
             paddingInline: 12,
-            activeShadow: '0 0 0 4px rgba(37, 99, 235, 0.08)',
+            activeShadow: '0 0 0 3px rgba(37, 99, 235, 0.1)',
             hoverBorderColor: lightColors.colorPrimary,
-            controlHeight: 34,
+            controlHeight: 32,
         },
         Select: {
-            borderRadius: 8,
+            borderRadius: 6,
             optionSelectedBg: '#eff6ff',
-            controlHeight: 34,
+            controlHeight: 32,
         },
         Tag: {
             borderRadiusSM: 6,
@@ -144,6 +144,10 @@ export const lightTheme: ThemeConfig = {
         Breadcrumb: {
             separatorMargin: 12,
             fontSize: 13,
+        },
+        Descriptions: {
+            itemPaddingBottom: 8,
+            labelBg: '#f8fafc',
         },
         Tabs: {
             cardBg: '#f8fafc',
@@ -161,7 +165,7 @@ export const lightTheme: ThemeConfig = {
             borderRadiusLG: 8,
         },
         Message: {
-            borderRadiusLG: 12,
+            borderRadiusLG: 8,
         },
         Notification: {
             borderRadiusLG: 8,

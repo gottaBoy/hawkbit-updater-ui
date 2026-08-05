@@ -3,9 +3,10 @@ import styled from 'styled-components';
 
 const Mark = styled.mark`
     padding: 0;
-    background-color: #ffc069;
+    background-color: var(--ant-color-warning-bg);
     color: inherit;
-    border-radius: 2px;
+    border-radius: var(--ant-border-radius-xs);
+    box-shadow: inset 0 -1px 0 var(--ant-color-warning-border);
 `;
 
 interface HighlighterProps {

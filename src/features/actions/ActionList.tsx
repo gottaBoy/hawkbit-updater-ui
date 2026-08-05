@@ -1,5 +1,6 @@
 import React, { useCallback, useState, useMemo } from 'react';
-import { Tag, Button, Tooltip, message, Typography, Space } from 'antd';
+import { Tag, Button, Tooltip,  Typography, Space } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import {
     EyeOutlined,
     StopOutlined,
@@ -32,10 +33,11 @@ interface ActionListProps {
 
 const ActionList: React.FC<ActionListProps> = ({ standalone = true }) => {
     const { t } = useTranslation(['actions', 'common']);
+    const message = useMessage();
     const navigate = useNavigate();
 
     const {
-        pagination,
+pagination,
         offset,
         sort,
         handleTableChange,

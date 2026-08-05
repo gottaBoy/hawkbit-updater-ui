@@ -1,5 +1,6 @@
 import { useState, useCallback, useMemo } from 'react';
-import { message, Modal } from 'antd';
+import { Modal } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
@@ -18,7 +19,8 @@ import type { FilterValue, FilterField } from '@/components/patterns';
 import { useListFilterStore } from '@/stores/useListFilterStore';
 
 export const useDistributionSetListModel = () => {
-    const { t } = useTranslation(['distributions', 'common']);
+        const message = useMessage();
+const { t } = useTranslation(['distributions', 'common']);
     const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { role } = useAuthStore();

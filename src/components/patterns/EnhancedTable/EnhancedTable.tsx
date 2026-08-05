@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { Table, Spin, message } from 'antd';
+import { Table, Spin } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { useTranslation } from 'react-i18next';
 import type { TableProps } from 'antd';
 import styled from 'styled-components';
@@ -22,15 +23,8 @@ const TableContainer = styled.div`
     flex-direction: column;
     overflow: hidden;
 
-    /* Compact row heights */
-    .ant-table-tbody > tr > td {
-        padding: 6px 8px !important;
-        min-width: 0;
-    }
-
     .ant-table-thead > tr > th {
-        padding: 8px !important;
-        font-size: 12px;
+font-size: 12px;
         font-weight: 600;
         white-space: nowrap;
         word-break: keep-all;
@@ -52,12 +46,12 @@ const TableContainer = styled.div`
         box-shadow: inset -8px 0 8px -8px rgb(0 0 0 / 12%);
     }
 
-    /* Row hover effects - Monday.com style */
+    /* Keep frequent table interactions quiet and stable. */
     .ant-table-tbody > tr {
         transition: background-color 0.15s ease;
 
-        &:hover {
-            background-color: var(--ant-color-primary-bg, #e6f4ff) !important;
+        &:hover > td {
+            background-color: var(--ant-color-fill-quaternary);
         }
 
         /* Show checkbox on hover - using 0.5 for better accessibility */
@@ -69,15 +63,6 @@ const TableContainer = styled.div`
         &:hover .ant-table-selection-column .ant-checkbox-wrapper,
         &.ant-table-row-selected .ant-table-selection-column .ant-checkbox-wrapper {
             opacity: 1;
-        }
-    }
-
-    /* Selected row style */
-    .ant-table-tbody > tr.ant-table-row-selected {
-        background-color: var(--ant-color-primary-bg-hover, #bae0ff) !important;
-
-        > td {
-            background: transparent !important;
         }
     }
 
@@ -112,6 +97,12 @@ const TableContainer = styled.div`
         flex-direction: column;
     }
 
+    .ant-table-container {
+        overflow: hidden;
+        border: 1px solid var(--ant-color-border-secondary);
+        border-radius: var(--ant-border-radius-lg, 8px);
+    }
+
     .ant-table {
         flex: 1;
         min-height: 0;
@@ -123,19 +114,19 @@ const TableContainer = styled.div`
         
         /* Custom scrollbar styling for better visibility */
         &::-webkit-scrollbar {
-            width: 12px;
-            height: 12px;
+            width: 8px;
+            height: 8px;
         }
 
         &::-webkit-scrollbar-track {
-            background: var(--ant-color-bg-layout, #f5f5f5);
-            border-radius: 6px;
+            background: transparent;
         }
 
         &::-webkit-scrollbar-thumb {
             background: var(--ant-color-border, #d9d9d9);
-            border-radius: 6px;
-            border: 2px solid var(--ant-color-bg-layout, #f5f5f5);
+            border-radius: 4px;
+            border: 2px solid transparent;
+            background-clip: content-box;
             
             &:hover {
                 background: var(--ant-color-primary-border, #91caff);
@@ -147,20 +138,13 @@ const TableContainer = styled.div`
         }
 
         /* Firefox scrollbar styling */
-        scrollbar-width: auto;
-        scrollbar-color: var(--ant-color-border, #d9d9d9) var(--ant-color-bg-layout, #f5f5f5);
-    }
-
-    /* Prevent tbody rows from stretching - rows should only be as tall as their content */
-    .ant-table-tbody {
-        & > tr {
-            height: auto !important;
-        }
+        scrollbar-width: thin;
+        scrollbar-color: var(--ant-color-border, #d9d9d9) transparent;
     }
 
     /* Compact select dropdowns in cells */
     .ant-select-selector {
-        font-size: 12px !important;
+        font-size: 13px;
     }
 
     /* Editable cell styling */
@@ -173,6 +157,14 @@ const TableContainer = styled.div`
         &:hover {
             background-color: var(--ant-color-fill-quaternary, #f5f5f5);
         }
+    }
+
+    > .enhanced-table-spin,
+    > .enhanced-table-spin > .ant-spin-container {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
     }
 `;
 
@@ -203,7 +195,7 @@ export interface EnhancedTableProps<T> extends Omit<TableProps<T>, 'rowSelection
 }
 
 export function EnhancedTable<T extends object>({
-    selectionActions = [],
+    selectionActions: _selectionActions = [],
     selectedRowKeys = [],
     onSelectionChange,
     rowKeyField = 'id',
@@ -217,7 +209,8 @@ export function EnhancedTable<T extends object>({
     loading,
     ...tableProps
 }: EnhancedTableProps<T>) {
-    const { t } = useTranslation('common');
+   const { t } = useTranslation('common');
+    const message = useMessage();
     const containerRef = useRef<HTMLDivElement>(null);
     const [scrollY, setScrollY] = useState<number | undefined>(undefined);
     const endMessageCooldownRef = useRef(false);
@@ -257,7 +250,7 @@ export function EnhancedTable<T extends object>({
         return () => {
             tableBody.removeEventListener('scroll', handleScroll);
         };
-    }, [onFetchNextPage, hasNextPage, isFetchingNextPage, tableProps.dataSource?.length]);
+    }, [onFetchNextPage, hasNextPage, isFetchingNextPage, tableProps.dataSource?.length, t]);
 
     useEffect(() => {
         const calculateScrollHeight = () => {
@@ -331,7 +324,7 @@ export function EnhancedTable<T extends object>({
             role="region"
             aria-label={t('accessibility.dataTable')}
         >
-            <Spin spinning={!!isLoading} size="large" classNames={{ root: 'h-full flex flex-col' }}>
+            <Spin spinning={!!isLoading} size="large" classNames={{ root: 'enhanced-table-spin' }}>
                 {selectedRowKeys.length > 0 && totalItems !== undefined && totalItems > selectedRowKeys.length && !isAllMatchingSelected && onSelectAllMatching && (
                     <div 
                         role="status"

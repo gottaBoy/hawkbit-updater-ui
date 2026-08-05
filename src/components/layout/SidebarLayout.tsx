@@ -33,16 +33,25 @@ const ContentArea = styled.div`
 `;
 
 const SidebarNav = styled.nav`
-    width: 184px;
+    width: 168px;
     height: fit-content;
     flex-shrink: 0;
     border-right: 1px solid var(--ant-color-border-secondary);
-    padding-right: 12px;
+    padding: 2px 0 0 0;
 
     .ant-menu {
         border-right: none;
         font-size: 13px;
         background: transparent;
+    }
+
+    .ant-menu-item {
+        width: 100%;
+        height: 36px;
+        line-height: 36px;
+        margin-block: 2px;
+        margin-inline: 0;
+        padding-inline: 10px !important;
     }
 
     @media (max-width: 768px) {
@@ -55,8 +64,9 @@ const MobileSectionButton = styled(Button)`
 
     @media (max-width: 768px) {
         display: inline-flex;
-        align-self: flex-start;
-        margin-bottom: 8px;
+        width: 32px;
+        height: 32px;
+        padding: 0;
     }
 `;
 
@@ -96,19 +106,21 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
                 subtitle={subtitle}
                 description={description}
                 actions={actions}
+                compact
+                extra={(
+                    <MobileSectionButton
+                        type="default"
+                        size="small"
+                        icon={<MenuOutlined />}
+                        aria-label={t('accessibility.sectionNavigation')}
+                        title={t('accessibility.sectionNavigation')}
+                        onClick={() => setMobileOpen(true)}
+                    />
+                )}
             />
 
-            <MobileSectionButton
-                type="default"
-                size="small"
-                icon={<MenuOutlined />}
-                aria-label={t('accessibility.sectionNavigation')}
-                title={t('accessibility.sectionNavigation')}
-                onClick={() => setMobileOpen(true)}
-            />
-
-            <LayoutContainer $gap={20}>
-                <SidebarNav aria-label={t('accessibility.sectionNavigation')}>
+            <LayoutContainer $gap={16}>
+                <SidebarNav aria-label={t('accessibility.sectionNavigation')} data-ui="section-navigation">
                     <Menu
                         mode="inline"
                         selectedKeys={selectedKey ? [selectedKey] : []}

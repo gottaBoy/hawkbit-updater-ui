@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Flex, Typography, Skeleton, Progress, Tag, Button, Tooltip, Modal, message } from 'antd';
+import { Flex, Typography, Skeleton, Progress, Tag, Button, Tooltip, Modal } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import {
     RocketOutlined,
     SyncOutlined,
@@ -25,7 +26,7 @@ import { RolloutDrilldown } from './RolloutDrilldown';
 const { Text } = Typography;
 
 const statusColorMap: Record<string, string> = {
-    running: 'blue',
+running: 'blue',
     ready: 'cyan',
     paused: 'orange',
     finished: 'green',
@@ -46,20 +47,14 @@ const ActivityItem = styled.div`
     cursor: pointer;
     height: 100%;
     width: 100%;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(248, 250, 252, 0.4) 100%);
-    border-radius: 10px;
-    border: 1px solid rgba(0, 0, 0, 0.03);
+    background: var(--ant-color-fill-quaternary);
+    border-radius: 8px;
+    border: 1px solid var(--ant-color-border-secondary);
     transition: all 0.2s ease;
     gap: 8px;
 
     &:hover {
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.7) 100%);
-    }
-
-    [data-theme='dark'] &,
-    .dark-mode & {
-        background: linear-gradient(135deg, rgba(24, 24, 27, 0.8) 0%, rgba(9, 9, 11, 0.6) 100%);
-        border: 1px solid rgba(255, 255, 255, 0.03);
+        background: var(--ant-color-fill-tertiary);
     }
 `;
 
@@ -79,7 +74,7 @@ const ProgressSection = styled.div`
 
 const StatusCounts = styled(Flex)`
     gap: 12px;
-    font-size: 10px;
+    font-size: 12px;
 `;
 
 const StatusCount = styled.span<{ $color: string }>`
@@ -330,6 +325,7 @@ export const ActiveRolloutsWidget: React.FC<ActiveRolloutsWidgetProps> = ({
     const { t } = useTranslation(['dashboard', 'rollouts', 'common']);
     const navigate = useNavigate();
     const queryClient = useQueryClient();
+    const message = useMessage();
     const [confirmModal, setConfirmModal] = useState<{
         visible: boolean;
         action: 'resume' | 'pause' | 'start' | null;

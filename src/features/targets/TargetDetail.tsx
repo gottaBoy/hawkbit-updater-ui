@@ -1,5 +1,6 @@
 import React, { useState, useCallback, useMemo } from 'react';
-import { Button, message, Space } from 'antd';
+import { Button,  Space } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { EditOutlined, DeleteOutlined, SendOutlined } from '@ant-design/icons';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
@@ -50,7 +51,8 @@ import { StandardDetailLayout } from '@/components/layout';
 import { useNotification } from '@/hooks/useNotification';
 
 const TargetDetail: React.FC = () => {
-    const { id: targetId, tab: tabParam } = useParams<{ id: string; tab?: string }>();
+        const message = useMessage();
+const { id: targetId, tab: tabParam } = useParams<{ id: string; tab?: string }>();
     const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { role } = useAuthStore();

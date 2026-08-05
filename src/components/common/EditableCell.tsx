@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Input, Typography, Spin, message, type InputRef } from 'antd';
+import { Input, Typography, Spin,  type InputRef } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { EditOutlined, CheckOutlined, CloseOutlined } from '@ant-design/icons';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
@@ -37,7 +38,7 @@ const EditWrapper = styled.div`
     width: 100%;
 
     .ant-input {
-        font-size: var(--ant-font-size-sm);
+font-size: var(--ant-font-size-sm);
     }
 
     .action-icon {
@@ -113,6 +114,7 @@ export const EditableCell: React.FC<EditableCellProps> = ({
     style,
 }) => {
     const { t } = useTranslation('common');
+    const message = useMessage();
     const [editing, setEditing] = useState(false);
     const [loading, setLoading] = useState(false);
     const [editValue, setEditValue] = useState(value);

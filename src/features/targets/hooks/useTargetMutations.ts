@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
-import { message } from 'antd';
+;
+import { useMessage } from '@/hooks/useMessage';
 import type { TFunction } from 'i18next';
 import { useQueryClient } from '@tanstack/react-query';
 import {
@@ -28,7 +29,7 @@ type UseTargetMutationsParams = {
 };
 
 export const useTargetMutations = ({
-    t,
+t,
     targetToDelete,
     targetToAssign,
     setDeleteModalOpen,
@@ -38,6 +39,7 @@ export const useTargetMutations = ({
     setAssignModalOpen,
     setTargetToAssign,
 }: UseTargetMutationsParams) => {
+        const message = useMessage();
     const queryClient = useQueryClient();
 
     const deleteTargetMutation = useDeleteTarget({

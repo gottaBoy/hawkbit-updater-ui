@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { Tag, Space, Spin, Typography, Popover, Select, Button, message, Divider, Tooltip } from 'antd';
+import { Tag, Space, Spin, Typography, Popover, Select, Button,  Divider, Tooltip } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { EditOutlined, PlusOutlined } from '@ant-design/icons';
 import { useGetTags, getGetTagsQueryKey } from '@/api/generated/targets/targets';
 import { useGetTargetTags, useAssignTarget, useUnassignTarget, useCreateTargetTags, getGetTargetTagsQueryKey } from '@/api/generated/target-tags/target-tags';
@@ -20,6 +21,7 @@ interface TargetTagsCellProps {
 
 export const TargetTagsCell: React.FC<TargetTagsCellProps> = ({ controllerId, availableTags }) => {
     const { t } = useTranslation(['targets', 'common']);
+    const message = useMessage();
     const queryClient = useQueryClient();
     const { role } = useAuthStore();
     const isAdmin = role === 'Admin';
@@ -52,7 +54,7 @@ export const TargetTagsCell: React.FC<TargetTagsCellProps> = ({ controllerId, av
     const unassignTagMutation = useUnassignTarget();
 
     const createTagMutation = useCreateTargetTags({
-        mutation: {
+mutation: {
             onSuccess: async (data) => {
                 message.success(t('tagManagement.createSuccess'));
                 setCreateModalOpen(false);
@@ -118,7 +120,7 @@ export const TargetTagsCell: React.FC<TargetTagsCellProps> = ({ controllerId, av
                 loading={isTagsLoading || assignTagMutation.isPending || unassignTagMutation.isPending}
                 allowClear={false}
                 options={tagOptions}
-                dropdownRender={(menu) => (
+                popupRender={(menu) => (
                     <>
                         {menu}
                         <Divider style={{ margin: '8px 0' }} />

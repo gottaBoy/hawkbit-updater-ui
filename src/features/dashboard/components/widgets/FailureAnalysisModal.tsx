@@ -28,7 +28,7 @@ const MetaText = styled(Text)`
 const CauseCard = styled(Card)`
     && {
         margin-bottom: 16px;
-        border-radius: 12px;
+        border-radius: 8px;
         .ant-card-body {
             padding: 16px;
         }

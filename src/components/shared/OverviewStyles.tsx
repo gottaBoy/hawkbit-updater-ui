@@ -84,7 +84,7 @@ export const OverviewScrollContent = styled.div`
     overflow-x: hidden;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
     min-height: 0;
     padding-right: 2px;
 `;
@@ -115,61 +115,56 @@ export const GradientTitle = styled(Typography.Title) <{ $theme?: keyof typeof O
 `;
 
 export const TopRow = styled.div`
-    display: flex;
-    gap: 10px;
-    min-height: 140px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
     flex-shrink: 0;
-
-    @media (max-width: 1100px) {
-        flex-direction: column;
-        min-height: auto;
-    }
 `;
 
 export const BottomRow = styled.div`
-    display: flex;
-    gap: 10px;
-    min-height: 200px;
-    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    min-height: 280px;
+    flex: 0 0 auto;
 
     @media (max-width: 640px) {
-        flex-direction: column;
+        grid-template-columns: minmax(0, 1fr);
         min-height: auto;
-        flex: none;
     }
 `;
 
 export const KPIGridContainer = styled.div`
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    flex: 0 0 240px;
-    height: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(104px, auto);
+    gap: 12px;
+    width: 100%;
 
     @media (max-width: 1100px) {
-        width: 100%;
-        flex: none;
-        height: auto;
-        grid-auto-rows: minmax(112px, auto);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 640px) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: minmax(96px, auto);
     }
 `;
 
 export const ChartsContainer = styled.div`
-    display: flex;
-    gap: 10px;
-    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-auto-rows: minmax(210px, auto);
+    gap: 12px;
     min-width: 0;
+    width: 100%;
 
     @media (max-width: 1100px) {
-        width: 100%;
-        flex: none;
-        display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-rows: minmax(220px, auto);
     }
 
     @media (max-width: 640px) {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         grid-auto-rows: minmax(200px, auto);
     }
 `;
@@ -180,7 +175,8 @@ export const OverviewStatsCard = styled(Card) <{ $accentColor?: string; $delay?:
     border-radius: 8px;
     background: var(--bg-container);
     box-shadow: var(--shadow-sm);
-    transition: all var(--transition-normal) var(--transition-gentle);
+    transition: border-color var(--transition-normal) ease,
+        background-color var(--transition-normal) ease;
     position: relative;
     overflow: hidden;
     animation: ${fadeInUp} 0.4s var(--transition-gentle) both;
@@ -200,8 +196,6 @@ export const OverviewStatsCard = styled(Card) <{ $accentColor?: string; $delay?:
     }
 
     &:hover {
-        transform: translateY(-1px);
-        box-shadow: var(--shadow-md);
         border-color: var(--ant-color-primary-border);
         
         &::before {
@@ -229,18 +223,16 @@ export const OverviewChartCard = styled(Card) <{ $delay?: number; $theme?: keyof
     animation-delay: ${props => (props.$delay || 0) * 0.03}s;
     animation-fill-mode: both;
     height: 100%;
-    min-height: 200px;
-    flex: 1;
+    min-height: 0;
     min-width: 0;
     display: flex;
     flex-direction: column;
     position: relative;
     overflow: hidden;
-    transition: all 0.2s ease;
+    transition: border-color var(--transition-normal) ease,
+        background-color var(--transition-normal) ease;
 
     &:hover {
-        transform: translateY(-1px);
-        box-shadow: var(--shadow-md);
         border-color: var(--ant-color-primary-border);
     }
     
@@ -282,7 +274,7 @@ export const BigNumber = styled.div<{ $color?: string }>`
     color: ${props => props.$color || 'var(--ant-color-text)'};
     letter-spacing: 0;
     font-variant-numeric: tabular-nums;
-    transition: all 0.3s ease;
+    transition: color var(--transition-fast) ease;
 `;
 
 export const LiveIndicator = styled.div<{ $active?: boolean; $color?: string }>`
@@ -299,7 +291,7 @@ export const LiveIndicator = styled.div<{ $active?: boolean; $color?: string }>`
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: ${props => props.$active ? (props.$color || 'var(--ant-color-success)') : '#94a3b8'};
+        background: ${props => props.$active ? (props.$color || 'var(--ant-color-success)') : 'var(--ant-color-text-quaternary)'};
         ${props => props.$active && css`animation: ${pulse} 2s infinite;`}
     }
 `;
@@ -318,7 +310,6 @@ export const ChartLegendItem = styled.div`
     &:hover {
         background: var(--bg-page);
         border-color: var(--border-color);
-        transform: translateX(4px);
     }
 `;
 

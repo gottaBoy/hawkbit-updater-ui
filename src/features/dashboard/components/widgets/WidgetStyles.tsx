@@ -6,8 +6,8 @@ const { Text } = Typography;
 
 export const WidgetContainer = styled.div`
     background: var(--ant-color-bg-container);
-    border-radius: 16px;
-    padding: 20px;
+    border-radius: 8px;
+    padding: 16px;
     border: 1px solid var(--ant-color-border-secondary);
     display: flex;
     flex-direction: column;
@@ -16,42 +16,13 @@ export const WidgetContainer = styled.div`
     min-height: 200px;
     overflow: hidden;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+    box-shadow: var(--shadow-sm);
     position: relative;
-
-    /* Subtle gradient overlay for depth */
-    &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 80px;
-        background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5) 0%, transparent 100%);
-        pointer-events: none;
-        border-radius: 16px 16px 0 0;
-        opacity: 0.5;
-    }
 
     &:hover {
         transform: translateY(-3px);
-        box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.08), 0 4px 10px -5px rgba(0, 0, 0, 0.04);
+        box-shadow: var(--shadow-lg);
         border-color: var(--ant-color-primary-border-hover);
-    }
-
-    [data-theme='dark'] &,
-    .dark-mode & {
-        background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
-        border-color: rgba(255, 255, 255, 0.06);
-        
-        &::before {
-            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
-        }
-
-        &:hover {
-            box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.5);
-            border-color: var(--ant-color-primary-border);
-        }
     }
 `;
 
@@ -72,7 +43,7 @@ export const IconBadge = styled(SharedIconBadge) <{ $status?: 'normal' | 'warnin
 
 export const MetricCard = styled.div`
     background: linear-gradient(135deg, var(--ant-color-fill-quaternary) 0%, var(--ant-color-bg-layout) 100%);
-    border-radius: 12px;
+    border-radius: 8px;
     padding: 14px 18px;
     flex: 1;
     border: 1px solid var(--ant-color-border-secondary);
@@ -83,12 +54,6 @@ export const MetricCard = styled.div`
     &:hover {
         background: var(--ant-color-fill-tertiary);
         border-color: var(--ant-color-border);
-    }
-
-    [data-theme='dark'] &,
-    .dark-mode & {
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
-        border-color: rgba(255, 255, 255, 0.06);
     }
 `;
 
@@ -131,7 +96,7 @@ export const ThresholdText = styled(Text)`
 
 export const BottleneckBanner = styled.div<{ $status: 'warning' | 'critical' }>`
     background: ${({ $status }) => $status === 'critical' ? 'rgba(var(--color-error-rgb), 0.1)' : 'rgba(var(--color-warning-rgb), 0.1)'};
-    border-radius: 10px;
+    border-radius: 8px;
     padding: 12px 16px;
     border: 1px solid ${({ $status }) => $status === 'critical' ? 'rgba(var(--color-error-rgb), 0.3)' : 'rgba(var(--color-warning-rgb), 0.3)'};
     display: flex;
@@ -189,14 +154,14 @@ export const LegendDot = styled.div<{ $color: string }>`
     height: 12px;
     border-radius: 4px;
     background: ${props => props.$color};
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-sm);
 `;
 
 export const ActivityCard = styled.div<{ $status?: 'success' | 'error' | 'warning' | 'info' | 'default' | 'canceled' }>`
     display: flex;
     flex-direction: column;
     padding: 14px 16px;
-    border-radius: 14px;
+    border-radius: 8px;
     background: var(--ant-color-fill-quaternary);
     border: 1px solid var(--border-secondary);
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -208,7 +173,7 @@ export const ActivityCard = styled.div<{ $status?: 'success' | 'error' | 'warnin
         background: var(--ant-color-fill-tertiary);
         border-color: var(--ant-color-primary-border);
         transform: translateY(-2px);
-        box-shadow: 0 6px 20px -5px rgba(0, 0, 0, 0.1);
+        box-shadow: var(--shadow-md);
     }
 
     &:focus-visible {
@@ -241,15 +206,4 @@ export const ActivityCard = styled.div<{ $status?: 'success' | 'error' | 'warnin
             border-left: 4px solid transparent;
         `;
     }}
-
-    [data-theme='dark'] &,
-    .dark-mode & {
-        background: rgba(255, 255, 255, 0.02);
-        border-color: rgba(255, 255, 255, 0.06);
-        
-        &:hover {
-            background: rgba(255, 255, 255, 0.04);
-            box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.3);
-        }
-    }
 `;

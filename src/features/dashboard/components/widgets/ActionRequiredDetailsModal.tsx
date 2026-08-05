@@ -25,7 +25,7 @@ const TitleRow = styled(Flex)`
 const ItemCard = styled(Card)`
     && {
         margin-bottom: 12px;
-        border-radius: 12px;
+        border-radius: 8px;
         border: 1px solid var(--ant-color-border-secondary);
         .ant-card-body {
             padding: 12px 16px;

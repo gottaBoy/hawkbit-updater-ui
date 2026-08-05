@@ -283,11 +283,11 @@ export const TargetsTab: React.FC = () => {
                                                 <Cell
                                                     key={`cell-${index}`}
                                                     fill={entry.color}
-                                                    style={{ filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))' }}
+                                                    style={{ filter: 'var(--chart-drop-shadow)' }}
                                                 />
                                             ))}
                                         </Pie>
-                                        <RechartsTooltip contentStyle={{ borderRadius: 8, border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} />
+                                        <RechartsTooltip contentStyle={{ borderRadius: 8, border: 'none', background: 'var(--ant-color-bg-elevated)', color: 'var(--ant-color-text)', boxShadow: 'var(--shadow-md)' }} />
                                     </PieChart>
                                 </ResponsiveContainer>
                                 {renderCustomLegend(connectivityPieData)}
@@ -303,7 +303,7 @@ export const TargetsTab: React.FC = () => {
                         $theme="targets"
                         title={
                             <Flex align="center" gap={10}>
-                                <IconBadge $color="linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)">
+                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-purple) 0%, var(--ant-color-purple-active) 100%)">
                                     <TagsOutlined />
                                 </IconBadge>
                                 <Flex vertical gap={0}>
@@ -325,11 +325,11 @@ export const TargetsTab: React.FC = () => {
                                                 <Cell
                                                     key={`cell-${index}`}
                                                     fill={entry.color}
-                                                    style={{ filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))' }}
+                                                    style={{ filter: 'var(--chart-drop-shadow)' }}
                                                 />
                                             ))}
                                         </Pie>
-                                        <RechartsTooltip contentStyle={{ borderRadius: 8, border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} />
+                                        <RechartsTooltip contentStyle={{ borderRadius: 8, border: 'none', background: 'var(--ant-color-bg-elevated)', color: 'var(--ant-color-text)', boxShadow: 'var(--shadow-md)' }} />
                                     </PieChart>
                                 </ResponsiveContainer>
                                 {renderCustomLegend(targetTypePieData)}
@@ -345,7 +345,7 @@ export const TargetsTab: React.FC = () => {
                         $theme="targets"
                         title={
                             <Flex align="center" gap={10}>
-                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-primary) 0%, #2563eb 100%)">
+                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-primary) 0%, var(--ant-color-primary-active) 100%)">
                                     <SyncOutlined />
                                 </IconBadge>
                                 <Flex vertical gap={0}>
@@ -367,11 +367,11 @@ export const TargetsTab: React.FC = () => {
                                                 <Cell
                                                     key={`cell-${index}`}
                                                     fill={entry.color}
-                                                    style={{ filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))' }}
+                                                    style={{ filter: 'var(--chart-drop-shadow)' }}
                                                 />
                                             ))}
                                         </Pie>
-                                        <RechartsTooltip contentStyle={{ borderRadius: 8, border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} />
+                                        <RechartsTooltip contentStyle={{ borderRadius: 8, border: 'none', background: 'var(--ant-color-bg-elevated)', color: 'var(--ant-color-text)', boxShadow: 'var(--shadow-md)' }} />
                                     </PieChart>
                                 </ResponsiveContainer>
                                 {renderCustomLegend(updateStatusPieData)}

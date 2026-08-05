@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Popover, message, Spin } from 'antd';
+import { Popover,  Spin } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { ColorSwatch } from './ColorSwatch';
 import { PresetColorPicker } from './PresetColorPicker';
 import styled from 'styled-components';
@@ -23,13 +24,14 @@ export interface EditableColorCellProps {
 }
 
 export const EditableColorCell: React.FC<EditableColorCellProps> = ({
-    value,
+value,
     onSave,
     editable = true,
 }) => {
     const { t } = useTranslation('common');
     const [loading, setLoading] = useState(false);
     const [open, setOpen] = useState(false);
+    const message = useMessage();
 
     const handleColorChange = async (_: Color, hex: string) => {
         if (!onSave || hex === value) return;

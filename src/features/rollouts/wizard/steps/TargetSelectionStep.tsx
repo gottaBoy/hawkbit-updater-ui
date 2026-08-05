@@ -163,7 +163,7 @@ export const TargetSelectionStep = ({
                         scroll={{ x: TABLE_SCROLL_X, y: 300 }}
                         style={{ marginTop: 8 }}
                         footer={() => (
-                            <div style={{ textAlign: 'right', fontSize: '12px', color: 'rgba(0,0,0,0.45)' }}>
+                            <div style={{ textAlign: 'right', fontSize: '12px', color: 'var(--ant-color-text-secondary)' }}>
                                 {t('pagination.total', { count: targetsData?.total || 0 })}
                             </div>
                         )}

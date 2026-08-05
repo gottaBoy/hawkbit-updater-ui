@@ -30,7 +30,7 @@ const SectionTitle = styled.h3`
 const KPIRow = styled.section`
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: ${SPACING[4]};
+    gap: ${SPACING[3]};
     align-items: stretch;
     flex-shrink: 0;
 
@@ -51,7 +51,7 @@ const KPIRow = styled.section`
 const OpsRow = styled.section`
     display: grid;
     grid-template-columns: 1.4fr 1fr;
-    gap: ${SPACING[4]};
+    gap: ${SPACING[3]};
     align-items: stretch;
     min-height: 400px;
     flex-shrink: 0;
@@ -67,7 +67,7 @@ const OpsRow = styled.section`
 const OpsStack = styled.div`
     display: flex;
     flex-direction: column;
-    gap: ${SPACING[4]};
+    gap: ${SPACING[3]};
     min-width: 0;
     min-height: 100%;
 
@@ -96,7 +96,7 @@ const StackItem = styled.div<{ $flex?: number }>`
 const SignalsRow = styled.section`
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: ${SPACING[4]};
+    gap: ${SPACING[3]};
     align-items: stretch;
     grid-auto-rows: minmax(240px, auto);
     flex-shrink: 0;
@@ -120,7 +120,7 @@ const SignalsRow = styled.section`
 const TrendRow = styled.section`
     display: grid;
     grid-template-columns: 1.4fr 1fr;
-    gap: ${SPACING[4]};
+    gap: ${SPACING[3]};
     align-items: stretch;
     min-height: 380px;
     flex-shrink: 0;

@@ -241,7 +241,7 @@ const RolloutsOverview: React.FC<RolloutsOverviewProps> = ({ standalone = true }
                         <OverviewStatsCard $accentColor="var(--gradient-info)" $delay={2} $pulse={runningRollouts > 0} onClick={() => navigate('/rollouts/list?status=running')}>
                             {isLoading ? <Skeleton.Avatar active size={40} /> : (
                                 <Flex vertical align="center" gap={4}>
-                                    <IconBadge $color="linear-gradient(135deg, #38bdf8 0%, #2563eb 100%)"><RocketOutlined /></IconBadge>
+                                    <IconBadge $color="linear-gradient(135deg, var(--ant-color-info) 0%, var(--ant-color-info-active) 100%)"><RocketOutlined /></IconBadge>
                                     <BigNumber $color={ROLLOUT_COLORS.running}>{runningRollouts}</BigNumber>
                                     <StatCaption type="secondary">{t('actions:status.running', 'Running')}</StatCaption>
                                 </Flex>
@@ -251,7 +251,7 @@ const RolloutsOverview: React.FC<RolloutsOverviewProps> = ({ standalone = true }
                         <OverviewStatsCard $accentColor="var(--gradient-primary)" $delay={3} onClick={() => navigate('/actions')}>
                             {isLoading ? <Skeleton.Avatar active size={40} /> : (
                                 <Flex vertical align="center" gap={4}>
-                                    <IconBadge $color="linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)"><ThunderboltOutlined /></IconBadge>
+                                    <IconBadge $color="linear-gradient(135deg, var(--ant-color-primary) 0%, var(--ant-color-primary-active) 100%)"><ThunderboltOutlined /></IconBadge>
                                     <BigNumber $color="var(--ant-color-primary)">{totalActions}</BigNumber>
                                     <StatCaption type="secondary">{t('common:nav.actions', 'Actions')}</StatCaption>
                                 </Flex>
@@ -261,7 +261,7 @@ const RolloutsOverview: React.FC<RolloutsOverviewProps> = ({ standalone = true }
                         <OverviewStatsCard $accentColor="var(--gradient-success)" $delay={4} onClick={() => navigate('/actions')}>
                             {isLoading ? <Skeleton.Avatar active size={40} /> : (
                                 <Flex vertical align="center" gap={4}>
-                                    <IconBadge $color="linear-gradient(135deg, var(--ant-color-success) 0%, #059669 100%)"><CheckCircleOutlined /></IconBadge>
+                                    <IconBadge $color="linear-gradient(135deg, var(--ant-color-success) 0%, var(--ant-color-success-active) 100%)"><CheckCircleOutlined /></IconBadge>
                                     <BigNumber $color={ACTION_COLORS.finished}>{successRate !== null ? `${successRate}%` : '-'}</BigNumber>
                                     <ProgressThin percent={successRate ?? 0} size="small" strokeColor={ACTION_COLORS.finished} showInfo={false} />
                                 </Flex>
@@ -291,10 +291,10 @@ const RolloutsOverview: React.FC<RolloutsOverviewProps> = ({ standalone = true }
                                         <PieChart>
                                             <Pie data={rolloutPieData} innerRadius={28} outerRadius={42} paddingAngle={3} dataKey="value" strokeWidth={0}>
                                                 {rolloutPieData.map((entry, index) => (
-                                                    <Cell key={`rollout-cell-${index}`} fill={entry.color} style={{ filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))' }} />
+                                                    <Cell key={`rollout-cell-${index}`} fill={entry.color} style={{ filter: 'var(--chart-drop-shadow)' }} />
                                                 ))}
                                             </Pie>
-                                            <RechartsTooltip contentStyle={{ borderRadius: 8, border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} />
+                                            <RechartsTooltip contentStyle={{ borderRadius: 8, border: 'none', background: 'var(--ant-color-bg-elevated)', color: 'var(--ant-color-text)', boxShadow: 'var(--shadow-md)' }} />
                                         </PieChart>
                                     </ResponsiveContainer>
                                     {renderCustomLegend(rolloutPieData.slice(0, 4))}
@@ -310,7 +310,7 @@ const RolloutsOverview: React.FC<RolloutsOverviewProps> = ({ standalone = true }
                             $theme="actions"
                             title={
                                 <Flex align="center" gap={10}>
-                                    <IconBadge $color="linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)"><ThunderboltOutlined /></IconBadge>
+                                    <IconBadge $color="linear-gradient(135deg, var(--ant-color-primary) 0%, var(--ant-color-primary-active) 100%)"><ThunderboltOutlined /></IconBadge>
                                     <Flex vertical gap={0}>
                                         <ChartTitle>{t('actions:overview.statusDistribution', 'Action Status')}</ChartTitle>
                                         <ChartSubtitle type="secondary">{totalActions} {t('common:table.total')}</ChartSubtitle>
@@ -327,10 +327,10 @@ const RolloutsOverview: React.FC<RolloutsOverviewProps> = ({ standalone = true }
                                         <PieChart>
                                             <Pie data={actionPieData} innerRadius={28} outerRadius={42} paddingAngle={3} dataKey="value" strokeWidth={0}>
                                                 {actionPieData.map((entry, index) => (
-                                                    <Cell key={`action-cell-${index}`} fill={entry.color} style={{ filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))' }} />
+                                                    <Cell key={`action-cell-${index}`} fill={entry.color} style={{ filter: 'var(--chart-drop-shadow)' }} />
                                                 ))}
                                             </Pie>
-                                            <RechartsTooltip contentStyle={{ borderRadius: 8, border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} />
+                                            <RechartsTooltip contentStyle={{ borderRadius: 8, border: 'none', background: 'var(--ant-color-bg-elevated)', color: 'var(--ant-color-text)', boxShadow: 'var(--shadow-md)' }} />
                                         </PieChart>
                                     </ResponsiveContainer>
                                     {renderCustomLegend(actionPieData.slice(0, 4))}
@@ -392,7 +392,7 @@ const RolloutsOverview: React.FC<RolloutsOverviewProps> = ({ standalone = true }
                                                 type="circle"
                                                 percent={getRolloutProgress(rollout)}
                                                 size={40}
-                                                strokeColor={rollout.status === 'running' ? ROLLOUT_COLORS.running : rollout.status === 'paused' ? ROLLOUT_COLORS.paused : '#cbd5e1'}
+                                                strokeColor={rollout.status === 'running' ? ROLLOUT_COLORS.running : rollout.status === 'paused' ? ROLLOUT_COLORS.paused : 'var(--ant-color-text-quaternary)'}
                                                 strokeWidth={8}
                                             />
                                         </ActivityItem>
@@ -416,7 +416,7 @@ const RolloutsOverview: React.FC<RolloutsOverviewProps> = ({ standalone = true }
                         $theme="actions"
                         title={
                             <Flex align="center" gap={10}>
-                                <IconBadge $color="linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)"><ThunderboltOutlined /></IconBadge>
+                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-primary) 0%, var(--ant-color-primary-active) 100%)"><ThunderboltOutlined /></IconBadge>
                                 <Flex vertical gap={0}>
                                     <ChartTitle>{t('actions:overview.activeActions', 'Active Actions')}</ChartTitle>
                                     <ChartSubtitle type="secondary">{activeActions.length} {t('common:status.active')}</ChartSubtitle>

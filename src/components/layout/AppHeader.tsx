@@ -24,8 +24,9 @@ const { Header } = Layout;
 const { Text } = Typography;
 
 const StyledHeader = styled(Header)`
-    padding: 0 20px;
-    height: 64px;
+    padding: 0 16px;
+    height: 52px;
+    line-height: normal;
     background: var(--ant-color-bg-container);
     display: flex;
     align-items: center;
@@ -34,14 +35,14 @@ const StyledHeader = styled(Header)`
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+    box-shadow: none;
 
     @media (max-width: 1220px) {
         padding: 0 12px;
     }
 
     @media (max-width: 640px) {
-        height: 56px;
+        height: 52px;
 
         .ant-input-search {
             width: 32px;
@@ -65,7 +66,7 @@ const StyledHeader = styled(Header)`
 const HeaderLeft = styled.div`
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 16px;
     flex: 1;
     min-width: 0;
 
@@ -78,7 +79,7 @@ const HeaderLeft = styled.div`
 const HeaderRight = styled.div`
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
 
     @media (max-width: 640px) {
         gap: 2px;
@@ -106,11 +107,11 @@ const LogoContainer = styled.div`
     display: flex;
     align-items: center;
     flex: 0 0 auto;
-    gap: 10px;
+    gap: 8px;
     cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    padding: 6px 8px;
-    border-radius: 8px;
+    transition: background-color var(--transition-fast) ease;
+    padding: 4px 6px;
+    border-radius: 6px;
     margin-left: -4px;
   
   &:hover {
@@ -123,15 +124,15 @@ const LogoContainer = styled.div`
   }
   
   .logo-icon {
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
     background: var(--ant-color-primary);
-    border-radius: 8px;
+    border-radius: 7px;
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 700;
     box-shadow: none;
     transition: background-color 0.2s ease;
@@ -142,7 +143,7 @@ const LogoContainer = styled.div`
   }
   
   .logo-text {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: 700;
     letter-spacing: 0;
     color: var(--ant-color-text);
@@ -185,18 +186,18 @@ const StyledMenu = styled(Menu)`
     margin-left: 4px;
     font-weight: 500;
     font-size: 14px;
-    line-height: 64px;
+    line-height: 52px;
     
     .ant-menu-item, .ant-menu-submenu {
         top: 0 !important;
         margin-bottom: 0 !important;
-        padding: 0 14px !important;
-        height: 64px !important;
-        line-height: 64px !important;
+        padding: 0 12px !important;
+        height: 52px !important;
+        line-height: 52px !important;
         
         &::after {
             bottom: 0 !important;
-            border-bottom-width: 3px !important;
+            border-bottom-width: 2px !important;
             border-radius: 3px 3px 0 0;
         }
     }
@@ -214,16 +215,16 @@ const SettingsGroup = styled.div`
     display: flex;
     align-items: center;
     gap: 4px;
-    padding: 4px;
+    padding: 2px;
     background: var(--ant-color-fill-quaternary);
-    border-radius: 8px;
+    border-radius: 6px;
     border: 1px solid var(--ant-color-border-secondary);
 `;
 
 const HeaderDivider = styled(Divider)`
     && {
-        height: 28px;
-        margin: 0 8px;
+        height: 24px;
+        margin: 0 6px;
         border-color: var(--ant-color-border-secondary);
     }
 `;
@@ -231,26 +232,27 @@ const HeaderDivider = styled(Divider)`
 const UserSection = styled.div`
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 6px 10px 6px 14px;
+    gap: 8px;
+    padding: 4px 8px 4px 10px;
     background: var(--ant-color-fill-quaternary);
     border: 1px solid var(--ant-color-border-secondary);
-    border-radius: 8px;
+    border-radius: 6px;
     cursor: pointer;
-    transition: all 0.2s ease;
-    height: 44px;
+    transition: background-color var(--transition-fast) ease,
+        border-color var(--transition-fast) ease;
+    height: 36px;
 
     @media (max-width: 640px) {
         padding: 6px;
         border-color: transparent;
         background: transparent;
-        height: 40px;
+        height: 36px;
     }
     
     &:hover {
         background: var(--ant-color-fill-tertiary);
         border-color: var(--ant-color-border);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        box-shadow: none;
     }
 `;
 
@@ -278,7 +280,7 @@ const UserName = styled(Text)`
 `;
 
 const UserRole = styled(Text)`
-    font-size: 11px;
+    font-size: 12px;
     opacity: 0.65;
     max-width: 160px;
     white-space: nowrap;
@@ -290,6 +292,14 @@ const StyledAvatar = styled(Avatar)`
     background: var(--ant-color-primary);
     box-shadow: none;
     font-size: 14px;
+`;
+
+const HeaderIconButton = styled(Button)`
+    && {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+    }
 `;
 
 interface AppHeaderProps {
@@ -392,7 +402,7 @@ const AppHeader: React.FC<AppHeaderProps> = () => {
     };
 
     return (
-        <StyledHeader>
+        <StyledHeader data-ui="app-header">
             <HeaderLeft>
                 <MobileMenuButton
                     type="text"
@@ -444,7 +454,7 @@ const AppHeader: React.FC<AppHeaderProps> = () => {
                         styles={{ container: { padding: 0 } }}
                     >
                         <Badge count={unreadCount()} size="small" offset={[-4, 4]}>
-                            <Button
+                            <HeaderIconButton
                                 type="text"
                                 icon={<BellOutlined style={{ fontSize: 18 }} />}
                                 style={{ color: 'var(--ant-color-text-secondary)' }}
@@ -455,7 +465,7 @@ const AppHeader: React.FC<AppHeaderProps> = () => {
 
                 <SettingsGroup>
                     <ThemeSwitcher />
-                    <LanguageSwitcher />
+                    <LanguageSwitcher compact />
                 </SettingsGroup>
 
                 <HeaderDivider orientation="vertical" />

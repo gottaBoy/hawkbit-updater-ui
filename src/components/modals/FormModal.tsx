@@ -64,7 +64,7 @@ export function FormModal<T extends object>({
     cancelText,
     width = 520,
     form: externalForm,
-    destroyOnHidden = true,
+    destroyOnHidden = false,
     disableSubmit = false,
 }: FormModalProps<T>) {
     const { t } = useTranslation(['common']);
@@ -108,6 +108,7 @@ export function FormModal<T extends object>({
     return (
         <Modal
             open={open}
+            forceRender
             title={title}
             onCancel={handleCancel}
             width={width}

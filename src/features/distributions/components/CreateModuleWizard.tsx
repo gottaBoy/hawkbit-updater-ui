@@ -1,24 +1,6 @@
 import React, { useState, useCallback } from 'react';
-import {
-    Modal,
-    Steps,
-    Form,
-    Input,
-    Select,
-    Button,
-    Space,
-    Table,
-    Upload,
-    message,
-    Descriptions,
-    Tag,
-    List,
-    Badge,
-    Tooltip,
-    Card,
-    Empty,
-    Checkbox,
-} from 'antd';
+import { Modal, Steps, Form, Input, Select, Button, Space, Table, Upload, Descriptions, Tag, List, Badge, Tooltip, Card, Empty, Checkbox } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import {
     PlusOutlined,
     DeleteOutlined,
@@ -74,6 +56,7 @@ const CreateModuleWizard: React.FC<CreateModuleWizardProps> = ({
     allowedTypes,
 }) => {
     const { t } = useTranslation('distributions');
+    const message = useMessage();
     const [currentStep, setCurrentStep] = useState(0);
     const [basicInfoForm] = Form.useForm();
     const [metadataForm] = Form.useForm();

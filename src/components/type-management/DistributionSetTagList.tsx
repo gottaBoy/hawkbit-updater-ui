@@ -1,5 +1,6 @@
 import React, { useMemo, useCallback } from 'react';
-import { message, Modal } from 'antd';
+import { Modal } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import type { ColumnsType } from '@/types/rc-table';
 import {
     useGetDistributionSetTagsInfinite,
@@ -29,13 +30,14 @@ interface DistributionSetTagListProps {
 
 const DistributionSetTagList: React.FC<DistributionSetTagListProps> = ({ standalone = true }) => {
     const { t } = useTranslation(['distributions', 'common']);
+    const message = useMessage();
     const { role } = useAuthStore();
     const isAdmin = role === 'Admin';
     const queryClient = useQueryClient();
 
     // List Filter Store Integration
     const {
-        distributionSetTags: persistentState,
+distributionSetTags: persistentState,
         setDistributionSetTags: setPersistentState
     } = useListFilterStore();
 

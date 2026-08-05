@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
-import { Flex, Modal, Typography, message } from 'antd';
+import { Flex, Modal, Typography } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
 import isBetween from 'dayjs/plugin/isBetween';
@@ -42,7 +43,7 @@ type CreateOptions = {
 };
 
 export const useRolloutValidation = ({
-    currentStep,
+currentStep,
     setCurrentStep,
     formData,
     setFormData,
@@ -56,6 +57,7 @@ export const useRolloutValidation = ({
     createMutation,
 }: UseRolloutValidationParams) => {
     const { t } = useTranslation(['rollouts', 'common']);
+    const message = useMessage();
 
     const handleNext = useCallback(async () => {
         if (currentStep === 0) {

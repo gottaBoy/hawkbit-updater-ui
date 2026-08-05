@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Table, Button, Modal, Form, Input, message, Space, Popconfirm, type TableProps } from 'antd';
+import { Table, Button, Modal, Form, Input,  Space, Popconfirm, type TableProps } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
 import type { TFunction } from 'i18next';
 import { TABLE_COLUMN_WIDTH, TABLE_SCROLL_X } from '@/constants/table';
@@ -41,7 +42,7 @@ interface GenericMetadataTabProps<TMetadata extends MetadataBase, TCreateVariabl
 }
 
 export const GenericMetadataTab = <TMetadata extends MetadataBase, TCreateVariables, TUpdateVariables, TDeleteVariables>({
-    entityId,
+entityId,
     isAdmin,
     t,
     useGetMetadata,
@@ -58,6 +59,7 @@ export const GenericMetadataTab = <TMetadata extends MetadataBase, TCreateVariab
 }: GenericMetadataTabProps<TMetadata, TCreateVariables, TUpdateVariables, TDeleteVariables>) => {
     const [isModalVisible, setIsModalVisible] = useState(false);
     const [editingMetadata, setEditingMetadata] = useState<TMetadata | null>(null);
+    const message = useMessage();
     const [form] = Form.useForm();
 
     const openModal = (record?: TMetadata) => {

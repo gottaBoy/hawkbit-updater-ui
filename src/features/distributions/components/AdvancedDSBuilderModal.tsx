@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { Modal, Form, Input, Select, Checkbox, message, Row, Col, Table, Tag, Space, Typography, Divider, Tabs } from 'antd';
+import { Modal, Form, Input, Select, Checkbox,  Row, Col, Table, Tag, Space, Typography, Divider, Tabs } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { useTranslation } from 'react-i18next';
 import { useCreateDistributionSets, useAssignSoftwareModules } from '@/api/generated/distribution-sets/distribution-sets';
 import { useGetDistributionSetTypes } from '@/api/generated/distribution-set-types/distribution-set-types';
@@ -18,7 +19,7 @@ interface AdvancedDSBuilderModalProps {
 }
 
 const AdvancedDSBuilderModal: React.FC<AdvancedDSBuilderModalProps> = ({
-    visible,
+visible,
     onCancel,
     onSuccess,
 }) => {
@@ -41,6 +42,7 @@ const AdvancedDSBuilderModal: React.FC<AdvancedDSBuilderModalProps> = ({
             }
         }
     );
+    const message = useMessage();
 
     const createDsMutation = useCreateDistributionSets();
     const assignModulesMutation = useAssignSoftwareModules();
@@ -139,7 +141,8 @@ const AdvancedDSBuilderModal: React.FC<AdvancedDSBuilderModalProps> = ({
             onCancel={onCancel}
             confirmLoading={createDsMutation.isPending || assignModulesMutation.isPending}
             width={1000}
-            destroyOnHidden
+            forceRender
+            destroyOnHidden={false}
         >
             <Row gutter={24}>
                 {/* Left Column: Basic Info */}

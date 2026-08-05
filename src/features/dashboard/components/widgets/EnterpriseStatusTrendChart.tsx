@@ -57,7 +57,7 @@ interface EnterpriseStatusTrendChartProps {
 
 const ChartContainer = styled.div`
     background: var(--ant-color-bg-container);
-    border-radius: 16px;
+    border-radius: 8px;
     padding: ${SPACING[5]};
     border: 1px solid var(--ant-color-border);
     box-shadow: ${SHADOWS.base};
@@ -90,7 +90,7 @@ const HeaderLeft = styled.div`
 const IconBadge = styled.div`
     width: 48px;
     height: 48px;
-    border-radius: 12px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -153,7 +153,7 @@ const StatsGrid = styled.div`
     gap: ${SPACING[3]};
     padding: ${SPACING[3]};
     background: var(--ant-color-bg-layout);
-    border-radius: 12px;
+    border-radius: 8px;
 `;
 
 const StatItem = styled.div`

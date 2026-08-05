@@ -2,11 +2,22 @@ import { PageLayout, PageHeader, FullHeightSectionCard, SectionCard } from '@/co
 import styled from 'styled-components';
 
 const FilterWrapper = styled(SectionCard)`
-    margin-bottom: 6px;
     flex: none;
     
     .ant-card-body {
         padding: 8px 12px;
+    }
+`;
+
+const ListSurface = styled(FullHeightSectionCard)`
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+
+    .ant-card-body {
+        padding: 0;
+        background: transparent;
     }
 `;
 
@@ -77,11 +88,11 @@ export const StandardListLayout: React.FC<StandardListLayoutProps> = ({
             )}
             {bulkActionBar}
 
-            <FullHeightSectionCard style={{ padding: noCardPadding ? 0 : undefined }}>
+            <ListSurface styles={noCardPadding ? { body: { padding: 0 } } : undefined}>
                 <TableWrapper>
                     {children}
                 </TableWrapper>
-            </FullHeightSectionCard>
+            </ListSurface>
         </>
     );
 

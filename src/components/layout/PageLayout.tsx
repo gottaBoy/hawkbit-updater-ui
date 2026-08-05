@@ -9,7 +9,7 @@ export const PageContainer = styled.div`
     min-height: 0;
     height: 100%;
     overflow-y: auto;
-    padding: var(--ant-margin-lg, 24px);
+    padding: 0;
 `;
 
 
@@ -23,21 +23,21 @@ export const HeaderRow = styled.div`
 `;
 
 export const SectionCard = styled(Card)`
-    border-radius: var(--ant-border-radius-lg, 12px);
+    border-radius: var(--ant-border-radius-lg, 8px);
     width: 100%;
     
     .ant-card-head {
-        padding: var(--ant-padding, 16px) var(--ant-padding-lg, 24px);
+        padding: var(--ant-padding-xs, 8px) var(--ant-padding, 16px);
         min-height: auto;
         border-bottom: 1px solid var(--ant-color-split);
     }
     
     .ant-card-head-title {
-        font-size: var(--ant-font-size-lg, 16px);
+        font-size: var(--ant-font-size, 14px);
         font-weight: 600;
     }
     
     .ant-card-body {
-        padding: var(--ant-padding-lg, 24px);
+        padding: var(--ant-padding, 16px);
     }
 `;

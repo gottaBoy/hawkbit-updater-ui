@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { message, notification } from 'antd';
+import { notification } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import React from 'react';
 import {
     CheckCircleOutlined,
@@ -26,7 +27,8 @@ interface TargetPayload {
 }
 
 export const useWebSocketNotifications = () => {
-    useEffect(() => {
+        const message = useMessage();
+useEffect(() => {
         const handleWebSocketMessage = (event: Event) => {
             const customEvent = event as CustomEvent<WebSocketMessage>;
             const wsMessage = customEvent.detail;

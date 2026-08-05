@@ -1,21 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import {
-    Form,
-    Select,
-    Radio,
-    Space,
-    Progress,
-    Alert,
-    Steps,
-    Result,
-    Typography,
-    Divider,
-    Button,
-    List,
-    Tag,
-    Flex,
-    message,
-} from 'antd';
+import { Form, Select, Radio, Space, Progress, Alert, Steps, Result, Typography, Divider, Button, List, Tag, Flex } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import {
     TagsOutlined,
     SwapOutlined,
@@ -79,6 +64,7 @@ const BulkEditMetadataModal: React.FC<BulkEditMetadataModalProps> = ({
     onSuccess,
 }) => {
     const { t } = useTranslation(['targets', 'common']);
+    const message = useMessage();
     const [form] = Form.useForm();
     const [currentStep, setCurrentStep] = useState(0);
     const [mode, setMode] = useState<BulkEditMode>('merge');
@@ -190,7 +176,7 @@ const BulkEditMetadataModal: React.FC<BulkEditMetadataModalProps> = ({
                             <Text type="secondary" style={{ marginLeft: 8 }}>
                                 ({targetIds.length} {t('bulkEdit.targets')})
                             </Text>
-                            <div style={{ maxHeight: 150, overflow: 'auto', marginTop: 12, border: '1px solid #f0f0f0', padding: 8, borderRadius: 8 }}>
+                            <div style={{ maxHeight: 150, overflow: 'auto', marginTop: 12, border: '1px solid var(--ant-color-border-secondary)', padding: 8, borderRadius: 'var(--ant-border-radius)' }}>
                                 {targetIds.slice(0, 10).map(id => (
                                     <TargetPreviewItem key={id}>{id}</TargetPreviewItem>
                                 ))}
@@ -300,7 +286,7 @@ const BulkEditMetadataModal: React.FC<BulkEditMetadataModalProps> = ({
                         {selectedTags.length > 0 && (
                             <div>
                                 <Text strong>{t('bulkEdit.preview')}</Text>
-                                <div style={{ marginTop: 8, padding: 16, background: '#f9f9f9', borderRadius: 8 }}>
+                                <div style={{ marginTop: 8, padding: 16, background: 'var(--ant-color-fill-quaternary)', borderRadius: 'var(--ant-border-radius)' }}>
                                     <Text type="secondary">{t('bulkEdit.previewDesc', { count: targetIds.length })}</Text>
                                     <Divider style={{ margin: '12px 0' }} />
                                     <Space wrap>
@@ -327,9 +313,9 @@ const BulkEditMetadataModal: React.FC<BulkEditMetadataModalProps> = ({
                                 <Progress
                                     percent={progress}
                                     status="active"
-                                    strokeColor={{
-                                        '0%': '#667eea',
-                                        '100%': '#764ba2',
+                                   strokeColor={{
+                                        '0%': 'var(--ant-color-primary)',
+                                        '100%': 'var(--ant-color-primary-active)',
                                     }}
                                 />
                                 <Text type="secondary" style={{ textAlign: 'center', display: 'block' }}>

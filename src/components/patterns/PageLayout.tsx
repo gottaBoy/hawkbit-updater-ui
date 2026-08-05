@@ -60,8 +60,8 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
 }) => {
   return (
     <StyledLayout
-      $padding={padding ?? `8px 12px 12px`}
-      $gap={gap ?? `8px`}
+      $padding={padding ?? '0'}
+      $gap={gap ?? '12px'}
       $fullWidth={fullWidth}
       $fullHeight={fullHeight}
     >
@@ -78,14 +78,14 @@ export const SectionCard = styled(Card)`
     border-radius: 8px;
     width: 100%;
     border: 1px solid var(--border-color);
-    box-shadow: var(--shadow-sm);
+    box-shadow: none;
     background: var(--bg-container);
     position: relative;
     overflow: hidden;
 
     .ant-card-head {
         padding: 8px 16px;
-        min-height: 48px;
+        min-height: 44px;
         border-bottom: 1px solid var(--border-color);
     }
     
@@ -96,7 +96,7 @@ export const SectionCard = styled(Card)`
     }
     
     .ant-card-body {
-        padding: 12px 16px;
+        padding: 16px;
     }
 `;
 

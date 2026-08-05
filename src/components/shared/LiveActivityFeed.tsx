@@ -29,7 +29,7 @@ const slideIn = keyframes`
 
 const Container = styled.div`
     background: var(--ant-color-bg-container);
-    border-radius: 12px;
+    border-radius: 8px;
     border: 1px solid var(--ant-color-border);
     padding: 16px;
     max-height: 400px;
@@ -73,18 +73,18 @@ const FeedItem = styled.div<{ $type: 'success' | 'info' | 'error' | 'warning' }>
     border-radius: 8px;
     background: ${props => {
         switch (props.$type) {
-            case 'success': return 'rgba(16, 185, 129, 0.05)';
-            case 'error': return 'rgba(220, 38, 38, 0.05)';
-            case 'warning': return 'rgba(245, 158, 11, 0.05)';
-            default: return 'rgba(59, 130, 246, 0.05)';
+            case 'success': return 'rgba(var(--color-success-rgb), 0.05)';
+            case 'error': return 'rgba(var(--color-error-rgb), 0.05)';
+            case 'warning': return 'rgba(var(--color-warning-rgb), 0.05)';
+            default: return 'rgba(var(--color-info-rgb), 0.05)';
         }
     }};
     border: 1px solid ${props => {
         switch (props.$type) {
-            case 'success': return 'rgba(16, 185, 129, 0.2)';
-            case 'error': return 'rgba(220, 38, 38, 0.2)';
-            case 'warning': return 'rgba(245, 158, 11, 0.2)';
-            default: return 'rgba(59, 130, 246, 0.2)';
+            case 'success': return 'rgba(var(--color-success-rgb), 0.2)';
+            case 'error': return 'rgba(var(--color-error-rgb), 0.2)';
+            case 'warning': return 'rgba(var(--color-warning-rgb), 0.2)';
+            default: return 'rgba(var(--color-info-rgb), 0.2)';
         }
     }};
     ${css`
@@ -107,10 +107,10 @@ const IconWrapper = styled.div<{ $type: 'success' | 'info' | 'error' | 'warning'
     flex-shrink: 0;
     background: ${props => {
         switch (props.$type) {
-            case 'success': return 'rgba(16, 185, 129, 0.1)';
-            case 'error': return 'rgba(220, 38, 38, 0.1)';
-            case 'warning': return 'rgba(245, 158, 11, 0.1)';
-            default: return 'rgba(59, 130, 246, 0.1)';
+            case 'success': return 'rgba(var(--color-success-rgb), 0.1)';
+            case 'error': return 'rgba(var(--color-error-rgb), 0.1)';
+            case 'warning': return 'rgba(var(--color-warning-rgb), 0.1)';
+            default: return 'rgba(var(--color-info-rgb), 0.1)';
         }
     }};
     color: ${props => {
@@ -138,7 +138,7 @@ const Message = styled(Typography.Text)`
 `;
 
 const Timestamp = styled(Typography.Text)`
-    font-size: 11px;
+    font-size: 12px;
     color: var(--ant-color-text-tertiary);
     font-family: 'SF Mono', Consolas, monospace;
 `;

@@ -4,7 +4,7 @@ import type { ModalProps } from 'antd';
 import styled from 'styled-components';
 
 const StyledModal = styled(Modal)`
-    .ant-modal-content {
+    .ant-modal-container {
         border-radius: var(--ant-border-radius-lg, 8px);
         background: var(--ant-color-bg-elevated);
         backdrop-filter: none;
@@ -27,8 +27,20 @@ const StyledModal = styled(Modal)`
     }
 `;
 
-export const StandardModal: React.FC<ModalProps> = (props) => {
-    return <StyledModal {...props} />;
+export const StandardModal: React.FC<ModalProps> = ({
+    forceRender,
+    destroyOnHidden: _destroyOnHidden,
+    ...props
+}) => {
+    // forceRender + destroyOnHidden=false keeps Form elements mounted,
+    // preventing "useForm instance not connected" warnings.
+    return (
+        <StyledModal
+            forceRender={forceRender ?? true}
+            destroyOnHidden={false}
+            {...props}
+        />
+    );
 };
 
 export default StandardModal;

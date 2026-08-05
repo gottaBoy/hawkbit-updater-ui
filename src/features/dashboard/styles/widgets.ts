@@ -11,7 +11,7 @@ export const WidgetCard = styled.div<{ $variant?: 'default' | 'highlight' | 'gla
   border-radius: 8px;
   padding: 16px;
   border: 1px solid var(--ant-color-border);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-sm);
   ${smoothTransition()}
 
   @media (prefers-reduced-motion: no-preference) {
@@ -32,14 +32,8 @@ export const WidgetCard = styled.div<{ $variant?: 'default' | 'highlight' | 'gla
         `;
       case 'glass':
         return css`
-          background: var(--ant-color-bg-container);
+          background: var(--ant-color-bg-elevated);
           border-color: var(--ant-color-border);
-
-          [data-theme='dark'] &,
-          .dark-mode & {
-            background: var(--ant-color-bg-elevated);
-            border-color: var(--ant-color-border);
-          }
         `;
       default:
         return '';
@@ -48,19 +42,7 @@ export const WidgetCard = styled.div<{ $variant?: 'default' | 'highlight' | 'gla
 
   &:hover {
     border-color: var(--ant-color-primary-border-hover);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-  }
-
-  [data-theme='dark'] &,
-  .dark-mode & {
-    background: var(--ant-color-bg-elevated);
-    border-color: var(--ant-color-border-secondary);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-
-    &:hover {
-      border-color: var(--ant-color-primary-border);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-    }
+    box-shadow: var(--shadow-md);
   }
 `;
 

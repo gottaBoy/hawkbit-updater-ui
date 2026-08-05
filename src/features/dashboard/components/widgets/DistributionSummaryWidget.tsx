@@ -163,7 +163,7 @@ export const DistributionSummaryWidget: React.FC<DistributionSummaryWidgetProps>
                                         <Text strong style={{ fontSize: 'var(--ant-font-size-sm)' }} ellipsis>{set.name}</Text>
                                         <Flex justify="space-between" align="center">
                                             <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>v{set.version}</Text>
-                                            <Tag color={set.complete ? 'success' : 'warning'} style={{ fontSize: 9, margin: 0, height: 16, lineHeight: '14px' }}>
+                                            <Tag color={set.complete ? 'success' : 'warning'} style={{ fontSize: 'var(--ant-font-size-sm)', margin: 0, height: 20, lineHeight: '18px' }}>
                                                 {set.complete ? t('distributions:status.complete') : t('distributions:status.incomplete')}
                                             </Tag>
                                         </Flex>

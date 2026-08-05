@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Tag, Button, message, Space, Modal, Table, Spin } from 'antd';
+import { Tag, Button,  Space, Modal, Table, Spin } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { PlusOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import {
@@ -17,10 +18,11 @@ interface SetTagsTabProps {
 }
 
 const SetTagsTab: React.FC<SetTagsTabProps> = ({
-    distributionSetId,
+distributionSetId,
     isAdmin,
 }) => {
     const { t } = useTranslation(['distributions', 'common']);
+    const message = useMessage();
     const token = useAuthStore((state) => state.token);
     const [isModalVisible, setIsModalVisible] = useState(false);
     const [selectedTagId, setSelectedTagId] = useState<number | null>(null);

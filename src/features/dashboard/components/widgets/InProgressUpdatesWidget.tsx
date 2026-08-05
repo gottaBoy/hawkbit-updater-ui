@@ -2,7 +2,8 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Flex, Typography, Skeleton, Tag, Button, Tooltip, Empty, message, Space, theme } from 'antd';
+import { Flex, Typography, Skeleton, Tag, Button, Tooltip, Empty,  Space, theme } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import type { GlobalToken } from 'antd';
 import {
     SyncOutlined,
@@ -84,7 +85,7 @@ const RolloutInfo = styled.div<{ $token: GlobalToken }>`
     padding: 4px 8px;
     background: ${props => props.$token.colorFillQuaternary};
     border-radius: ${props => props.$token.borderRadiusSM}px;
-    font-size: 11px;
+    font-size: 12px;
     color: ${props => props.$token.colorTextSecondary};
     font-family: var(--font-mono);
 `;
@@ -136,7 +137,7 @@ interface InProgressActionItemProps {
 }
 
 const InProgressActionItem: React.FC<InProgressActionItemProps> = ({
-    item,
+item,
     currentTime,
     onRetry,
     handleItemClick,
@@ -144,6 +145,7 @@ const InProgressActionItem: React.FC<InProgressActionItemProps> = ({
 }) => {
     const { t } = useTranslation(['dashboard', 'common', 'actions']);
     const { language } = useLanguageStore();
+    const message = useMessage();
     const queryClient = useQueryClient();
     const { token } = useToken();
     const [isHovered, setIsHovered] = useState(false);

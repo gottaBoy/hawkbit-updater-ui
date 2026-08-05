@@ -1,6 +1,6 @@
 {
     "title": "Operations Dashboard",
-    "subtitle": "Real-time deployment monitoring and fleet management",
+    "subtitle": "Real-time OTA monitoring and vehicle management",
     "refresh": "Refresh",
     "pageTitle": "Dashboard Overview",
     "lastUpdated": "Updated",
@@ -443,13 +443,13 @@
         "avgSuccessRateTooltip": "Average success rate across all actions in the selected time range"
     },
     "hygiene": {
-        "title": "Fleet Hygiene",
+        "title": "Vehicle Health",
         "subtitle": "Target distribution health",
         "orphan": "Orphan Targets",
         "orphanTip": "Targets not assigned to any distribution set",
         "neverConnected": "Never Connected",
         "criticalOffline": "Offline during updates",
-        "fleetCoverage": "Fleet Coverage: {{percentage}}%"
+        "vehicleCoverage": "Vehicle Coverage: {{percentage}}%"
     },
     "enterFullscreen": "Enter fullscreen",
     "exitFullscreen": "Exit fullscreen",

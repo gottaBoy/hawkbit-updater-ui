@@ -45,7 +45,7 @@ const LiveIndicator = styled.div`
     display: flex;
     align-items: center;
     gap: 4px;
-    font-size: 10px;
+    font-size: 12px;
     color: var(--ant-color-success);
     font-weight: 600;
     text-transform: uppercase;

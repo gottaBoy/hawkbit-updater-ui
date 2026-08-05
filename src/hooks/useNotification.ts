@@ -1,4 +1,4 @@
-import { message } from 'antd';
+import { App } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { useCallback } from 'react';
 import { getErrorMessage, isHawkBitError, isAxiosError } from '@/utils/typeGuards';
@@ -8,6 +8,7 @@ import { getErrorMessage, isHawkBitError, isAxiosError } from '@/utils/typeGuard
  */
 export const useNotification = () => {
   const { t, i18n } = useTranslation();
+  const { message } = App.useApp();
 
   /**
    * Display success message

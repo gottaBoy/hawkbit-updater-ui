@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Descriptions, Tag, Typography, Skeleton, Empty, Card, Row, Col, Statistic, Select, Space, message, Button } from 'antd';
+import { Descriptions, Tag, Typography, Skeleton, Empty, Card, Row, Col, Statistic, Select, Space,  Button } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import {
     CheckCircleOutlined,
     CloseCircleOutlined,
@@ -27,7 +28,7 @@ const StatsRow = styled(Row)`
 const StyledCard = styled(Card)`
     height: 100%;
     .ant-statistic-title {
-        font-size: 13px;
+font-size: 13px;
     }
 `;
 
@@ -56,6 +57,7 @@ const OverviewTab: React.FC<OverviewTabProps> = ({
     autoConfirmActionLoading = false,
 }) => {
     const { t } = useTranslation('targets');
+    const message = useMessage();
     const queryClient = useQueryClient();
     const { role } = useAuthStore();
     const isAdmin = role === 'Admin';

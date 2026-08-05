@@ -129,7 +129,7 @@ export const SavedFilterDropdown: React.FC<SavedFilterDropdownProps> = ({
     return (
         <Dropdown
             trigger={['click']}
-            dropdownRender={() => dropdownContent}
+            popupRender={() => dropdownContent}
             placement="bottomLeft"
         >
             <Button

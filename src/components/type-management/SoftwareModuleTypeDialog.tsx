@@ -1,5 +1,6 @@
 import React from 'react';
-import { Form, Input, message, InputNumber } from 'antd';
+import { Form, Input,  InputNumber } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { PresetColorPicker } from '@/components/common/PresetColorPicker';
 import { useTranslation } from 'react-i18next';
 import {
@@ -12,7 +13,7 @@ import { StandardModal } from '@/components/patterns';
 
 const FullWidthInputNumber = styled(InputNumber)`
     && {
-        width: 100%;
+width: 100%;
     }
 `;
 
@@ -30,6 +31,7 @@ const SoftwareModuleTypeDialog: React.FC<SoftwareModuleTypeDialogProps> = ({
     onSuccess,
 }) => {
     const { t } = useTranslation(['distributions', 'common']);
+    const message = useMessage();
     const [form] = Form.useForm();
     const isEditing = !!editingType;
 

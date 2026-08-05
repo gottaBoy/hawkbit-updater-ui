@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { Button, Modal, Typography, List, Tag, Progress, message, Space, Alert, Result, Tooltip, Badge } from 'antd';
+import { Button, Modal, Typography, List, Tag, Progress,  Space, Alert, Result, Tooltip, Badge } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { ExclamationCircleOutlined, PauseCircleOutlined, WarningOutlined, CheckCircleOutlined, LoadingOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import styled from 'styled-components';
@@ -23,7 +24,7 @@ const EmergencyButton = styled(Button)`
     transition: all 0.1s;
     
     &:hover:not(:disabled) {
-        background: var(--ant-color-error);
+background: var(--ant-color-error);
         transform: translateY(2px);
         box-shadow: 0 2px 0 #991b1b;
     }
@@ -90,6 +91,7 @@ export const EmergencyStopButton: React.FC<EmergencyStopButtonProps> = ({
     size = 'middle',
 }) => {
     const { t } = useTranslation('rollouts');
+    const message = useMessage();
     const { role } = useAuthStore();
     const isAdmin = role === 'Admin';
 

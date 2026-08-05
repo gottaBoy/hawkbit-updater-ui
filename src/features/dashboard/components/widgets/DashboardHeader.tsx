@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useMemo } from 'react';
-import styled, { keyframes, css } from 'styled-components';
+import styled, { css } from 'styled-components';
 import { Typography, Button, Flex, Dropdown, Badge, Tooltip } from 'antd';
 import { 
     ReloadOutlined, 
@@ -11,36 +11,14 @@ import {
     BellOutlined,
 } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
-import { PageHeader } from '@/components/patterns';
 import { WebSocketIndicator } from '@/components/shared/WebSocketIndicator';
 import { DASHBOARD_COLORS, TYPOGRAPHY, SPACING, SHADOWS, TRANSITIONS, MEDIA_QUERIES } from '@/theme/dashboard-design-system';
 
 const { Title, Text } = Typography;
 
-const pulseAnimation = keyframes`
-    0% {
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
-    }
-    70% {
-        box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
-    }
-    100% {
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
-    }
-`;
-
-const shimmerAnimation = keyframes`
-    0% {
-        background-position: -1000px 0;
-    }
-    100% {
-        background-position: 1000px 0;
-    }
-`;
-
 const EnterpriseHeader = styled.div`
     position: relative;
-    padding: ${SPACING[4]} ${SPACING[6]};
+    padding: ${SPACING[3]} ${SPACING[4]};
     border-radius: 8px;
     background: var(--ant-color-bg-container);
     border: 1px solid var(--ant-color-border);
@@ -59,13 +37,6 @@ const EnterpriseHeader = styled.div`
         border-radius: 8px 8px 0 0;
     }
 
-    [data-theme='dark'] &,
-    .dark-mode & {
-        background: var(--ant-color-bg-container);
-        border-color: var(--ant-color-border);
-        box-shadow: ${SHADOWS.lg};
-    }
-
     ${MEDIA_QUERIES.maxMd} {
         padding: ${SPACING[3]} ${SPACING[4]};
         border-radius: 8px;
@@ -74,10 +45,10 @@ const EnterpriseHeader = styled.div`
 
 const HeaderTopRow = styled(Flex)`
     width: 100%;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    gap: ${SPACING[6]};
-    margin-bottom: ${SPACING[4]};
+    gap: ${SPACING[4]};
+    margin-bottom: ${SPACING[3]};
 
     ${MEDIA_QUERIES.maxMd} {
         flex-direction: column;
@@ -86,14 +57,17 @@ const HeaderTopRow = styled(Flex)`
 `;
 
 const TitleSection = styled.div`
+    display: flex;
+    align-items: center;
+    gap: ${SPACING[3]};
     flex: 1;
     min-width: 0;
 `;
 
 const EnterpriseTitle = styled(Title)`
     && {
-        margin: 0 0 ${SPACING[1]} 0;
-        font-size: ${TYPOGRAPHY.components.h1.fontSize};
+        margin: 0;
+        font-size: 20px;
         font-weight: ${TYPOGRAPHY.components.h1.fontWeight};
         line-height: ${TYPOGRAPHY.components.h1.lineHeight};
         letter-spacing: ${TYPOGRAPHY.components.h1.letterSpacing};
@@ -109,15 +83,35 @@ const EnterpriseTitle = styled(Title)`
 `;
 
 const Subtitle = styled(Text)`
+    position: relative;
     display: block;
+    min-width: 0;
+    padding-left: ${SPACING[3]};
     font-size: ${TYPOGRAPHY.fontSize.sm};
     color: var(--ant-color-text-secondary);
-    margin-top: ${SPACING[1]};
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        width: 1px;
+        height: 16px;
+        background: var(--ant-color-border);
+        transform: translateY(-50%);
+    }
+
+    ${MEDIA_QUERIES.maxMd} {
+        display: none;
+    }
 `;
 
 const ActionsBar = styled(Flex)`
     align-items: center;
-    gap: ${SPACING[3]};
+    gap: ${SPACING[2]};
     flex-shrink: 0;
 
     ${MEDIA_QUERIES.maxMd} {
@@ -126,51 +120,12 @@ const ActionsBar = styled(Flex)`
     }
 `;
 
-const LiveBadge = styled.div<{ $active: boolean }>`
-    display: inline-flex;
-    align-items: center;
-    gap: ${SPACING[2]};
-    padding: ${SPACING[2]} ${SPACING[3]};
-    border-radius: 999px;
-    background: ${props => props.$active
-        ? 'rgba(16, 185, 129, 0.1)'
-        : 'rgba(107, 114, 128, 0.1)'
-    };
-    border: 1px solid ${props => props.$active
-        ? 'rgba(16, 185, 129, 0.3)'
-        : 'rgba(107, 114, 128, 0.2)'
-    };
-    font-size: ${TYPOGRAPHY.fontSize.xs};
-    font-weight: ${TYPOGRAPHY.fontWeight.semibold};
-    text-transform: uppercase;
-    letter-spacing: ${TYPOGRAPHY.letterSpacing.wide};
-    color: ${props => props.$active
-        ? DASHBOARD_COLORS.status.success
-        : DASHBOARD_COLORS.status.neutral
-    };
-    transition: ${TRANSITIONS.default};
-
-    ${props => props.$active && css`
-        animation: ${pulseAnimation} 2s ease-in-out infinite;
-    `}
-`;
-
-const PulseDot = styled.div<{ $active: boolean }>`
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: ${props => props.$active
-        ? DASHBOARD_COLORS.status.success
-        : DASHBOARD_COLORS.status.neutral
-    };
-`;
-
 const QuickStatsGrid = styled.div`
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: ${SPACING[3]};
+    gap: ${SPACING[2]};
     width: 100%;
-    margin-top: ${SPACING[3]};
+    margin-top: 0;
 
     ${MEDIA_QUERIES.maxMd} {
         display: none;
@@ -179,15 +134,16 @@ const QuickStatsGrid = styled.div`
 
 const StatCard = styled.button<{ $tone?: 'neutral' | 'good' | 'warn' | 'info' | 'error' }>`
     all: unset;
+    box-sizing: border-box;
     position: relative;
-    padding: ${SPACING[3]} ${SPACING[4]};
+    padding: ${SPACING[2]} ${SPACING[3]};
     border-radius: 8px;
     background: var(--ant-color-bg-container);
     border: 1px solid var(--ant-color-border);
     cursor: pointer;
     transition: ${TRANSITIONS.default};
     overflow: hidden;
-    min-height: 68px;
+    min-height: 64px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -293,24 +249,11 @@ const MobileStatsButton = styled(Button)`
 
 const MetaInfo = styled(Flex)`
     align-items: center;
-    gap: ${SPACING[3]};
-    padding: ${SPACING[2]} ${SPACING[4]};
-    border-radius: 8px;
+    gap: ${SPACING[2]};
+    padding: ${SPACING[1]} ${SPACING[2]};
+    border-radius: 6px;
     background: var(--ant-color-bg-container);
     border: 1px solid var(--ant-color-border);
-
-    [data-theme='dark'] &,
-    .dark-mode & {
-        background: rgba(31, 41, 55, 0.5);
-        border-color: rgba(75, 85, 99, 0.3);
-    }
-`;
-
-const UpdateTimestamp = styled(Text)`
-    font-size: ${TYPOGRAPHY.fontSize.xs};
-    font-family: ${TYPOGRAPHY.fontFamily.mono};
-    color: var(--ant-color-text-secondary);
-    white-space: nowrap;
 `;
 
 const ActionButton = styled(Button)`
@@ -349,8 +292,6 @@ interface DashboardHeaderProps {
 }
 
 export const DashboardHeader = React.memo<DashboardHeaderProps>(({
-    lastUpdated = '',
-    isActivePolling = false,
     isLoading = false,
     onRefresh,
     stats = [],
@@ -387,7 +328,7 @@ export const DashboardHeader = React.memo<DashboardHeaderProps>(({
     }, []);
 
     return (
-        <EnterpriseHeader role="banner" aria-label={t('accessibility.header')}>
+        <EnterpriseHeader role="banner" aria-label={t('accessibility.header')} data-ui="dashboard-header">
             <HeaderTopRow>
                 <TitleSection>
                     <EnterpriseTitle level={2}>
@@ -412,7 +353,7 @@ export const DashboardHeader = React.memo<DashboardHeaderProps>(({
                         >
                             <Flex align="center" gap={4}>
                                 <span>{t('quick.stats')}</span>
-                                <DownOutlined style={{ fontSize: '10px' }} />
+                                <DownOutlined style={{ fontSize: '12px' }} />
                             </Flex>
                         </Dropdown>
                     </MobileStatsButton>

@@ -123,7 +123,7 @@ const StatItem = styled.div`
     display: flex;
     align-items: center;
     gap: 4px;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--ant-color-text-secondary);
 `;
 

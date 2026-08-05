@@ -37,7 +37,6 @@ import { Navigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
 import {
-    GradientTitle,
     ConfigGroupsContainer,
     ConfigGroupCard,
     GroupIconBadge,
@@ -52,7 +51,6 @@ import {
     ArrayTag,
     EmptyValue,
     NoItemsMessage,
-    GROUP_THEMES,
     StatusIndicator,
 } from './ConfigurationStyles';
 import { PageHeader, PageLayout } from '@/components/patterns';
@@ -190,8 +188,6 @@ const Configuration: React.FC = () => {
     const renderValue = (item: ConfigItem): React.ReactNode => {
         const value = item.key in editedValues ? editedValues[item.key] : initialConfigValues[item.key];
         const hasError = validationErrors[item.key];
-        const themeColor = GROUP_THEMES.polling.color;
-
         const isActionStatusField = item.key === 'action.cleanup.actionStatus';
         const isExpiryField = item.key === 'action.cleanup.actionExpiry';
         const isSecurityTokenField = item.key === 'authentication.gatewaytoken.key';
@@ -222,7 +218,7 @@ const Configuration: React.FC = () => {
                             onChange={(val) => handleValueChange(item.key, (val || 0) * 1000 * 60 * 60 * 24, item.type)}
                             style={{ width: 100 }}
                         />
-                        <span style={{ color: '#666', fontSize: 'var(--ant-font-size)' }}>{t('units.days', 'days')}</span>
+                        <span style={{ color: 'var(--ant-color-text-secondary)', fontSize: 'var(--ant-font-size)' }}>{t('units.days', 'days')}</span>
                     </Space>
                 );
             }
@@ -284,11 +280,11 @@ const Configuration: React.FC = () => {
 
         if (isExpiryField && typeof value === 'number') {
             const days = Math.floor(value / (1000 * 60 * 60 * 24));
-            return <ValueDisplay style={{ borderColor: `${themeColor}30`, background: `${themeColor}10` }}>{days} {t('units.days', 'days')}</ValueDisplay>;
+            return <ValueDisplay style={{ borderColor: 'var(--ant-color-primary-border)', background: 'var(--ant-color-primary-bg)' }}>{days} {t('units.days', 'days')}</ValueDisplay>;
         }
 
         if (isSecurityTokenField && value) {
-            return <ValueDisplay style={{ borderColor: `${themeColor}30`, background: `${themeColor}10` }}>{'•'.repeat(12)}</ValueDisplay>;
+            return <ValueDisplay style={{ borderColor: 'var(--ant-color-primary-border)', background: 'var(--ant-color-primary-bg)' }}>{'•'.repeat(12)}</ValueDisplay>;
         }
 
         if (typeof value === 'boolean') {
@@ -307,7 +303,7 @@ const Configuration: React.FC = () => {
             );
         }
 
-        return <ValueDisplay style={{ borderColor: `${themeColor}30`, background: `${themeColor}10` }}>{String(value)}</ValueDisplay>;
+        return <ValueDisplay>{String(value)}</ValueDisplay>;
     };
 
     const renderConfigItem = (item: ConfigItem, index: number) => {
@@ -343,7 +339,7 @@ const Configuration: React.FC = () => {
                             </Text>
                         </Flex>
                         <Tooltip title={t(group.descKey)}>
-                            <InfoCircleOutlined style={{ color: '#94a3b8', fontSize: 'var(--ant-font-size)' }} />
+                            <InfoCircleOutlined style={{ color: 'var(--ant-color-text-tertiary)', fontSize: 'var(--ant-font-size)' }} />
                         </Tooltip>
                     </Flex>
                 }
@@ -357,16 +353,25 @@ const Configuration: React.FC = () => {
         <PageLayout>
             {contextHolder}
 
-            <Breadcrumb>
-                <Breadcrumb.Item><Link to="/"><HomeOutlined /> {t('common:nav.home')}</Link></Breadcrumb.Item>
-                <Breadcrumb.Item><SettingOutlined /> {t('common:nav.system')}</Breadcrumb.Item>
-                <Breadcrumb.Item>{t('pageTitle')}</Breadcrumb.Item>
-            </Breadcrumb>
+            <Breadcrumb
+                items={[
+                    {
+                        title: <Link to="/"><HomeOutlined /> {t('common:nav.home')}</Link>,
+                    },
+                    {
+                        title: <><SettingOutlined /> {t('common:nav.system')}</>,
+                    },
+                    {
+                        title: t('pageTitle'),
+                    },
+                ]}
+            />
 
             <PageHeader
-                title={<GradientTitle level={2}>{t('pageTitle')}</GradientTitle>}
+                title={t('pageTitle')}
                 subtitle={t('subtitle', 'Manage your tenant configuration')}
                 subtitleExtra={<StatusIndicator $isEdit={isEditMode}>{isEditMode ? t('editMode') : t('readOnly')}</StatusIndicator>}
+                compact
                 actions={
                     <Space>
                         {isEditMode ? (

@@ -74,9 +74,9 @@
         "addSet": "Add Distribution Set",
         "addModule": "Add Software Module",
         "refresh": "Refresh",
-        "search": "Search",
-        "searchPlaceholder": "Search by {{field}}",
-        "searchFields": {
+       "search": "Search",
+        "searchPlaceholder": "Search by name...",
+       "searchFields": {
             "name": "Name",
             "version": "Version",
             "description": "Description"

@@ -27,7 +27,7 @@ import { TABLE_COLUMN_WIDTH } from '@/constants/table';
 
 const { Text } = Typography;
 
-import { COLUMN_CONFIG, ALLOWED_SORT_FIELDS, type ColumnConfig } from '../types/columnConfig';
+import { COLUMN_CONFIG } from '../types/columnConfig';
 
 // Helper functions
 const getUpdateStatusTag = (updateStatus: string | undefined, t: (key: string) => string) => {
@@ -260,7 +260,7 @@ export const getTargetColumns = ({
             ),
         },
         {
-            title: '',
+            title: t('table.actions'),
             key: 'actions',
             width: TABLE_COLUMN_WIDTH.actions,
             fixed: 'right',

@@ -66,8 +66,8 @@ const ScrollContent = styled.div`
     overflow: auto;
     display: flex;
     flex-direction: column;
-    gap: var(--ant-margin, 16px);
-    padding: 0 2px var(--ant-padding, 16px) 0;
+    gap: var(--ant-margin-sm, 12px);
+    padding: 0 2px var(--ant-padding-sm, 12px) 0;
 `;
 
 const MetricGrid = styled.div`
@@ -81,19 +81,19 @@ const MetricGrid = styled.div`
 `;
 
 const MetricCard = styled(Card)<{ $tone: Tone; $interactive?: boolean; $emphasized?: boolean }>`
-    border-radius: var(--ant-border-radius, 8px);
+    border-radius: var(--ant-border-radius-lg, 8px);
     border-color: ${props => props.$emphasized ? 'var(--ant-color-error-border)' : 'var(--ant-color-border-secondary)'};
     background: var(--ant-color-bg-container);
-    box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    box-shadow: none;
+    transition: border-color var(--transition-normal) ease,
+        background-color var(--transition-normal) ease;
 
     ${props => props.$interactive && css`
         cursor: pointer;
 
         &:hover {
             border-color: var(--ant-color-primary-border-hover);
-            box-shadow: 0 4px 12px rgb(15 23 42 / 8%);
-            transform: translateY(-1px);
+            background: var(--ant-color-fill-quaternary);
         }
 
         &:focus-visible {
@@ -256,34 +256,34 @@ const ChartCard = styled(Card)`
     }
 
     .ant-card-body {
-        height: 180px;
+        height: 160px;
         padding: 10px 14px;
         display: grid;
-        grid-template-columns: minmax(112px, 1fr) minmax(104px, 0.8fr);
+        grid-template-columns: minmax(128px, 1fr) minmax(104px, 0.8fr);
         gap: 10px;
         align-items: center;
 
         @media (max-width: 1000px) {
-            height: 196px;
+            height: auto;
             grid-template-columns: 1fr;
-            grid-template-rows: 96px auto;
+            grid-template-rows: 128px auto;
             gap: 8px;
         }
 
         @media (max-width: 640px) {
             height: auto;
             grid-template-columns: 1fr;
-            grid-template-rows: 104px auto;
+            grid-template-rows: 128px auto;
         }
     }
 `;
 
 const ChartViewport = styled.div`
     width: 100%;
-    height: 112px;
+    height: 128px;
 
     @media (max-width: 1000px) {
-        height: 96px;
+        height: 128px;
     }
 `;
 
@@ -479,7 +479,7 @@ const TargetsOverview: React.FC<TargetsOverviewProps> = ({ standalone = true }) 
             <>
                 <ChartViewport>
                     <ResponsiveContainer width="100%" height="100%">
-                        <PieChart>
+                        <PieChart margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
                             <Pie data={data} innerRadius={36} outerRadius={56} paddingAngle={2} dataKey="value" strokeWidth={0}>
                                 {data.map(item => <Cell key={item.name} fill={item.color} />)}
                             </Pie>
@@ -665,8 +665,8 @@ const TargetsOverview: React.FC<TargetsOverviewProps> = ({ standalone = true }) 
             <Section>
                 <SectionHeading align="flex-start" justify="space-between" gap={16} wrap>
                     <div>
-                        <SectionTitle>{t('targets:overview.fleetAnalysis')}</SectionTitle>
-                        <Text type="secondary">{t('targets:overview.fleetAnalysisDescription')}</Text>
+                        <SectionTitle>{t('targets:overview.vehicleAnalysis')}</SectionTitle>
+                        <Text type="secondary">{t('targets:overview.vehicleAnalysisDescription')}</Text>
                     </div>
                     <Text type="secondary">{t('targets:overview.percentOnline', { percent: onlinePercent })}</Text>
                 </SectionHeading>

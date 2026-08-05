@@ -13,7 +13,7 @@ const ConditionContainer = styled.div`
     background: var(--ant-color-bg-container, #fff);
     border: 1px solid var(--ant-color-border, #d9d9d9);
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-sm);
 `;
 
 const StyledSelect = styled(Select)`

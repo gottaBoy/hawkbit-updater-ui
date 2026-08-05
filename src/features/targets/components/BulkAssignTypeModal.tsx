@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Select, message, Typography, Space, Button, Divider, Form, Input } from 'antd';
+import { Select,  Typography, Space, Button, Divider, Form, Input } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { PlusOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
@@ -12,7 +13,7 @@ import { useNotification } from '@/hooks/useNotification';
 
 const FullWidthStack = styled(Space)`
     && {
-        width: 100%;
+width: 100%;
     }
 `;
 
@@ -57,6 +58,7 @@ const BulkAssignTypeModal: React.FC<BulkAssignTypeModalProps> = ({
     onSuccess,
 }) => {
     const { t } = useTranslation(['targets', 'common']);
+    const message = useMessage();
     const queryClient = useQueryClient();
     const notify = useNotification();
     const [selectedTypeId, setSelectedTypeId] = useState<number | undefined>(undefined);
@@ -163,7 +165,7 @@ const BulkAssignTypeModal: React.FC<BulkAssignTypeModalProps> = ({
                                 </Space>
                             ),
                         }))}
-                        dropdownRender={(menu) => (
+                        popupRender={(menu) => (
                             <>
                                 {menu}
                                 <DropdownDivider />

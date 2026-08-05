@@ -58,7 +58,8 @@ const MetadataFormModal: React.FC<MetadataFormModalProps> = ({
             onOk={handleOk}
             onCancel={onCancel}
             confirmLoading={loading}
-            destroyOnHidden
+            forceRender
+            destroyOnHidden={false}
             okText={mode === 'create' ? t('common:actions.create') : t('common:actions.save')}
             cancelText={t('common:actions.cancel')}
         >

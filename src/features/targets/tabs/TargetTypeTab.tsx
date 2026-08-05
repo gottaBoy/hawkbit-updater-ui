@@ -1,17 +1,6 @@
 import React, { useState } from 'react';
-import {
-    Card,
-    Typography,
-    Skeleton,
-    Empty,
-    Button,
-    Space,
-    Descriptions,
-    Tag,
-    Modal,
-    Select,
-    message,
-} from 'antd';
+import { Card, Typography, Skeleton, Empty, Button, Space, Descriptions, Tag, Modal, Select } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { EditOutlined, DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 import type { MgmtTarget } from '@/api/generated/model';
 import {
@@ -41,6 +30,7 @@ const TargetTypeTab: React.FC<TargetTypeTabProps> = ({
     actionLoading = false,
 }) => {
     const { t } = useTranslation(['targets', 'common']);
+    const message = useMessage();
     const [assignModalOpen, setAssignModalOpen] = useState(false);
     const [unassignModalOpen, setUnassignModalOpen] = useState(false);
     const [selectedTypeId, setSelectedTypeId] = useState<number | null>(null);

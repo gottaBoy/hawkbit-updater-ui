@@ -5,7 +5,8 @@
  */
 
 import { useCallback } from 'react';
-import { message } from 'antd';
+;
+import { useMessage } from '@/hooks/useMessage';
 import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import {
@@ -63,10 +64,11 @@ export const useTargetMutations = (
     options: UseTargetMutationsOptions = {}
 ): UseTargetMutationsReturn => {
     const queryClient = useQueryClient();
+    const message = useMessage();
     const { t } = useTranslation('targets');
 
     const invalidateTargets = useCallback(() => {
-        queryClient.invalidateQueries({ queryKey: getGetTargetsQueryKey() });
+queryClient.invalidateQueries({ queryKey: getGetTargetsQueryKey() });
     }, [queryClient]);
 
     // Delete mutation

@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { Tag, Space, Spin, Typography, Popover, Select, Button, message, Divider } from 'antd';
+import { Tag, Space, Spin, Typography, Popover, Select, Button,  Divider } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { EditOutlined, PlusOutlined } from '@ant-design/icons';
 import {
     useGetDistributionSetTags,
@@ -35,7 +36,7 @@ export const DistributionSetTagsCell: React.FC<DistributionSetTagsCellProps> = (
 
     // Fetch assignments manually on mount (N+1 approach as authorized)
     React.useEffect(() => {
-        const fetchAssignments = async () => {
+const fetchAssignments = async () => {
             if (!allTags.length) {
                 setLoadingAssignments(false);
                 return;
@@ -92,6 +93,7 @@ export const DistributionSetTagsCell: React.FC<DistributionSetTagsCellProps> = (
     const assignMutation = useAssignDistributionSet();
     const unassignMutation = useUnassignDistributionSet();
     const createTagMutation = useCreateDistributionSetTags();
+    const message = useMessage();
 
 
     const handleOpenChange = async (open: boolean) => {
@@ -154,7 +156,7 @@ export const DistributionSetTagsCell: React.FC<DistributionSetTagsCellProps> = (
                     value: tag.id,
                     label: <Tag color={tag.colour || 'default'}>{tag.name}</Tag>,
                 }))}
-                dropdownRender={(menu) => (
+                popupRender={(menu) => (
                     <>
                         {menu}
                         <Divider style={{ margin: '8px 0' }} />

@@ -19,6 +19,11 @@ describe('fiql utility', () => {
             expect(escapeValue('hello-world_test.name')).toBe('hello-world_test.name');
         });
 
+        it('should preserve FIQL wildcard characters', () => {
+            expect(escapeValue('*test*')).toBe('*test*');
+            expect(escapeValue('test*')).toBe('test*');
+        });
+
         it('should wrap values with special characters in quotes', () => {
             expect(escapeValue('hello world')).toBe('"hello world"');
             expect(escapeValue('test;value')).toBe('"test;value"');

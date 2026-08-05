@@ -12,7 +12,7 @@ const ColorBox = styled.div<{ $color: string; $size: number }>`
     height: ${props => props.$size}px;
     background-color: ${props => props.$color};
     border-radius: 6px;
-    border: 2px solid rgba(0, 0, 0, 0.1);
+    border: 2px solid var(--ant-color-border-secondary);
     box-shadow: 0 2px 8px ${props => props.$color}40;
 `;
 

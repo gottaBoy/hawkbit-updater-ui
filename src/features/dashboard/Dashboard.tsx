@@ -283,10 +283,10 @@ const Dashboard: React.FC = () => {
         <div
             ref={containerRef}
             style={{
-                padding: '0 0 24px',
+                padding: '0 0 20px',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: 16,
+                gap: 12,
                 maxWidth: '1600px',
                 margin: '0 auto',
                 width: '100%',
@@ -294,7 +294,7 @@ const Dashboard: React.FC = () => {
                     maxWidth: '100%',
                     background: 'var(--ant-color-bg-layout)',
                     overflow: 'auto',
-                    padding: '16px 0 24px',
+                    padding: '12px 0 20px',
                 } : {}),
             }}
         >
@@ -349,14 +349,14 @@ const Dashboard: React.FC = () => {
                 items={tabItems}
                 destroyOnHidden
                 type="line"
-                size="large"
+                size="middle"
                 tabBarStyle={{
-                    marginBottom: 16,
+                    marginBottom: 12,
                     borderBottom: `1px solid ${token.colorBorderSecondary}`,
                     padding: '0 4px',
                     background: 'transparent',
                 }}
-                tabBarGutter={24}
+                tabBarGutter={20}
             />
 
             {/* Modals */}

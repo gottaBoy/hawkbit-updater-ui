@@ -50,7 +50,7 @@ const IconWrapper = styled.span<{ $state: WebSocketConnectionState }>`
 
 const StatusText = styled.span`
     font-weight: 500;
-    font-size: 11px;
+    font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 `;

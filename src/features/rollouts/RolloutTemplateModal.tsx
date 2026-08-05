@@ -1,20 +1,6 @@
 import React, { useState } from 'react';
-import {
-    Card,
-    Button,
-    Space,
-    Typography,
-    Popconfirm,
-    Form,
-    Input,
-    InputNumber,
-    Checkbox,
-    message,
-    Empty,
-    Badge,
-    Tag,
-    Flex,
-} from 'antd';
+import { Card, Button, Space, Typography, Popconfirm, Form, Input, InputNumber, Checkbox, Empty, Badge, Tag, Flex } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import {
     PlusOutlined,
     DeleteOutlined,
@@ -36,7 +22,7 @@ const TemplateCard = styled(Card) <{ $isSelected?: boolean }>`
     
     &:hover {
         border-color: var(--ant-color-primary-hover);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        box-shadow: var(--shadow-md);
     }
     
     .ant-card-body {
@@ -126,6 +112,7 @@ const RolloutTemplateModal: React.FC<RolloutTemplateModalProps> = ({
     currentConfig,
 }) => {
     const { t } = useTranslation(['rollouts', 'common']);
+    const message = useMessage();
     const { templates, addTemplate, deleteTemplate } = useRolloutTemplateStore();
     const [isCreating, setIsCreating] = useState(false);
     const [form] = Form.useForm();

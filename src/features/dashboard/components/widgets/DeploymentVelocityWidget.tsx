@@ -74,7 +74,7 @@ export const DeploymentVelocityWidget: React.FC<DeploymentVelocityWidgetProps> =
                                         <stop offset="95%" stopColor="var(--ant-color-primary)" stopOpacity={0} />
                                     </linearGradient>
                                 </defs>
-                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(0,0,0,0.05)" />
+                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--ant-color-border-secondary)" />
                                 <XAxis
                                     dataKey="time"
                                     axisLine={false}
@@ -89,9 +89,10 @@ export const DeploymentVelocityWidget: React.FC<DeploymentVelocityWidgetProps> =
                                 <Tooltip
                                     contentStyle={{
                                         borderRadius: 8,
-                                        border: 'none',
-                                        boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                                        background: 'rgba(255,255,255,0.9)'
+                                        border: '1px solid var(--ant-color-border)',
+                                        boxShadow: 'var(--ant-box-shadow-secondary)',
+                                        background: 'var(--ant-color-bg-elevated)',
+                                        color: 'var(--ant-color-text)',
                                     }}
                                 />
                                 <Area

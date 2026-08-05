@@ -1,7 +1,8 @@
 import React, { useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { TagOutlined, AppstoreOutlined, DeleteOutlined, CheckCircleOutlined, StopOutlined } from '@ant-design/icons';
-import { Flex, message } from 'antd';
+import { Flex } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { StandardListLayout } from '@/components/layout/StandardListLayout';
 import {
     DeleteTargetModal,
@@ -23,7 +24,8 @@ import { ListSummary } from '@/components/common';
 
 
 const TargetList: React.FC = () => {
-    const navigate = useNavigate();
+        const message = useMessage();
+const navigate = useNavigate();
     const model = useTargetListModel();
     const { isAdmin, t } = model;
 
@@ -87,6 +89,7 @@ const TargetList: React.FC = () => {
         availableTypes: model.availableTypes,
         availableTags: model.availableTags,  // Assuming model exposes this
         visibleColumns: model.visibleColumns,
+        alwaysShowActions: true,
         onView: handleViewDetail,
         onDelete: (target) => model.handleDeleteClick(target),
         onCopySecurityToken: (token) => {

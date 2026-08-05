@@ -1,5 +1,6 @@
 import React from 'react';
-import { Form, Input, message, Select, Divider, Typography, Spin } from 'antd';
+import { Form, Input,  Select, Divider, Typography, Spin } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { PresetColorPicker } from '@/components/common/PresetColorPicker';
 import { useTranslation } from 'react-i18next';
 import {
@@ -17,7 +18,7 @@ const { Text } = Typography;
 
 const SectionDivider = styled(Divider)`
     && {
-        margin: var(--ant-margin, 16px) 0;
+margin: var(--ant-margin, 16px) 0;
     }
 `;
 
@@ -49,6 +50,7 @@ const DistributionSetTypeDialog: React.FC<DistributionSetTypeDialogProps> = ({
     onSuccess,
 }) => {
     const { t } = useTranslation(['distributions', 'common']);
+    const message = useMessage();
     const [form] = Form.useForm();
     const isEditing = !!editingType;
 

@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Button, Col, Steps, message, theme } from 'antd';
+import { Button, Col, Steps,  theme } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
 import { useCreate, useStart, getGetRolloutsQueryKey } from '@/api/generated/rollouts/rollouts';
@@ -21,6 +22,7 @@ interface RolloutWizardProps {
 
 export const RolloutWizard: React.FC<RolloutWizardProps> = ({ isModal, onClose, onSuccess }) => {
     const navigate = useNavigate();
+    const message = useMessage();
     const queryClient = useQueryClient();
     const { t } = useTranslation(['rollouts', 'common']);
     const { token } = theme.useToken();
@@ -28,7 +30,7 @@ export const RolloutWizard: React.FC<RolloutWizardProps> = ({ isModal, onClose, 
     const [pendingIntent, setPendingIntent] = useState<'draft' | 'start'>('draft');
 
     const finishCreation = (rolloutId: number) => {
-        if (isModal && onSuccess) {
+if (isModal && onSuccess) {
             onSuccess(rolloutId);
         } else {
             navigate(`/rollouts/${rolloutId}`);

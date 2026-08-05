@@ -1,15 +1,7 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import {
-    Button,
-    Space,
-    Typography,
-    Table,
-    Progress,
-    Alert,
-    Popconfirm,
-    message,
-} from 'antd';
+import { Button, Space, Typography, Table, Progress, Alert, Popconfirm } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import {
     PlayCircleOutlined,
     PauseCircleOutlined,
@@ -123,7 +115,7 @@ const MetricItem = styled.div<{ $tone: MetricTone }>`
         margin-top: 2px;
         color: var(--ant-color-text);
         font-size: 22px;
-        font-weight: 650;
+        font-weight: 600;
         line-height: 1.2;
     }
 `;
@@ -225,12 +217,13 @@ const GroupsCard = styled(SectionCard)`
     }
 
     .ant-table-tbody > tr > td {
-        height: 52px;
+        height: 40px;
     }
 `;
 
 const RolloutDetail: React.FC = () => {
     const { t } = useTranslation(['rollouts', 'common']);
+    const message = useMessage();
     const { rolloutId } = useParams<{ rolloutId: string }>();
     const navigate = useNavigate();
     const queryClient = useQueryClient();

@@ -30,7 +30,7 @@ import {
 import { useDashboardMetrics } from '../../hooks/useDashboardMetrics';
 
 const { Text } = Typography;
-const PIE_COLORS = ['#6366f1', 'var(--ant-color-primary)', 'var(--ant-color-success)', 'var(--ant-color-warning)', 'var(--ant-color-error)', '#8b5cf6', '#06b6d4'];
+const PIE_COLORS = COLORS.chartPalette;
 
 export const DistributionsTab: React.FC = () => {
     const { t } = useTranslation(['distributions', 'common']);
@@ -81,7 +81,7 @@ export const DistributionsTab: React.FC = () => {
                 <ChartLegendItem key={entry.name}>
                     <Flex align="center" gap={6}>
                         <div style={{ width: 10, height: 10, borderRadius: 3, background: entry.color, boxShadow: `0 1px 3px ${entry.color}40` }} />
-                        <Text style={{ fontSize: 'var(--ant-font-size-sm)', color: '#475569' }}>{entry.name}</Text>
+                        <Text style={{ fontSize: 'var(--ant-font-size-sm)', color: 'var(--ant-color-text-secondary)' }}>{entry.name}</Text>
                     </Flex>
                     <Text strong style={{ fontSize: 'var(--ant-font-size-sm)', color: entry.color }}>{entry.value}</Text>
                 </ChartLegendItem>
@@ -95,7 +95,7 @@ export const DistributionsTab: React.FC = () => {
             <TopRow>
                 <KPIGridContainer>
                     <OverviewStatsCard
-                        $accentColor="linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)"
+                        $accentColor="linear-gradient(135deg, var(--ant-color-primary) 0%, var(--ant-color-primary-active) 100%)"
                         $delay={1}
                         onClick={() => navigate('/distributions/sets')}
                     >
@@ -112,13 +112,13 @@ export const DistributionsTab: React.FC = () => {
                         )}
                     </OverviewStatsCard>
                     <OverviewStatsCard
-                        $accentColor="linear-gradient(135deg, var(--ant-color-primary) 0%, #06b6d4 100%)"
+                        $accentColor="linear-gradient(135deg, var(--ant-color-primary) 0%, var(--ant-color-primary-active) 100%)"
                         $delay={2}
                         onClick={() => navigate('/distributions/modules')}
                     >
                         {isLoading ? <Skeleton.Avatar active size={40} /> : (
                             <Flex vertical align="center" gap={4}>
-                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-primary) 0%, #06b6d4 100%)">
+                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-primary) 0%, var(--ant-color-primary-active) 100%)">
                                     <CodeOutlined />
                                 </IconBadge>
                                 <BigNumber $color="var(--ant-color-primary)">{softwareModulesCount}</BigNumber>
@@ -129,13 +129,13 @@ export const DistributionsTab: React.FC = () => {
                         )}
                     </OverviewStatsCard>
                     <OverviewStatsCard
-                        $accentColor="linear-gradient(135deg, var(--ant-color-success) 0%, #34d399 100%)"
+                        $accentColor="linear-gradient(135deg, var(--ant-color-success) 0%, var(--ant-color-success-active) 100%)"
                         $delay={3}
                         onClick={() => navigate('/distributions/sets')}
                     >
                         {isLoading ? <Skeleton.Avatar active size={40} /> : (
                             <Flex vertical align="center" gap={4}>
-                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-success) 0%, #34d399 100%)">
+                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-success) 0%, var(--ant-color-success-active) 100%)">
                                     <TagsOutlined />
                                 </IconBadge>
                                 <BigNumber $color="var(--ant-color-success)">{completeSetsCount}</BigNumber>
@@ -146,13 +146,13 @@ export const DistributionsTab: React.FC = () => {
                         )}
                     </OverviewStatsCard>
                     <OverviewStatsCard
-                        $accentColor="linear-gradient(135deg, var(--ant-color-warning) 0%, #fbbf24 100%)"
+                        $accentColor="linear-gradient(135deg, var(--ant-color-warning) 0%, var(--ant-color-warning-active) 100%)"
                         $delay={4}
                         onClick={() => navigate('/distributions/sets')}
                     >
                         {isLoading ? <Skeleton.Avatar active size={40} /> : (
                             <Flex vertical align="center" gap={4}>
-                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-warning) 0%, #fbbf24 100%)">
+                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-warning) 0%, var(--ant-color-warning-active) 100%)">
                                     <BlockOutlined />
                                 </IconBadge>
                                 <BigNumber $color="var(--ant-color-warning)">{incompleteSetsCount}</BigNumber>
@@ -188,10 +188,10 @@ export const DistributionsTab: React.FC = () => {
                                     <PieChart>
                                         <Pie data={typeDistribution} innerRadius={28} outerRadius={42} paddingAngle={3} dataKey="value" strokeWidth={0}>
                                             {typeDistribution.map((entry, index) => (
-                                                <Cell key={`cell-${index}`} fill={entry.color} style={{ filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))' }} />
+                                                <Cell key={`cell-${index}`} fill={entry.color} style={{ filter: 'var(--chart-drop-shadow)' }} />
                                             ))}
                                         </Pie>
-                                        <RechartsTooltip contentStyle={{ borderRadius: 8, border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} />
+                                        <RechartsTooltip contentStyle={{ borderRadius: 8, border: 'none', background: 'var(--ant-color-bg-elevated)', color: 'var(--ant-color-text)', boxShadow: 'var(--shadow-md)' }} />
                                     </PieChart>
                                 </ResponsiveContainer>
                                 {renderCustomLegend(typeDistribution.slice(0, 3))}
@@ -207,7 +207,7 @@ export const DistributionsTab: React.FC = () => {
                         $theme="distributions"
                         title={
                             <Flex align="center" gap={10}>
-                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-success) 0%, #34d399 100%)">
+                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-success) 0%, var(--ant-color-success-active) 100%)">
                                     <AppstoreOutlined />
                                 </IconBadge>
                                 <Flex vertical gap={0}>
@@ -226,10 +226,10 @@ export const DistributionsTab: React.FC = () => {
                                     <PieChart>
                                         <Pie data={completenessData} innerRadius={28} outerRadius={42} paddingAngle={3} dataKey="value" strokeWidth={0}>
                                             {completenessData.map((entry, index) => (
-                                                <Cell key={`cell-${index}`} fill={entry.color} style={{ filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))' }} />
+                                                <Cell key={`cell-${index}`} fill={entry.color} style={{ filter: 'var(--chart-drop-shadow)' }} />
                                             ))}
                                         </Pie>
-                                        <RechartsTooltip contentStyle={{ borderRadius: 8, border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} />
+                                        <RechartsTooltip contentStyle={{ borderRadius: 8, border: 'none', background: 'var(--ant-color-bg-elevated)', color: 'var(--ant-color-text)', boxShadow: 'var(--shadow-md)' }} />
                                     </PieChart>
                                 </ResponsiveContainer>
                                 {renderCustomLegend(completenessData)}
@@ -277,7 +277,7 @@ export const DistributionsTab: React.FC = () => {
                                         <Flex align="center" gap={10} style={{ flex: 1, minWidth: 0 }}>
                                             <div style={{
                                                 width: 32, height: 32, borderRadius: 8,
-                                                background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.1) 100%)',
+                                                background: 'linear-gradient(135deg, rgba(var(--color-primary-rgb), 0.15) 0%, rgba(var(--color-primary-rgb), 0.1) 100%)',
                                                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                                                 flexShrink: 0
                                             }}>
@@ -311,7 +311,7 @@ export const DistributionsTab: React.FC = () => {
                     $theme="distributions"
                     title={
                         <Flex align="center" gap={10}>
-                            <IconBadge $color="linear-gradient(135deg, var(--ant-color-primary) 0%, #06b6d4 100%)">
+                            <IconBadge $color="linear-gradient(135deg, var(--ant-color-primary) 0%, var(--ant-color-primary-active) 100%)">
                                 <CodeOutlined />
                             </IconBadge>
                             <Flex vertical gap={0}>
@@ -339,7 +339,7 @@ export const DistributionsTab: React.FC = () => {
                                         <Flex align="center" gap={10} style={{ flex: 1, minWidth: 0 }}>
                                             <div style={{
                                                 width: 32, height: 32, borderRadius: 8,
-                                                background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(6, 182, 212, 0.1) 100%)',
+                                                background: 'linear-gradient(135deg, rgba(var(--color-primary-rgb), 0.15) 0%, rgba(var(--color-primary-rgb), 0.1) 100%)',
                                                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                                                 flexShrink: 0
                                             }}>

@@ -41,7 +41,7 @@ export const DashboardSurface = styled.div`
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
     min-height: 100%;
     flex: 1;
     isolation: isolate;
@@ -49,23 +49,23 @@ export const DashboardSurface = styled.div`
     /* Modern card styles */
     .ant-card {
         border: 1px solid var(--ant-color-border);
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+        box-shadow: none;
         border-radius: 8px;
         display: flex;
         flex-direction: column;
         min-height: 0;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        transition: border-color var(--transition-normal) ease,
+            background-color var(--transition-normal) ease;
         overflow: hidden;
     }
 
     .ant-card:hover {
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
         border-color: var(--ant-color-primary-border-hover);
     }
 
     .ant-card-head {
         border-bottom: 1px solid var(--ant-color-border-secondary);
-        padding: 16px 20px;
+        padding: 12px 16px;
         min-height: auto;
     }
 
@@ -76,24 +76,14 @@ export const DashboardSurface = styled.div`
     .ant-card-body {
         min-height: 0;
         overflow: visible;
-        padding: 20px;
-    }
-
-    [data-theme='dark'] & .ant-card,
-    .dark-mode & .ant-card {
-        background: var(--ant-color-bg-container);
-        border-color: var(--ant-color-border);
-    }
-
-    [data-theme='dark'] & .ant-card:hover,
-    .dark-mode & .ant-card:hover {
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
-        border-color: var(--ant-color-primary-border);
+        padding: 16px;
     }
 
     .dashboard-clickable {
         cursor: pointer;
-        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: color var(--transition-normal) ease,
+            background-color var(--transition-normal) ease,
+            border-color var(--transition-normal) ease;
     }
 
     .dashboard-clickable:focus-visible {
@@ -107,13 +97,10 @@ export const DashboardSurface = styled.div`
         opacity: 0.6;
     }
 
-    .dashboard-clickable:active {
-        transform: scale(0.98);
-    }
 `;
 
 export const DashboardScrollContent = styled(BaseScrollContent)`
-    gap: 16px;
+    gap: 12px;
     padding: 0 0 16px;
 `;
 
@@ -121,8 +108,8 @@ export const DashboardScrollContent = styled(BaseScrollContent)`
 export const IntegratedKPIGrid = styled.div`
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-rows: repeat(1, minmax(100px, 1fr)); 
-    gap: 16px;
+    grid-template-rows: repeat(1, minmax(88px, 1fr));
+    gap: 12px;
     width: 100%;
     align-content: stretch;
 `;
@@ -130,7 +117,7 @@ export const IntegratedKPIGrid = styled.div`
 export const IntegratedKPIColumn = styled.div`
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
     min-width: 0;
     flex: 1;
 `;
@@ -138,17 +125,17 @@ export const IntegratedKPIColumn = styled.div`
 export const IntegratedTopRow = styled.div`
     display: grid;
     grid-template-columns: 1fr 2fr;
-    gap: 20px;
+    gap: 16px;
     flex: 0 0 auto;
     align-items: stretch;
-    min-height: 480px;
+    min-height: 400px;
 `;
 
 export const IntegratedChartsGrid = styled.div`
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(180px, 1fr));
-    gap: 16px;
+    gap: 12px;
     flex: 1;
     min-width: 0;
     width: 100%;
@@ -165,9 +152,9 @@ export const IntegratedChartsGrid = styled.div`
 export const IntegratedBottomRow = styled.div`
     display: grid;
     grid-template-columns: 1fr 2fr;
-    gap: 20px;
+    gap: 16px;
     flex: 0 0 auto;
-    min-height: 260px;
+    min-height: 240px;
 
     @media (max-width: 1200px) {
         grid-template-columns: 1fr;
@@ -178,7 +165,7 @@ export const IntegratedBottomRow = styled.div`
 
 export const ChartsContainer = styled.div`
     display: flex;
-    gap: 20px;
+    gap: 16px;
     flex: 1;
     min-width: 0;
 `;

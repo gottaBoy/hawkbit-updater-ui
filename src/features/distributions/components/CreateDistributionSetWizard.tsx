@@ -1,23 +1,6 @@
 import React, { useState, useCallback } from 'react';
-import {
-    Modal,
-    Steps,
-    Form,
-    Input,
-    Select,
-    Button,
-    Space,
-    Table,
-    message,
-    Descriptions,
-    Tag,
-    List,
-    Badge,
-    Card,
-    Empty,
-    Checkbox,
-    Typography,
-} from 'antd';
+import { Modal, Steps, Form, Input, Select, Button, Space, Table, Descriptions, Tag, List, Badge, Card, Empty, Checkbox, Typography } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import {
     PlusOutlined,
     DeleteOutlined,
@@ -72,7 +55,7 @@ const ModuleArtifactList: React.FC<{ moduleId: number }> = ({ moduleId }) => {
     return (
         <Space size={[0, 4]} wrap>
             {artifacts.map(art => (
-                <Tag key={art.id} icon={<FileOutlined />} style={{ margin: '2px 0', fontSize: '10px' }}>
+                <Tag key={art.id} icon={<FileOutlined />} style={{ margin: '2px 0', fontSize: '12px' }}>
                     {art.providedFilename}
                 </Tag>
             ))}
@@ -87,6 +70,7 @@ const CreateDistributionSetWizard: React.FC<CreateDistributionSetWizardProps> = 
 }) => {
     const { t } = useTranslation('distributions');
     const [currentStep, setCurrentStep] = useState(0);
+    const message = useMessage();
     const [basicInfoForm] = Form.useForm();
     const [metadataForm] = Form.useForm();
     const [newModuleForm] = Form.useForm();

@@ -44,13 +44,14 @@ export const IconBadge = styled.div<{
 }>`
     width: ${props => props.$size || 40}px;
     height: ${props => props.$size || 40}px;
-    border-radius: 12px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: ${props => (props.$size || 40) * 0.45}px;
     flex-shrink: 0;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: color var(--transition-fast) ease,
+        background-color var(--transition-fast) ease;
 
     background: ${({ $status, $color, $theme }) => {
         if ($color) return `${$color}15`;
@@ -96,10 +97,11 @@ export const GlassSurface = css`
  */
 export const SubtleCard = styled.div`
     background: var(--ant-color-bg-layout);
-    border-radius: 10px;
+    border-radius: 8px;
     padding: 12px 16px;
     border: 1px solid var(--ant-color-border-secondary);
-    transition: all 0.2s ease;
+    transition: background-color var(--transition-fast) ease,
+        border-color var(--transition-fast) ease;
 
     &:hover {
         border-color: var(--ant-color-border);

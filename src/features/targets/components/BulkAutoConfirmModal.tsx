@@ -3,7 +3,8 @@
  * Modal for bulk activate/deactivate auto-confirm on multiple targets
  */
 import React, { useState, useCallback } from 'react';
-import { Modal, Alert, List, Typography, Progress, Space, Badge, message } from 'antd';
+import { Modal, Alert, List, Typography, Progress, Space, Badge } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { CheckCircleOutlined, StopOutlined, ExclamationCircleOutlined } from '@ant-design/icons';
 import { useQueryClient } from '@tanstack/react-query';
 import {
@@ -24,13 +25,14 @@ interface BulkAutoConfirmModalProps {
 }
 
 export const BulkAutoConfirmModal: React.FC<BulkAutoConfirmModalProps> = ({
-    open,
+open,
     targetIds,
     mode,
     t,
     onCancel,
     onSuccess,
 }) => {
+        const message = useMessage();
     const queryClient = useQueryClient();
     const [processing, setProcessing] = useState(false);
     const [progress, setProgress] = useState(0);

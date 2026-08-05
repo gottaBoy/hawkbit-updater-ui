@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Descriptions, Table, Button, message, Space, Tag, Modal, Typography, type TableProps } from 'antd';
+import { Descriptions, Table, Button,  Space, Tag, Modal, Typography, type TableProps } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 const { Text } = Typography;
 import {
     PlusOutlined,
@@ -36,7 +37,8 @@ const FullWidthSpace = styled(Space)`
 `;
 
 const DistributionSetDetail: React.FC = () => {
-    const { t } = useTranslation(['distributions', 'common']);
+        const message = useMessage();
+const { t } = useTranslation(['distributions', 'common']);
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
     const queryClient = useQueryClient();
@@ -151,16 +153,16 @@ const DistributionSetDetail: React.FC = () => {
     };
 
     const overviewTab = (
-        <Descriptions bordered column={1} size="small">
+        <Descriptions bordered column={{ xs: 1, sm: 1, md: 2 }} size="small">
             <Descriptions.Item label={t('detail.labels.name')}>{setData?.name}</Descriptions.Item>
             <Descriptions.Item label={t('detail.labels.version')}>{setData?.version}</Descriptions.Item>
             <Descriptions.Item label={t('detail.labels.type')}>{setData?.typeName}</Descriptions.Item>
-            <Descriptions.Item label={t('detail.labels.description')}>{setData?.description}</Descriptions.Item>
             <Descriptions.Item label={t('detail.labels.requiredMigration')}>
                 <Tag color={setData?.requiredMigrationStep ? 'red' : 'green'}>
                     {setData?.requiredMigrationStep ? t('detail.values.yes') : t('detail.values.no')}
                 </Tag>
             </Descriptions.Item>
+            <Descriptions.Item label={t('detail.labels.description')} span={2}>{setData?.description}</Descriptions.Item>
             <Descriptions.Item label={t('detail.labels.functionallyComplete')}>
                 <Tag color={setData?.complete ? 'success' : 'warning'}>
                     {setData?.complete ? t('detail.values.yes') : t('detail.values.no')}
@@ -171,7 +173,7 @@ const DistributionSetDetail: React.FC = () => {
                 <Text style={{ fontFamily: 'var(--font-mono)' }}>{setData?.createdAt ? dayjs(setData.createdAt).format('YYYY-MM-DD HH:mm:ss') : '-'}</Text>
             </Descriptions.Item>
             <Descriptions.Item label={t('detail.labels.lastModifiedBy')}>{setData?.lastModifiedBy}</Descriptions.Item>
-            <Descriptions.Item label={t('detail.labels.lastModifiedAt')}>
+            <Descriptions.Item label={t('detail.labels.lastModifiedAt')} span={2}>
                 <Text style={{ fontFamily: 'var(--font-mono)' }}>{setData?.lastModifiedAt ? dayjs(setData.lastModifiedAt).format('YYYY-MM-DD HH:mm:ss') : '-'}</Text>
             </Descriptions.Item>
         </Descriptions>

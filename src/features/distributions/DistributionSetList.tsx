@@ -233,7 +233,7 @@ const DistributionSetList: React.FC<DistributionSetListProps> = ({ standalone = 
                     extra={summary}
                     searchValue={model.globalSearch}
                     onSearchChange={model.setGlobalSearch}
-                    searchPlaceholder={t('list.searchPlaceholder', { field: t('sets.title') })}
+                    searchPlaceholder={t('list.searchPlaceholder')}
                     // Integrated Column Customization
                     columns={columnOptions}
                     visibleColumns={model.visibleColumns}

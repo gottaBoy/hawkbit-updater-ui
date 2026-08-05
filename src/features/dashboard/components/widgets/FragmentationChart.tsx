@@ -21,8 +21,8 @@ export const FragmentationChart: React.FC<FragmentationChartProps> = ({ isLoadin
     const data = useMemo(() => [
         { name: t('common:status.in_sync', 'In Sync'), value: stats.inSync, color: 'var(--ant-color-success)' },
         { name: t('common:status.pending', 'Pending'), value: stats.pending, color: 'var(--ant-color-warning)' },
-        { name: t('common:status.registered', 'Registered'), value: stats.registered, color: '#6366f1' },
-        { name: t('common:status.unknown', 'Unknown'), value: stats.unknown, color: '#94a3b8' },
+        { name: t('common:status.registered', 'Registered'), value: stats.registered, color: 'var(--ant-color-purple)' },
+        { name: t('common:status.unknown', 'Unknown'), value: stats.unknown, color: 'var(--text-tertiary)' },
         { name: t('common:status.error', 'Error'), value: stats.error, color: 'var(--ant-color-error)' },
     ].filter(d => d.value > 0), [stats, t]);
 

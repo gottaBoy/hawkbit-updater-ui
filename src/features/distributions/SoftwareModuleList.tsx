@@ -219,7 +219,7 @@ const SoftwareModuleList: React.FC<SoftwareModuleListProps> = ({ standalone = tr
                     extra={summary}
                     searchValue={model.globalSearch}
                     onSearchChange={model.setGlobalSearch}
-                    searchPlaceholder={t('list.searchPlaceholder', { field: t('modules.title') })}
+                    searchPlaceholder={t('list.searchPlaceholder')}
                     // Integrated Column Customization
                     columns={columnOptions}
                     visibleColumns={model.visibleColumns}

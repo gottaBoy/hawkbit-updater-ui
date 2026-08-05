@@ -19,7 +19,7 @@ import {
 const Container = styled.div`
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
     width: 100%;
     container-type: inline-size;
 `;
@@ -27,7 +27,7 @@ const Container = styled.div`
 const HeaderRow = styled.div`
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
+    align-items: center;
     gap: 12px;
     width: 100%;
 
@@ -87,6 +87,13 @@ const ChipsContainer = styled.div`
     align-items: center;
     gap: 6px;
     min-width: 0;
+
+    @media (max-width: 640px) {
+        flex-wrap: nowrap;
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: thin;
+    }
 `;
 
 const AddFilterButton = styled(Button)`
@@ -99,7 +106,9 @@ const AddFilterButton = styled(Button)`
         font-size: 13px;
         height: 32px;
         padding: 4px 12px;
-        transition: all 0.2s ease;
+        transition: color var(--transition-fast) ease,
+            border-color var(--transition-fast) ease,
+            background-color var(--transition-fast) ease;
 
         &:hover {
             border-style: solid;
@@ -118,8 +127,9 @@ const SearchInput = styled(Input)`
         border-radius: 6px;
         background: var(--bg-container);
         border: 1px solid var(--border-color);
-        transition: all 0.2s ease;
-        font-size: 13px;
+        transition: border-color var(--transition-fast) ease,
+            box-shadow var(--transition-fast) ease;
+        font-size: 14px;
 
         .ant-input-prefix {
             margin-inline-end: 8px;
@@ -142,12 +152,28 @@ const SearchInput = styled(Input)`
 
     @media (max-width: 640px) {
         &&.ant-input-affix-wrapper {
-            flex: 1 1 100%;
-            width: 100%;
+            flex: 1 1 180px;
+            width: auto;
             max-width: none;
-            min-width: 0;
-            flex-basis: 100%;
+            min-width: 160px;
         }
+    }
+`;
+
+const RefreshButton = styled(Button)`
+    && {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+    }
+`;
+
+const PrimaryActionButton = styled(Button)`
+    && {
+        height: 32px;
+        padding-inline: 12px;
+        font-size: 13px;
+        font-weight: 600;
     }
 `;
 
@@ -319,7 +345,7 @@ export const FilterBuilder: React.FC<FilterBuilderProps> = ({
                     )}
 
                     {!hideSearchInput && filters.length > 0 && (
-                        <Divider type="vertical" style={{ height: 16 }} />
+                        <Divider orientation="vertical" style={{ height: 16 }} />
                     )}
 
                     {filters.length > 0 && (
@@ -359,33 +385,24 @@ export const FilterBuilder: React.FC<FilterBuilderProps> = ({
                         />
                     )}
                     {onRefresh && (
-                        <Button
+                        <RefreshButton
                             icon={<ReloadOutlined style={{ fontSize: 13 }} />}
                             onClick={onRefresh}
                             loading={loading}
                             aria-label={t('actions.refresh')}
                             title={t('actions.refresh')}
                             size="small"
-                            style={{ borderRadius: 6, height: 32, width: 32 }}
                         />
                     )}
                     {onAdd && canAdd && (
-                        <Button
+                        <PrimaryActionButton
                             type="primary"
                             icon={<PlusOutlined />}
                             onClick={onAdd}
                             size="small"
-                            style={{
-                                boxShadow: 'var(--shadow-sm)',
-                                fontWeight: 600,
-                                borderRadius: 6,
-                                height: 32,
-                                padding: '0 12px',
-                                fontSize: '13px'
-                            }}
                         >
                             {addLabel || t('actions.add')}
-                        </Button>
+                        </PrimaryActionButton>
                     )}
                 </ActionsSection>
             </HeaderRow>
@@ -395,7 +412,7 @@ export const FilterBuilder: React.FC<FilterBuilderProps> = ({
                         <SelectionText>
                             {selection.count} {selection.label || t('filter.selected')}
                         </SelectionText>
-                        <SelectionDot type="vertical" />
+                        <SelectionDot orientation="vertical" />
                         <Space size="middle">
                             {selection.actions.map(action => (
                                 <StyledActionButton

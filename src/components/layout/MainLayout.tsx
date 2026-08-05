@@ -75,7 +75,7 @@ const StyledFooter = styled(Footer)`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ant-color-text-quaternary);
   flex-shrink: 0;
 

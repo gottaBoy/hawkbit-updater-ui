@@ -38,13 +38,13 @@ export const useDistributionMetrics = ({
                 statusKey: 'complete',
                 name: t('distributions:status.complete', 'Complete'),
                 value: completeSetsCount,
-                color: '#10b981',
+                color: 'var(--ant-color-success)',
             },
             {
                 statusKey: 'incomplete',
                 name: t('distributions:status.incomplete', 'Incomplete'),
                 value: incompleteSetsCount,
-                color: '#f59e0b',
+                color: 'var(--ant-color-warning)',
             },
         ];
         return entries.filter(item => item.value > 0);

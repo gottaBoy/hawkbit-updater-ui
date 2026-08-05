@@ -291,6 +291,5 @@ export const useWebSocket = () => {
     return {
         connectionState,
         isConnected: connectionState === 'CONNECTED',
-        client: clientRef.current,
     };
 };

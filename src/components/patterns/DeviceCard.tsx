@@ -30,7 +30,7 @@ const DeviceCardWrapper = styled.div<{ $isOnline: boolean; $updateStatus?: strin
     border: 1px solid ${props => props.$updateStatus?.toLowerCase() === 'error'
         ? 'var(--ant-color-error-border)'
         : 'var(--ant-color-border-secondary)'};
-    box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+    box-shadow: var(--shadow-sm);
     transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     cursor: pointer;
     animation: ${fadeIn} 0.3s ease-out;
@@ -57,18 +57,13 @@ const DeviceCardWrapper = styled.div<{ $isOnline: boolean; $updateStatus?: strin
 
     &:hover {
         border-color: var(--ant-color-primary-border-hover);
-        box-shadow: 0 4px 12px rgb(15 23 42 / 8%);
+        box-shadow: var(--shadow-md);
         transform: translateY(-1px);
     }
 
     &:focus-visible {
         outline: 2px solid var(--ant-color-primary);
         outline-offset: 2px;
-    }
-
-    [data-theme='dark'] &,
-    .dark-mode & {
-        box-shadow: 0 1px 2px rgb(0 0 0 / 24%);
     }
 `;
 

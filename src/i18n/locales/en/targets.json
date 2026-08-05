@@ -207,7 +207,7 @@
         "percentOnline": "{{percent}}% online",
         "typesCount": "{{count}} types",
         "devicesCount": "{{count}} devices",
-        "healthSummary": "Fleet health summary",
+        "healthSummary": "Device health summary",
         "needsAttention": "Needs attention",
         "needsAttentionDescription": "Prioritize devices that may block or delay an update.",
         "attentionCount": "{{count}} signals to review",
@@ -219,9 +219,9 @@
         "disconnectedDevices": "Disconnected devices",
         "disconnectedDescription": "{{offline}} offline, {{never}} never connected.",
         "reviewTargets": "Review targets",
-        "fleetAnalysis": "Fleet analysis",
-        "fleetAnalysisDescription": "Connectivity, update state, and device type distribution.",
-        "deviceGridDescription": "Recent device activity across the monitored fleet.",
+        "vehicleAnalysis": "Vehicle Overview",
+        "vehicleAnalysisDescription": "Vehicle connectivity, update state, and type distribution.",
+        "deviceGridDescription": "Recent activity across monitored vehicles.",
         "viewAll": "View all targets"
     },
     "status": {
@@ -273,14 +273,6 @@
         "back": "Back",
         "done": "Done",
         "previous": "Previous"
-    },
-    "search": {
-        "placeholder": "Search by {{field}}",
-        "fields": {
-            "name": "Name",
-            "description": "Description",
-            "controllerId": "Controller ID"
-        }
     },
     "filters": {
         "savedFilter": "Saved filter: {{name}}",

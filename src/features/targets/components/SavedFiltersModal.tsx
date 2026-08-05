@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Button, Form, Input, Popconfirm, Space, Table, Tag, Typography, message, Select, Switch, InputNumber, Divider } from 'antd';
+import { Button, Form, Input, Popconfirm, Space, Table, Tag, Typography,  Select, Switch, InputNumber, Divider } from 'antd';
+import { useMessage } from '@/hooks/useMessage';
 import { PlusOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import styled from 'styled-components';
@@ -23,7 +24,7 @@ const { Text } = Typography;
 
 const FilterToggleRow = styled(Space)`
     && {
-        margin-bottom: var(--ant-margin-sm, 12px);
+margin-bottom: var(--ant-margin-sm, 12px);
     }
 `;
 
@@ -41,6 +42,7 @@ const SavedFiltersModal: React.FC<SavedFiltersModalProps> = ({
     onClose,
 }) => {
     const { t } = useTranslation(['targets', 'common']);
+    const message = useMessage();
     const [form] = Form.useForm();
     const [formOpen, setFormOpen] = useState(false);
     const [editingFilter, setEditingFilter] = useState<MgmtTargetFilterQuery | null>(null);
@@ -386,7 +388,7 @@ const SavedFiltersModal: React.FC<SavedFiltersModalProps> = ({
                                             onSearch={handleDistributionSetSearch}
                                             allowClear
                                             onClear={() => handleDistributionSetSearch('')}
-                                            dropdownRender={(menu) => (
+                                            popupRender={(menu) => (
                                                 <>
                                                     {menu}
                                                     <Divider style={{ margin: '8px 0' }} />
