@@ -11,6 +11,7 @@ import {
     ThunderboltOutlined,
 } from '@ant-design/icons';
 import EmergencyStopButton from '@/components/shared/EmergencyStopButton';
+import { interactiveCardStyles, metricCardStyles } from '@/components/shared/CardPrimitives';
 import { DASHBOARD_COLORS, TYPOGRAPHY, SPACING, SHADOWS, TRANSITIONS } from '@/theme/dashboard-design-system';
 
 const { Text } = Typography;
@@ -44,10 +45,13 @@ const glowAnimation = keyframes`
     }
 `;
 
-const EnterpriseContainer = styled.div<{ $status: HealthStatus }>`
-    position: relative;
-    background: var(--ant-color-bg-container);
-    border-radius: 8px;
+const EnterpriseContainer = styled.div<{ $status: HealthStatus; $interactive?: boolean }>`
+    ${metricCardStyles}
+    --card-accent-color: ${props => {
+        if (props.$status === 'CRITICAL') return DASHBOARD_COLORS.status.critical;
+        if (props.$status === 'WARNING') return DASHBOARD_COLORS.status.warning;
+        return DASHBOARD_COLORS.status.success;
+    }};
     padding: ${SPACING[4]};
     display: flex;
     flex-direction: column;
@@ -55,26 +59,13 @@ const EnterpriseContainer = styled.div<{ $status: HealthStatus }>`
     height: 100%;
     min-height: 0;
     overflow: hidden;
-    transition: ${TRANSITIONS.default};
-    border: 2px solid ${props => {
+    border-color: ${props => {
         if (props.$status === 'CRITICAL') return DASHBOARD_COLORS.status.critical;
         if (props.$status === 'WARNING') return DASHBOARD_COLORS.status.warning;
-        return DASHBOARD_COLORS.status.success;
+        return 'var(--dashboard-border-subtle, var(--ant-color-border-secondary))';
     }};
 
-    &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 5px;
-        background: ${props => {
-            if (props.$status === 'CRITICAL') return DASHBOARD_COLORS.gradients.error;
-            if (props.$status === 'WARNING') return DASHBOARD_COLORS.gradients.warning;
-            return DASHBOARD_COLORS.gradients.success;
-        }};
-    }
+    ${props => props.$interactive && interactiveCardStyles}
 
     ${props => props.$status === 'CRITICAL' && css`
         animation: ${pulseAnimation} 2.5s ease-in-out infinite;
@@ -387,6 +378,7 @@ export const EnterpriseHealthSummary: React.FC<EnterpriseHealthSummaryProps> = (
     return (
         <EnterpriseContainer
             $status={healthData.status}
+            $interactive={isClickable}
             onClick={isClickable ? onAnalysisClick : undefined}
             role={isClickable ? 'button' : 'region'}
             tabIndex={isClickable ? 0 : -1}

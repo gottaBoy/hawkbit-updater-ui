@@ -6,6 +6,11 @@ import { OverviewCard } from '@/components/shared';
 import styled from 'styled-components';
 import type { MgmtDistributionSet } from '@/api/generated/model';
 import { useNavigate } from 'react-router-dom';
+import {
+    actionCardStyles,
+    entityCardStyles,
+    insetMetricStyles,
+} from '@/components/shared/CardPrimitives';
 
 interface DistributionSummaryWidgetProps {
     isLoading: boolean;
@@ -21,6 +26,7 @@ const SummaryLayout = styled.div`
     grid-template-columns: 1fr 1fr;
     gap: 12px;
     height: 100%;
+    min-width: 0;
 
     @media (max-width: 1024px) {
         grid-template-columns: 1fr;
@@ -28,13 +34,11 @@ const SummaryLayout = styled.div`
 `;
 
 const MetricCard = styled.div`
-    background: var(--ant-color-fill-quaternary);
+    ${insetMetricStyles}
     padding: 10px;
-    border-radius: 8px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    border: 1px solid var(--ant-color-border-secondary);
 `;
 
 const MetricValue = styled.div<{ $color: string }>`
@@ -45,29 +49,23 @@ const MetricValue = styled.div<{ $color: string }>`
 `;
 
 const RecentListContainer = styled.div`
-    background: var(--ant-color-bg-container);
-    border: 1px solid var(--ant-color-border-secondary);
-    border-radius: 8px;
+    ${entityCardStyles}
     padding: 10px;
     display: flex;
     flex-direction: column;
     gap: 8px;
     overflow: hidden;
+    min-width: 0;
 `;
 
 const ListItem = styled.div`
+    ${actionCardStyles}
     padding: 8px;
-    border-radius: 8px;
-    border-bottom: 1px solid var(--ant-color-border-secondary);
-    cursor: pointer;
-    transition: all 0.2s ease;
+    min-width: 0;
+    max-width: 100%;
 
-    &:last-child {
-        border-bottom: none;
-    }
-
-    &:hover {
-        background: var(--ant-color-fill-quaternary);
+    & + & {
+        margin-top: 6px;
     }
 `;
 
@@ -147,11 +145,11 @@ export const DistributionSummaryWidget: React.FC<DistributionSummaryWidgetProps>
                             recentSets.map(set => (
                                 <ListItem
                                     key={set.id}
-                                    onClick={() => navigate(`/distributions/${set.id}`)}
+                                    onClick={() => navigate(`/distributions/sets/${set.id}`)}
                                     onKeyDown={(event) => {
                                         if (event.key === 'Enter' || event.key === ' ') {
                                             event.preventDefault();
-                                            navigate(`/distributions/${set.id}`);
+                                            navigate(`/distributions/sets/${set.id}`);
                                         }
                                     }}
                                     role="button"
@@ -159,11 +157,29 @@ export const DistributionSummaryWidget: React.FC<DistributionSummaryWidgetProps>
                                     aria-label={set.name || String(set.id)}
                                     className="dashboard-clickable"
                                 >
-                                    <Flex vertical gap={2}>
-                                        <Text strong style={{ fontSize: 'var(--ant-font-size-sm)' }} ellipsis>{set.name}</Text>
-                                        <Flex justify="space-between" align="center">
-                                            <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>v{set.version}</Text>
-                                            <Tag color={set.complete ? 'success' : 'warning'} style={{ fontSize: 'var(--ant-font-size-sm)', margin: 0, height: 20, lineHeight: '18px' }}>
+                                    <Flex vertical gap={2} style={{ minWidth: 0, maxWidth: '100%', overflow: 'hidden' }}>
+                                        <Text
+                                            ellipsis={{ tooltip: set.name }}
+                                            style={{
+                                                display: 'block',
+                                                width: '100%',
+                                                maxWidth: '100%',
+                                                overflow: 'hidden',
+                                                fontSize: 'var(--ant-font-size-sm)',
+                                                fontWeight: 600,
+                                            }}
+                                        >
+                                            {set.name}
+                                        </Text>
+                                        <Flex justify="space-between" align="center" gap={6} style={{ minWidth: 0 }}>
+                                            <Text
+                                                type="secondary"
+                                                ellipsis={{ tooltip: set.version }}
+                                                style={{ display: 'block', minWidth: 0, fontSize: 'var(--ant-font-size-sm)' }}
+                                            >
+                                                v{set.version}
+                                            </Text>
+                                            <Tag color={set.complete ? 'success' : 'warning'} style={{ flexShrink: 0, fontSize: 'var(--ant-font-size-sm)', margin: 0, height: 20, lineHeight: '18px' }}>
                                                 {set.complete ? t('distributions:status.complete') : t('distributions:status.incomplete')}
                                             </Tag>
                                         </Flex>

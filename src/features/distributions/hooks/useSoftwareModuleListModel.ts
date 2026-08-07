@@ -44,10 +44,14 @@ const { t } = useTranslation(['distributions', 'common']);
         setSoftwareModules: setSmPersistentState
     } = useListFilterStore();
 
-    const {
-        filters,
-        visibleColumns
-    } = smPersistentState;
+    const { visibleColumns } = smPersistentState;
+
+    // HawkBit exposes vendor in the model but not in SoftwareModuleFields for RSQL.
+    // Filter persisted state too, otherwise an older vendor filter still causes a 400.
+    const filters = useMemo(
+        () => smPersistentState.filters.filter(filter => filter.field !== 'vendor'),
+        [smPersistentState.filters]
+    );
 
     const setFilters = useCallback((newFilters: FilterValue[]) => {
         setSmPersistentState({ filters: newFilters });
@@ -64,7 +68,6 @@ const { t } = useTranslation(['distributions', 'common']);
         { key: 'name', label: t('list.columns.name'), type: 'text' },
         { key: 'version', label: t('list.columns.version'), type: 'text' },
         { key: 'typeName', label: t('list.columns.type'), type: 'text' },
-        { key: 'vendor', label: t('list.columns.vendor'), type: 'text' },
     ], [t]);
 
     /**
@@ -79,7 +82,7 @@ const { t } = useTranslation(['distributions', 'common']);
         });
 
         if (debouncedGlobalSearch) {
-            const searchFields = ['name', 'version', 'description', 'vendor'];
+            const searchFields = ['name', 'version', 'description'];
             const searchQuery = searchFields
                 .map(field => buildWildcardSearch(field, debouncedGlobalSearch))
                 .join(',');

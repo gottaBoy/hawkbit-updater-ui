@@ -11,6 +11,7 @@ import {
     ArrowRightOutlined,
 } from '@ant-design/icons';
 import EmergencyStopButton from '@/components/shared/EmergencyStopButton';
+import { interactiveCardStyles, metricCardStyles } from '@/components/shared/CardPrimitives';
 
 const { Text } = Typography;
 const { useToken } = theme;
@@ -33,20 +34,18 @@ const pulse = keyframes`
     100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
 `;
 
-const Container = styled.div<{ $status: HealthStatus; $token: GlobalToken }>`
-    background: ${props => props.$token.colorBgContainer};
-    border: 1px solid ${props => {
-        if (props.$status === 'CRITICAL') return props.$token.colorError;
-        if (props.$status === 'WARNING') return props.$token.colorWarning;
-        return props.$token.colorBorder;
-    }};
-    border-top: 5px solid ${props => {
+const Container = styled.div<{ $status: HealthStatus; $token: GlobalToken; $interactive?: boolean }>`
+    ${metricCardStyles}
+    --card-accent-color: ${props => {
         if (props.$status === 'CRITICAL') return props.$token.colorError;
         if (props.$status === 'WARNING') return props.$token.colorWarning;
         return props.$token.colorSuccess;
     }};
-    
-    border-radius: ${props => props.$token.borderRadiusLG}px;
+    border-color: ${props => {
+        if (props.$status === 'CRITICAL') return props.$token.colorErrorBorder;
+        if (props.$status === 'WARNING') return props.$token.colorWarningBorder;
+        return props.$token.colorBorderSecondary;
+    }};
     padding: 16px;
     display: flex;
     flex-direction: column;
@@ -54,16 +53,15 @@ const Container = styled.div<{ $status: HealthStatus; $token: GlobalToken }>`
     height: 100%;
     min-height: 0;
     overflow: hidden;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: ${props => props.$token.boxShadowTertiary};
+
+    ${props => props.$interactive && interactiveCardStyles}
 
     ${props => props.$status === 'CRITICAL' && css`
         animation: ${pulse} 2s infinite;
     `}
 
-    &:hover {
-        transform: translateY(-2px);
-        box-shadow: ${props => props.$token.boxShadow};
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
     }
 `;
 
@@ -268,6 +266,7 @@ export const HealthSummaryWidget: React.FC<HealthSummaryWidgetProps> = ({
         <Container
             $status={healthData.status}
             $token={token}
+            $interactive={isClickable}
             onClick={isClickable ? onAnalysisClick : undefined}
             onKeyDown={handleKeyDown}
             role={isClickable ? 'button' : undefined}

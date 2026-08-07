@@ -1,18 +1,22 @@
 import styled, { css } from 'styled-components';
-import { fadeIn, hoverLift, smoothTransition } from './animations';
+import {
+  interactiveCardStyles,
+  surfaceCardHoverStyles,
+  surfaceCardStyles,
+} from '@/components/shared/CardPrimitives';
+import { fadeIn } from './animations';
 
 /**
  * Enhanced Widget Styles for Dashboard
  * Provides consistent, beautiful card designs with improved accessibility
  */
 
-export const WidgetCard = styled.div<{ $variant?: 'default' | 'highlight' | 'glass' }>`
-  background: var(--ant-color-bg-container);
-  border-radius: 8px;
+export const WidgetCard = styled.div<{
+  $variant?: 'default' | 'highlight' | 'glass';
+  $interactive?: boolean;
+}>`
+  ${surfaceCardStyles}
   padding: 16px;
-  border: 1px solid var(--ant-color-border);
-  box-shadow: var(--shadow-sm);
-  ${smoothTransition()}
 
   @media (prefers-reduced-motion: no-preference) {
     animation: ${fadeIn} 0.4s ease-out;
@@ -40,10 +44,7 @@ export const WidgetCard = styled.div<{ $variant?: 'default' | 'highlight' | 'gla
     }
   }}
 
-  &:hover {
-    border-color: var(--ant-color-primary-border-hover);
-    box-shadow: var(--shadow-md);
-  }
+  ${({ $interactive }) => $interactive ? interactiveCardStyles : surfaceCardHoverStyles}
 `;
 
 export const WidgetHeader = styled.div<{ $withActions?: boolean }>`
@@ -258,18 +259,7 @@ export const WidgetError = styled.div`
 `;
 
 // Interactive widget that can be clicked
-export const InteractiveWidget = styled(WidgetCard)`
-  cursor: pointer;
-  ${hoverLift}
-
-  &:focus-visible {
-    outline: 2px solid var(--ant-color-primary);
-    outline-offset: 2px;
-  }
-
-  &:active {
-    transform: scale(0.98);
-  }
+export const InteractiveWidget = styled(WidgetCard).attrs({ $interactive: true })`
 `;
 
 // Compact widget for smaller spaces

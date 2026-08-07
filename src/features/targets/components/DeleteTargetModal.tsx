@@ -40,7 +40,7 @@ const DeleteTargetModal: React.FC<DeleteTargetModalProps> = ({
         >
             <Alert
                 type="warning"
-                message={t('common:messages.warning')}
+                title={t('common:messages.warning')}
                 description={
                     <>
                         {t('modal.deleteConfirm', { name: target?.controllerId })}

@@ -535,7 +535,7 @@ const LoginPage: React.FC = () => {
                             showIcon
                             closable
                             role="alert"
-                            message={loginError}
+                            title={loginError}
                             onClose={() => setLoginError(null)}
                             style={{ marginBottom: 18 }}
                         />

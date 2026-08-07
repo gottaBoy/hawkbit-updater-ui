@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Typography, Button, Flex, Skeleton, Progress, Tag } from 'antd';
+import { Typography, Button, Flex, Skeleton, Progress } from 'antd';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -35,6 +35,9 @@ import {
     OverviewListCard,
     IconBadge,
     BigNumber,
+    MetricCardContent,
+    MetricCardCopy,
+    MetricLabel,
     LiveIndicator,
     ChartLegendItem,
     ActivityItem,
@@ -51,8 +54,6 @@ import {
     LegendValue,
     SubtitleText,
     UpdatedText,
-    StatCaption,
-    ProgressThin,
     ChartTitle,
     ChartSubtitle,
     FlexFill,
@@ -228,43 +229,51 @@ const RolloutsOverview: React.FC<RolloutsOverviewProps> = ({ standalone = true }
             <OverviewScrollContent>
                 <TopRow>
                     <KPIGridContainer>
-                        <OverviewStatsCard $accentColor="var(--gradient-warning)" $delay={1} onClick={() => navigate('/rollouts/list')}>
+                        <OverviewStatsCard $accentColor="var(--ant-color-warning)" $delay={1} onClick={() => navigate('/rollouts/list')}>
                             {isLoading ? <Skeleton.Avatar active size={40} /> : (
-                                <Flex vertical align="center" gap={4}>
-                                    <IconBadge $theme="rollouts"><AppstoreOutlined /></IconBadge>
-                                    <BigNumber $color={COLORS.rollouts}>{totalRollouts}</BigNumber>
-                                    <StatCaption type="secondary">{t('overview.totalRollouts', 'Rollouts')}</StatCaption>
-                                </Flex>
+                                <MetricCardContent>
+                                    <MetricCardCopy>
+                                        <MetricLabel>{t('overview.totalRollouts', 'Rollouts')}</MetricLabel>
+                                        <BigNumber>{totalRollouts}</BigNumber>
+                                    </MetricCardCopy>
+                                    <IconBadge $color="var(--ant-color-warning)" $size={32}><AppstoreOutlined /></IconBadge>
+                                </MetricCardContent>
                             )}
                         </OverviewStatsCard>
 
-                        <OverviewStatsCard $accentColor="var(--gradient-info)" $delay={2} $pulse={runningRollouts > 0} onClick={() => navigate('/rollouts/list?status=running')}>
+                        <OverviewStatsCard $accentColor="var(--ant-color-info)" $delay={2} $pulse={runningRollouts > 0} onClick={() => navigate('/rollouts/list?status=running')}>
                             {isLoading ? <Skeleton.Avatar active size={40} /> : (
-                                <Flex vertical align="center" gap={4}>
-                                    <IconBadge $color="linear-gradient(135deg, var(--ant-color-info) 0%, var(--ant-color-info-active) 100%)"><RocketOutlined /></IconBadge>
-                                    <BigNumber $color={ROLLOUT_COLORS.running}>{runningRollouts}</BigNumber>
-                                    <StatCaption type="secondary">{t('actions:status.running', 'Running')}</StatCaption>
-                                </Flex>
+                                <MetricCardContent>
+                                    <MetricCardCopy>
+                                        <MetricLabel>{t('actions:status.running', 'Running')}</MetricLabel>
+                                        <BigNumber>{runningRollouts}</BigNumber>
+                                    </MetricCardCopy>
+                                    <IconBadge $color="var(--ant-color-info)" $size={32}><RocketOutlined /></IconBadge>
+                                </MetricCardContent>
                             )}
                         </OverviewStatsCard>
 
-                        <OverviewStatsCard $accentColor="var(--gradient-primary)" $delay={3} onClick={() => navigate('/actions')}>
+                        <OverviewStatsCard $accentColor="var(--ant-color-primary)" $delay={3} onClick={() => navigate('/actions')}>
                             {isLoading ? <Skeleton.Avatar active size={40} /> : (
-                                <Flex vertical align="center" gap={4}>
-                                    <IconBadge $color="linear-gradient(135deg, var(--ant-color-primary) 0%, var(--ant-color-primary-active) 100%)"><ThunderboltOutlined /></IconBadge>
-                                    <BigNumber $color="var(--ant-color-primary)">{totalActions}</BigNumber>
-                                    <StatCaption type="secondary">{t('common:nav.actions', 'Actions')}</StatCaption>
-                                </Flex>
+                                <MetricCardContent>
+                                    <MetricCardCopy>
+                                        <MetricLabel>{t('common:nav.actions', 'Actions')}</MetricLabel>
+                                        <BigNumber>{totalActions}</BigNumber>
+                                    </MetricCardCopy>
+                                    <IconBadge $color="var(--ant-color-primary)" $size={32}><ThunderboltOutlined /></IconBadge>
+                                </MetricCardContent>
                             )}
                         </OverviewStatsCard>
 
-                        <OverviewStatsCard $accentColor="var(--gradient-success)" $delay={4} onClick={() => navigate('/actions')}>
+                        <OverviewStatsCard $accentColor="var(--ant-color-success)" $delay={4} onClick={() => navigate('/actions')}>
                             {isLoading ? <Skeleton.Avatar active size={40} /> : (
-                                <Flex vertical align="center" gap={4}>
-                                    <IconBadge $color="linear-gradient(135deg, var(--ant-color-success) 0%, var(--ant-color-success-active) 100%)"><CheckCircleOutlined /></IconBadge>
-                                    <BigNumber $color={ACTION_COLORS.finished}>{successRate !== null ? `${successRate}%` : '-'}</BigNumber>
-                                    <ProgressThin percent={successRate ?? 0} size="small" strokeColor={ACTION_COLORS.finished} showInfo={false} />
-                                </Flex>
+                                <MetricCardContent>
+                                    <MetricCardCopy>
+                                        <MetricLabel>{t('actions:overview.successRate', 'Success Rate')}</MetricLabel>
+                                        <BigNumber>{successRate !== null ? `${successRate}%` : '-'}</BigNumber>
+                                    </MetricCardCopy>
+                                    <IconBadge $color="var(--ant-color-success)" $size={32}><CheckCircleOutlined /></IconBadge>
+                                </MetricCardContent>
                             )}
                         </OverviewStatsCard>
                     </KPIGridContainer>

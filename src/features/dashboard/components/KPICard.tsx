@@ -3,6 +3,7 @@ import { Card, Typography, Flex, Tag, Tooltip } from 'antd';
 import { ArrowUpOutlined, ArrowDownOutlined, MinusOutlined } from '@ant-design/icons';
 import styled, { keyframes } from 'styled-components';
 import { AreaChart, Area, ResponsiveContainer } from 'recharts';
+import { interactiveCardStyles, metricCardStyles } from '@/components/shared/CardPrimitives';
 
 const { Text } = Typography;
 
@@ -22,29 +23,11 @@ const shimmer = keyframes`
     100% { background-position: 200% 0; }
 `;
 
-const EnterpriseCard = styled(Card) <{ $accentColor?: string; $variant?: string }>`
+const EnterpriseCard = styled(Card) <{ $accentColor?: string; $variant?: string; $interactive?: boolean }>`
+    ${metricCardStyles}
+    --card-accent-color: ${props => props.$accentColor || 'var(--ant-color-primary)'};
     height: 100%;
-    position: relative;
-    overflow: hidden;
-    border: none;
-    border-radius: 8px;
-    box-shadow: var(--shadow-sm);
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    
-    &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 4px;
-        background: ${props => props.$accentColor || 'var(--gradient-primary)'};
-    }
-
-    &:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--shadow-xl);
-    }
+    ${props => props.$interactive && interactiveCardStyles}
 
     .ant-card-body {
         padding: 16px 20px;
@@ -63,7 +46,7 @@ const ValueText = styled.span<{ $size?: string }>`
     font-size: ${props => props.$size === 'large' ? '2.5rem' : '2rem'};
     font-weight: 700;
     line-height: 1.2;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
     color: var(--ant-color-text);
 `;
 
@@ -214,6 +197,7 @@ export const KPICard: React.FC<KPICardProps> = ({
     return (
         <EnterpriseCard
             $accentColor={accentColor}
+            $interactive={!!onClick}
             hoverable={!!onClick}
             onClick={onClick}
             style={{ cursor: onClick ? 'pointer' : 'default' }}
@@ -278,4 +262,3 @@ export const KPICard: React.FC<KPICardProps> = ({
         </EnterpriseCard>
     );
 };
-

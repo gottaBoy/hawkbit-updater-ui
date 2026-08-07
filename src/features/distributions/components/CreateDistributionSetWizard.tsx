@@ -73,7 +73,6 @@ const CreateDistributionSetWizard: React.FC<CreateDistributionSetWizardProps> = 
     const message = useMessage();
     const [basicInfoForm] = Form.useForm();
     const [metadataForm] = Form.useForm();
-    const [newModuleForm] = Form.useForm();
     const queryClient = useQueryClient();
 
     // DS Types
@@ -135,13 +134,12 @@ const CreateDistributionSetWizard: React.FC<CreateDistributionSetWizardProps> = 
         setCurrentStep(0);
         basicInfoForm.resetFields();
         metadataForm.resetFields();
-        newModuleForm.resetFields();
         setSelectedModuleIds([]);
         setNewlyCreatedIds([]);
         setIsModuleWizardVisible(false);
         setMetadataList([]);
         setCreationPhase('idle');
-    }, [basicInfoForm, metadataForm, newModuleForm]);
+    }, [basicInfoForm, metadataForm]);
 
     // Clear selection when DS type changes to prevent compatibility errors
     React.useEffect(() => {

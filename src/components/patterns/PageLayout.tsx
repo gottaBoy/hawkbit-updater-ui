@@ -1,5 +1,6 @@
 import { Card } from 'antd';
 import styled, { css } from 'styled-components';
+import { surfaceCardStyles } from '@/components/shared/CardPrimitives';
 
 const scrollStyles = css`
   overflow-y: auto;
@@ -75,11 +76,8 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
  * Consistent card styling for all pages
  */
 export const SectionCard = styled(Card)`
-    border-radius: 8px;
+    ${surfaceCardStyles}
     width: 100%;
-    border: 1px solid var(--border-color);
-    box-shadow: none;
-    background: var(--bg-container);
     position: relative;
     overflow: hidden;
 

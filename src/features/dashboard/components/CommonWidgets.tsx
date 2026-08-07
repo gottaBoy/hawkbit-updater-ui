@@ -148,7 +148,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
 
   return (
     <CardComponent {...cardProps}>
-      <WidgetCard>
+      <WidgetCard $interactive={!!onClick}>
         {isLoading ? (
           <WidgetLoading style={{ minHeight: '120px' }}>
             <Spin size="small" />
@@ -301,8 +301,8 @@ export const QuickActionCard: React.FC<QuickActionCardProps> = ({
   };
 
   return (
-    <WidgetCard 
-      style={{ cursor: 'pointer' }} 
+    <WidgetCard
+      $interactive
       onClick={action.onClick}
       onKeyDown={handleKeyDown}
       tabIndex={0}

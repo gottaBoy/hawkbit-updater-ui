@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useMemo } from 'react';
 import styled, { css } from 'styled-components';
-import { Typography, Button, Flex, Dropdown, Badge, Tooltip } from 'antd';
+import { Typography, Button, Flex, Dropdown, Badge, Grid, Tooltip } from 'antd';
 import { 
     ReloadOutlined, 
     DashboardOutlined, 
@@ -20,9 +20,9 @@ const EnterpriseHeader = styled.div`
     position: relative;
     padding: ${SPACING[3]} ${SPACING[4]};
     border-radius: 8px;
-    background: var(--ant-color-bg-container);
-    border: 1px solid var(--ant-color-border);
-    box-shadow: ${SHADOWS.md};
+    background: var(--dashboard-surface, var(--ant-color-bg-container));
+    border: 1px solid var(--dashboard-border-subtle, var(--ant-color-border));
+    box-shadow: var(--dashboard-shadow-raised, ${SHADOWS.md});
     margin-bottom: 0;
     transition: ${TRANSITIONS.default};
 
@@ -138,8 +138,8 @@ const StatCard = styled.button<{ $tone?: 'neutral' | 'good' | 'warn' | 'info' | 
     position: relative;
     padding: ${SPACING[2]} ${SPACING[3]};
     border-radius: 8px;
-    background: var(--ant-color-bg-container);
-    border: 1px solid var(--ant-color-border);
+    background: var(--dashboard-surface-inset, var(--ant-color-bg-container));
+    border: 1px solid var(--dashboard-border-subtle, var(--ant-color-border));
     cursor: pointer;
     transition: ${TRANSITIONS.default};
     overflow: hidden;
@@ -170,7 +170,7 @@ const StatCard = styled.button<{ $tone?: 'neutral' | 'good' | 'warn' | 'info' | 
     }
 
     &:hover {
-        box-shadow: ${SHADOWS.md};
+        box-shadow: var(--dashboard-shadow-raised, ${SHADOWS.md});
         border-color: var(--ant-color-primary-border);
 
         &::before {
@@ -206,7 +206,7 @@ const StatCard = styled.button<{ $tone?: 'neutral' | 'good' | 'warn' | 'info' | 
                 case 'warn': return 'rgba(245, 158, 11, 0.05)';
                 case 'error': return 'rgba(220, 38, 38, 0.05)';
                 case 'info': return 'rgba(59, 130, 246, 0.05)';
-                default: return 'var(--ant-color-bg-container)';
+                default: return 'var(--dashboard-surface-inset, var(--ant-color-bg-container))';
             }
         }};
     `}
@@ -252,8 +252,8 @@ const MetaInfo = styled(Flex)`
     gap: ${SPACING[2]};
     padding: ${SPACING[1]} ${SPACING[2]};
     border-radius: 6px;
-    background: var(--ant-color-bg-container);
-    border: 1px solid var(--ant-color-border);
+    background: var(--dashboard-surface-inset, var(--ant-color-bg-container));
+    border: 1px solid var(--dashboard-border-subtle, var(--ant-color-border));
 `;
 
 const ActionButton = styled(Button)`
@@ -301,6 +301,7 @@ export const DashboardHeader = React.memo<DashboardHeaderProps>(({
     onSettingsClick,
 }) => {
     const { t } = useTranslation(['dashboard', 'common']);
+    const screens = Grid.useBreakpoint();
     const [hoveredStat, setHoveredStat] = useState<string | null>(null);
 
     const mobileStatsMenuItems = useMemo(() => stats.map(stat => ({
@@ -340,23 +341,26 @@ export const DashboardHeader = React.memo<DashboardHeaderProps>(({
                 </TitleSection>
 
                 <ActionsBar>
-                    <WebSocketIndicator showLabel={true} />
+                    <WebSocketIndicator showLabel={!!screens.sm} />
 
-                    <MobileStatsButton
-                        icon={<DashboardOutlined />}
-                        type="default"
+                    <Dropdown
+                        menu={{ items: mobileStatsMenuItems }}
+                        trigger={['click']}
+                        placement="bottomRight"
                     >
-                        <Dropdown
-                            menu={{ items: mobileStatsMenuItems }}
-                            trigger={['click']}
-                            placement="bottomRight"
+                        <MobileStatsButton
+                            icon={<DashboardOutlined />}
+                            type="default"
+                            aria-label={t('quick.stats')}
                         >
-                            <Flex align="center" gap={4}>
-                                <span>{t('quick.stats')}</span>
-                                <DownOutlined style={{ fontSize: '12px' }} />
-                            </Flex>
-                        </Dropdown>
-                    </MobileStatsButton>
+                            {screens.sm && (
+                                <Flex align="center" gap={4}>
+                                    <span>{t('quick.stats')}</span>
+                                    <DownOutlined style={{ fontSize: '12px' }} />
+                                </Flex>
+                            )}
+                        </MobileStatsButton>
+                    </Dropdown>
 
                     <MetaInfo>
                         {onRefresh && (

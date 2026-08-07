@@ -10,7 +10,7 @@ import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import dayjs from 'dayjs';
 import { StandardModal } from '@/components/patterns';
-import { List, Typography, Flex, Button, Card, Tag } from 'antd';
+import { Typography, Flex, Button, Card, Tag, Empty } from 'antd';
 import { useTranslation } from 'react-i18next';
 import type { MgmtAction, MgmtRolloutResponseBody } from '@/api/generated/model';
 
@@ -167,13 +167,19 @@ export const ActionRequiredDetailsModal: React.FC<ActionRequiredDetailsModalProp
             ]}
             width={600}
         >
-            <List
-                dataSource={items}
-                renderItem={(item) => type === 'DELAYED' 
-                    ? renderActionItem(item as MgmtAction) 
-                    : renderRolloutItem(item as MgmtRolloutResponseBody)}
-                locale={{ emptyText: t('common:messages.noData') }}
-            />
+            {items.length > 0 ? (
+                <div>
+                    {items.map((item) => (
+                        <React.Fragment key={item.id}>
+                            {type === 'DELAYED'
+                                ? renderActionItem(item as MgmtAction)
+                                : renderRolloutItem(item as MgmtRolloutResponseBody)}
+                        </React.Fragment>
+                    ))}
+                </div>
+            ) : (
+                <Empty description={t('common:messages.noData')} />
+            )}
         </StandardModal>
     );
 };

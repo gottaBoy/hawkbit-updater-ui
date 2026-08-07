@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Flex, Typography, Skeleton, List } from 'antd';
+import { Flex, Typography, Skeleton } from 'antd';
 import { FieldTimeOutlined } from '@ant-design/icons';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
@@ -104,51 +104,56 @@ export const TargetRequestDelayWidget: React.FC<TargetRequestDelayWidgetProps> =
 
                         <div style={{ overflowY: 'auto', flex: 1, paddingRight: 4 }}>
                             {topDelayedTargets.length > 0 ? (
-                                <List
-                                    size="small"
-                                    split={false}
-                                    dataSource={topDelayedTargets}
-                                    renderItem={(item) => {
+                                <Flex vertical gap={4}>
+                                    {topDelayedTargets.map((item) => {
                                         const isHighDelay = item.delay > 24 * 60 * 60 * 1000;
                                         const isMediumDelay = item.delay > 60 * 60 * 1000;
                                         const delayColor = isHighDelay ? 'var(--ant-color-error)' : isMediumDelay ? 'var(--ant-color-warning)' : 'var(--ant-color-success)';
 
                                         return (
-                                            <List.Item style={{ padding: '2px 0', border: 'none' }}>
-                                                <DelayItem
-                                                    $color={delayColor}
-                                                    onClick={() => navigate(`/targets/${item.controllerId}`)}
-                                                >
-                                                    <Flex align="center" gap={8} style={{ flex: 1, minWidth: 0 }}>
-                                                        <div style={{
-                                                            width: 5,
-                                                            height: 5,
-                                                            borderRadius: '50%',
-                                                            background: delayColor,
-                                                            flexShrink: 0
-                                                        }} />
-                                                        <Text strong ellipsis style={{ fontSize: 'var(--ant-font-size-sm)', flex: 1, fontFamily: 'var(--font-mono)' }}>
-                                                            {item.name}
-                                                        </Text>
-                                                    </Flex>
-                                                    <Flex align="center" gap={8}>
-                                                        <Text style={{
-                                                            fontSize: 'var(--ant-font-size-sm)',
-                                                            fontWeight: 600,
-                                                            color: delayColor,
-                                                            fontFamily: 'var(--font-mono)'
-                                                        }}>
-                                                            {formatDuration(item.delay)}
-                                                        </Text>
-                                                        <Text type="secondary" style={{ fontSize: 9, fontFamily: 'var(--font-mono)' }}>
-                                                            {item.lastRequestAt ? dayjs(item.lastRequestAt).format('HH:mm') : '-'}
-                                                        </Text>
-                                                    </Flex>
-                                                </DelayItem>
-                                            </List.Item>
+                                            <DelayItem
+                                                key={item.controllerId}
+                                                $color={delayColor}
+                                                onClick={() => navigate(`/targets/${item.controllerId}`)}
+                                                onKeyDown={(event) => {
+                                                    if (event.key === 'Enter' || event.key === ' ') {
+                                                        event.preventDefault();
+                                                        navigate(`/targets/${item.controllerId}`);
+                                                    }
+                                                }}
+                                                role="button"
+                                                tabIndex={0}
+                                                aria-label={item.name}
+                                            >
+                                                <Flex align="center" gap={8} style={{ flex: 1, minWidth: 0 }}>
+                                                    <div style={{
+                                                        width: 5,
+                                                        height: 5,
+                                                        borderRadius: '50%',
+                                                        background: delayColor,
+                                                        flexShrink: 0
+                                                    }} />
+                                                    <Text strong ellipsis style={{ fontSize: 'var(--ant-font-size-sm)', flex: 1, fontFamily: 'var(--font-mono)' }}>
+                                                        {item.name}
+                                                    </Text>
+                                                </Flex>
+                                                <Flex align="center" gap={8}>
+                                                    <Text style={{
+                                                        fontSize: 'var(--ant-font-size-sm)',
+                                                        fontWeight: 600,
+                                                        color: delayColor,
+                                                        fontFamily: 'var(--font-mono)'
+                                                    }}>
+                                                        {formatDuration(item.delay)}
+                                                    </Text>
+                                                    <Text type="secondary" style={{ fontSize: 9, fontFamily: 'var(--font-mono)' }}>
+                                                        {item.lastRequestAt ? dayjs(item.lastRequestAt).format('HH:mm') : '-'}
+                                                    </Text>
+                                                </Flex>
+                                            </DelayItem>
                                         );
-                                    }}
-                                />
+                                    })}
+                                </Flex>
                             ) : (
                                 <Flex justify="center" align="center" style={{ height: '100%' }}>
                                     <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>{t('common:messages.noData')}</Text>

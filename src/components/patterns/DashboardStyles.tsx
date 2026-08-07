@@ -38,6 +38,16 @@ export {
 };
 
 export const DashboardSurface = styled.div`
+    --dashboard-page-bg: transparent;
+    --dashboard-surface: var(--ant-color-bg-container);
+    --dashboard-surface-raised: var(--ant-color-fill-quaternary);
+    --dashboard-surface-inset: var(--ant-color-fill-quaternary);
+    --dashboard-surface-hover: var(--ant-color-fill-tertiary);
+    --dashboard-border: var(--ant-color-border);
+    --dashboard-border-subtle: var(--ant-color-border-secondary);
+    --dashboard-shadow: var(--shadow-sm);
+    --dashboard-shadow-raised: var(--shadow-md);
+
     position: relative;
     display: flex;
     flex-direction: column;
@@ -45,11 +55,25 @@ export const DashboardSurface = styled.div`
     min-height: 100%;
     flex: 1;
     isolation: isolate;
+    background: var(--dashboard-page-bg);
+
+    [data-theme='dark'] & {
+        --dashboard-page-bg: #0d1218;
+        --dashboard-surface: #161d25;
+        --dashboard-surface-raised: #1b242e;
+        --dashboard-surface-inset: #111820;
+        --dashboard-surface-hover: #202b36;
+        --dashboard-border: #344150;
+        --dashboard-border-subtle: #283440;
+        --dashboard-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
+        --dashboard-shadow-raised: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
 
     /* Modern card styles */
     .ant-card {
-        border: 1px solid var(--ant-color-border);
-        box-shadow: none;
+        background: var(--dashboard-surface);
+        border: 1px solid var(--dashboard-border-subtle);
+        box-shadow: var(--dashboard-shadow);
         border-radius: 8px;
         display: flex;
         flex-direction: column;
@@ -60,11 +84,13 @@ export const DashboardSurface = styled.div`
     }
 
     .ant-card:hover {
-        border-color: var(--ant-color-primary-border-hover);
+        border-color: var(--dashboard-border);
+        box-shadow: var(--dashboard-shadow-raised);
     }
 
     .ant-card-head {
-        border-bottom: 1px solid var(--ant-color-border-secondary);
+        background: var(--dashboard-surface);
+        border-bottom: 1px solid var(--dashboard-border-subtle);
         padding: 12px 16px;
         min-height: auto;
     }

@@ -90,7 +90,12 @@ export const InfiniteSearchResults: React.FC<InfiniteSearchResultsProps> = ({
                     $isClickable
                     onClick={() => handleNavigate(`${pathPrefix}/${item.controllerId || item.id}`)}
                 >
-                    <IconWrapper $bgColor={categoryColor.bg} $iconColor="white">{icon}</IconWrapper>
+                    <IconWrapper
+                        $bgColor={categoryColor.bg}
+                        $iconColor={categoryColor.resultIcon || 'white'}
+                    >
+                        {icon}
+                    </IconWrapper>
                     <ResultInfo>
                         <ResultTitle>{item.name || item.controllerId}</ResultTitle>
                         <ResultSubtitle>{item.description || item.version || item.controllerId}</ResultSubtitle>

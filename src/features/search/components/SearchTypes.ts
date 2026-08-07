@@ -20,6 +20,7 @@ export interface PagedListGeneric {
 export interface CategoryColor {
     bg: string;
     icon: string;
+    resultIcon?: string;
 }
 
 export interface InfiniteSearchResultsProps {

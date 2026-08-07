@@ -224,7 +224,7 @@ const BulkEditMetadataModal: React.FC<BulkEditMetadataModalProps> = ({
 
                         {mode === 'replace' && (
                             <Alert
-                                message={t('bulkEdit.replaceWarning')}
+                                title={t('bulkEdit.replaceWarning')}
                                 type="warning"
                                 showIcon
                                 icon={<WarningOutlined />}
@@ -333,7 +333,7 @@ const BulkEditMetadataModal: React.FC<BulkEditMetadataModalProps> = ({
                                 ) : (
                                     <>
                                         <Alert
-                                            message={t('bulkEdit.partialCompleteTitle')}
+                                            title={t('bulkEdit.partialCompleteTitle')}
                                             description={t('bulkEdit.partialCompleteDesc')}
                                             type="warning"
                                             showIcon

@@ -50,7 +50,7 @@ const AutoConfirmTab: React.FC<AutoConfirmTabProps> = ({
         <Card>
             <Alert
                 type={isActive ? 'success' : 'info'}
-                message={
+                title={
                     isActive
                         ? t('autoConfirm.enabled')
                         : t('autoConfirm.disabled')

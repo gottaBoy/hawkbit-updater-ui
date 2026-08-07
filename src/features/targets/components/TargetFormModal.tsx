@@ -112,7 +112,7 @@ const TargetFormModal: React.FC<TargetFormModalProps> = ({
                 {isEdit && (
                     <InfoAlert
                         type="info"
-                        message={t('form.controllerIdHelp')}
+                        title={t('form.controllerIdHelp')}
                     />
                 )}
 

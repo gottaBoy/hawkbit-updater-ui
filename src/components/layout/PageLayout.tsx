@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import { Card } from 'antd';
+import { surfaceCardStyles } from '@/components/shared/CardPrimitives';
 
 export const PageContainer = styled.div`
     display: flex;
@@ -23,7 +24,7 @@ export const HeaderRow = styled.div`
 `;
 
 export const SectionCard = styled(Card)`
-    border-radius: var(--ant-border-radius-lg, 8px);
+    ${surfaceCardStyles}
     width: 100%;
     
     .ant-card-head {

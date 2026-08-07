@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Modal, Input, Button, Upload, Divider, Typography,  Space, Card, Alert } from 'antd';
+import { Modal, Input, Button, Upload, Divider, Typography, Space, Alert } from 'antd';
 import { useMessage } from '@/hooks/useMessage';
 import { UploadOutlined, DeleteOutlined, LinkOutlined, SaveOutlined } from '@ant-design/icons';
 import { useThemeStore } from '@/stores/useThemeStore';
@@ -151,7 +151,7 @@ export const UISettingsModal: React.FC<UISettingsModalProps> = ({ open, onClose 
                 </div>
 
                 <Alert
-                    message={t('uiSettings.storageNote')}
+                    title={t('uiSettings.storageNote')}
                     description={t('uiSettings.storageNoteDesc')}
                     type="info"
                     showIcon

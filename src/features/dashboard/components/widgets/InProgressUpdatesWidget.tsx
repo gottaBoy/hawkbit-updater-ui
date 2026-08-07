@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Flex, Typography, Skeleton, Tag, Button, Tooltip, Empty,  Space, theme } from 'antd';
+import { Flex, Typography, Skeleton, Tag, Button, Tooltip, Empty, Space, theme } from 'antd';
 import { useMessage } from '@/hooks/useMessage';
 import type { GlobalToken } from 'antd';
 import {
@@ -17,7 +17,7 @@ import { useCancelAction, useGetActionStatusList } from '@/api/generated/targets
 import { useQueryClient } from '@tanstack/react-query';
 import type { MgmtTarget, MgmtAction, MgmtActionStatus } from '@/api/generated/model';
 import type { UseMutationResult } from '@tanstack/react-query';
-import { Popover, List } from 'antd';
+import { Popover } from 'antd';
 import { useLanguageStore } from '@/stores/useLanguageStore';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
@@ -25,6 +25,7 @@ import 'dayjs/locale/en';
 import { getStatusLabel, translateStatusMessage, isActionCanceled, isActionInProgress } from '@/utils/statusUtils';
 import { DATE_FORMATS } from '@/constants/config';
 import { isActive } from '@/entities';
+import { actionCardStyles } from '@/components/shared/CardPrimitives';
 
 dayjs.extend(relativeTime);
 
@@ -32,15 +33,13 @@ const { Text } = Typography;
 const { useToken } = theme;
 
 const ActivityCard = styled.div<{ $status: 'info' | 'warning' | 'error'; $token: GlobalToken }>`
+    ${actionCardStyles}
     padding: 12px;
-    background: ${props => props.$token.colorBgContainer};
-    border-radius: ${props => props.$token.borderRadius}px;
-    border: 1px solid ${props => {
+    border-color: ${props => {
         if (props.$status === 'error') return props.$token.colorErrorBorder;
         if (props.$status === 'warning') return props.$token.colorWarningBorder;
         return props.$token.colorBorderSecondary;
     }};
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
 
@@ -58,11 +57,6 @@ const ActivityCard = styled.div<{ $status: 'info' | 'warning' | 'error'; $token:
         }};
     }
 
-    &:hover {
-        border-color: ${props => props.$token.colorPrimary};
-        box-shadow: ${props => props.$token.boxShadowSecondary};
-        transform: translateY(-2px);
-    }
 `;
 
 const IconBadge = styled.div<{ $theme: string; $token: GlobalToken }>`
@@ -224,11 +218,11 @@ item,
                 {t('actions:history.title', 'Action History')}
             </Text>
             <div style={{ maxHeight: 300, overflowY: 'auto' }}>
-                <List
-                    size="small"
-                    dataSource={sortedHistory}
-                    renderItem={(status: MgmtActionStatus) => (
-                        <List.Item style={{ padding: '8px 0', borderBottom: `1px dashed ${token.colorBorderSecondary}` }}>
+                {sortedHistory.length > 0 ? sortedHistory.map((status: MgmtActionStatus, index) => (
+                    <div
+                        key={`${status.type || 'status'}-${status.timestamp || status.reportedAt || index}`}
+                        style={{ padding: '8px 0', borderBottom: `1px dashed ${token.colorBorderSecondary}` }}
+                    >
                             <Flex vertical gap={4} style={{ width: '100%' }}>
                                 <Flex justify="space-between" align="center">
                                     <Tag color="blue" style={{ fontSize: token.fontSizeSM, margin: 0, fontWeight: 600 }}>
@@ -255,10 +249,13 @@ item,
                                     </div>
                                 )}
                             </Flex>
-                        </List.Item>
-                    )}
-                    locale={{ emptyText: t('actions:statusHistoryEmpty') }}
-                />
+                    </div>
+                )) : (
+                    <Empty
+                        image={Empty.PRESENTED_IMAGE_SIMPLE}
+                        description={t('actions:statusHistoryEmpty')}
+                    />
+                )}
             </div>
         </div>
     );

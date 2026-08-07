@@ -2,11 +2,13 @@ import React from 'react';
 import styled from 'styled-components';
 
 const Mark = styled.mark`
-    padding: 0;
-    background-color: var(--ant-color-warning-bg);
-    color: inherit;
-    border-radius: var(--ant-border-radius-xs);
-    box-shadow: inset 0 -1px 0 var(--ant-color-warning-border);
+    && {
+        padding: 0 1px;
+        background-color: var(--search-highlight-bg);
+        color: inherit;
+        border-radius: var(--ant-border-radius-xs);
+        box-shadow: inset 0 -1px 0 var(--search-highlight-border);
+    }
 `;
 
 interface HighlighterProps {

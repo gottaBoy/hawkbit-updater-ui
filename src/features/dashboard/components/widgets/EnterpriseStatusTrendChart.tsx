@@ -23,10 +23,11 @@ import dayjs from 'dayjs';
 import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
 import type { MgmtAction, MgmtRolloutResponseBody } from '@/api/generated/model';
+import { surfaceCardHoverStyles, surfaceCardStyles } from '@/components/shared/CardPrimitives';
 
 dayjs.extend(isSameOrAfter);
 dayjs.extend(isSameOrBefore);
-import { DASHBOARD_COLORS, TYPOGRAPHY, SPACING, SHADOWS, TRANSITIONS, CHART_CONFIG } from '@/theme/dashboard-design-system';
+import { DASHBOARD_COLORS, TYPOGRAPHY, SPACING, SHADOWS, CHART_CONFIG } from '@/theme/dashboard-design-system';
 
 const { Text } = Typography;
 
@@ -56,21 +57,13 @@ interface EnterpriseStatusTrendChartProps {
 }
 
 const ChartContainer = styled.div`
-    background: var(--ant-color-bg-container);
-    border-radius: 8px;
+    ${surfaceCardStyles}
+    ${surfaceCardHoverStyles}
     padding: ${SPACING[5]};
-    border: 1px solid var(--ant-color-border);
-    box-shadow: ${SHADOWS.base};
     height: 100%;
     display: flex;
     flex-direction: column;
     gap: ${SPACING[4]};
-    transition: ${TRANSITIONS.default};
-
-    &:hover {
-        box-shadow: ${SHADOWS.md};
-        border-color: var(--ant-color-primary-border);
-    }
 `;
 
 const ChartHeader = styled(Flex)`

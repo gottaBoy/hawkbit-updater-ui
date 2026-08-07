@@ -22,6 +22,7 @@ import { useResume, usePause, useStart } from '@/api/generated/rollouts/rollouts
 import { useQueryClient } from '@tanstack/react-query';
 import type { MgmtRolloutResponseBody } from '@/api/generated/model';
 import { RolloutDrilldown } from './RolloutDrilldown';
+import { actionCardStyles } from '@/components/shared/CardPrimitives';
 
 const { Text } = Typography;
 
@@ -41,21 +42,13 @@ const ROLLOUT_COLORS = {
 };
 
 const ActivityItem = styled.div`
+    ${actionCardStyles}
     display: flex;
     flex-direction: column;
     padding: 12px;
-    cursor: pointer;
     height: 100%;
     width: 100%;
-    background: var(--ant-color-fill-quaternary);
-    border-radius: 8px;
-    border: 1px solid var(--ant-color-border-secondary);
-    transition: all 0.2s ease;
     gap: 8px;
-
-    &:hover {
-        background: var(--ant-color-fill-tertiary);
-    }
 `;
 
 const ListBody = styled.div`

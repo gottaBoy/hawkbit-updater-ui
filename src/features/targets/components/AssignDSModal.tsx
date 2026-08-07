@@ -207,7 +207,7 @@ const AssignDSModal: React.FC<AssignDSModalProps> = ({
                 <Alert
                     type="info"
                     showIcon
-                    message={
+                    title={
                         <Flex justify="space-between" align="center">
                             <span>
                                 {t('assign.targetLabel')} <Text strong code>{targetId}</Text>
@@ -453,7 +453,7 @@ const AssignDSModal: React.FC<AssignDSModalProps> = ({
                 {!canForced && (
                     <Alert
                         type="warning"
-                        message={t('assign.forcedWarning')}
+                        title={t('assign.forcedWarning')}
                         style={{ marginTop: 16 }}
                     />
                 )}
@@ -463,4 +463,3 @@ const AssignDSModal: React.FC<AssignDSModalProps> = ({
 };
 
 export default AssignDSModal;
-

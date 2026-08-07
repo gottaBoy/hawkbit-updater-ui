@@ -7,6 +7,12 @@ import {
     ClockCircleOutlined,
     LockOutlined,
 } from '@ant-design/icons';
+import {
+    actionCardStyles,
+    entityCardStyles,
+    surfaceCardHoverStyles,
+    surfaceCardStyles,
+} from '@/components/shared/CardPrimitives';
 
 const { Text, Title } = Typography;
 
@@ -18,9 +24,8 @@ interface ActionRequiredWidgetProps {
 }
 
 const Container = styled.div`
-    background: var(--ant-color-bg-container);
-    border: 1px solid var(--ant-color-border-secondary);
-    border-radius: 8px;
+    ${surfaceCardStyles}
+    ${surfaceCardHoverStyles}
     padding: 16px;
     display: flex;
     flex-direction: column;
@@ -45,16 +50,12 @@ const IconBadge = styled.div<{ $hasItems: boolean }>`
     color: ${props => props.$hasItems ? 'var(--ant-color-error)' : 'var(--ant-color-success)'};
 `;
 
-const ItemRow = styled(List.Item)`
+const ItemRow = styled(List.Item)<{ $interactive?: boolean }>`
+    ${entityCardStyles}
     padding: 8px 10px !important;
-    border-radius: 8px;
-    transition: all 0.2s ease;
-    cursor: pointer;
     margin: 4px 0;
 
-    &:hover {
-        background: var(--ant-color-fill-quaternary);
-    }
+    ${props => props.$interactive && actionCardStyles}
 `;
 
 export const ActionRequiredWidget: React.FC<ActionRequiredWidgetProps> = ({
@@ -118,12 +119,13 @@ export const ActionRequiredWidget: React.FC<ActionRequiredWidgetProps> = ({
                     ]}
                     renderItem={item => (
                         <ItemRow
-                            onClick={() => onActionClick?.(item.type)}
-                            onKeyDown={handleRowKeyDown(item.type)}
-                            role="button"
-                            tabIndex={0}
+                            $interactive={!!onActionClick}
+                            onClick={onActionClick ? () => onActionClick(item.type) : undefined}
+                            onKeyDown={onActionClick ? handleRowKeyDown(item.type) : undefined}
+                            role={onActionClick ? 'button' : undefined}
+                            tabIndex={onActionClick ? 0 : undefined}
                             aria-label={item.label}
-                            className="dashboard-clickable"
+                            className={onActionClick ? 'dashboard-clickable' : undefined}
                         >
                             <List.Item.Meta
                                 avatar={

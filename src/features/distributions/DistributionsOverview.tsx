@@ -32,6 +32,9 @@ import {
     OverviewListCard,
     IconBadge,
     BigNumber,
+    MetricCardContent,
+    MetricCardCopy,
+    MetricLabel,
     LiveIndicator,
     ChartLegendItem,
     ActivityItem,
@@ -214,71 +217,71 @@ const DistributionsOverview: React.FC<DistributionsOverviewProps> = ({ standalon
             <TopRow>
                 <KPIGridContainer>
                     <OverviewStatsCard
-                        $accentColor="linear-gradient(135deg, var(--ant-color-primary) 0%, var(--ant-color-primary-active) 100%)"
+                        $accentColor="var(--ant-color-primary)"
                         $delay={1}
                         onClick={() => navigate('/distributions/sets')}
                     >
                         {isLoading ? <Skeleton.Avatar active size={40} /> : (
-                            <Flex vertical align="center" gap={4}>
-                                <IconBadge $theme="distributions">
+                            <MetricCardContent>
+                                <MetricCardCopy>
+                                    <MetricLabel>{t('overview.distributionSets')}</MetricLabel>
+                                    <BigNumber>{setsCount}</BigNumber>
+                                </MetricCardCopy>
+                                <IconBadge $color="var(--ant-color-primary)" $size={32}>
                                     <AppstoreOutlined />
                                 </IconBadge>
-                                <BigNumber $color={COLORS.distributions}>{setsCount}</BigNumber>
-                                <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)', textAlign: 'center' }}>
-                                    {t('overview.distributionSets')}
-                                </Text>
-                            </Flex>
+                            </MetricCardContent>
                         )}
                     </OverviewStatsCard>
                     <OverviewStatsCard
-                        $accentColor="linear-gradient(135deg, var(--ant-color-primary) 0%, var(--ant-color-primary-active) 100%)"
+                        $accentColor="var(--ant-color-primary)"
                         $delay={2}
                         onClick={() => navigate('/distributions/modules')}
                     >
                         {isLoading ? <Skeleton.Avatar active size={40} /> : (
-                            <Flex vertical align="center" gap={4}>
-                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-primary) 0%, var(--ant-color-primary-active) 100%)">
+                            <MetricCardContent>
+                                <MetricCardCopy>
+                                    <MetricLabel>{t('overview.softwareModules')}</MetricLabel>
+                                    <BigNumber>{modulesCount}</BigNumber>
+                                </MetricCardCopy>
+                                <IconBadge $color="var(--ant-color-primary)" $size={32}>
                                     <CodeOutlined />
                                 </IconBadge>
-                                <BigNumber $color="var(--ant-color-primary)">{modulesCount}</BigNumber>
-                                <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)', textAlign: 'center' }}>
-                                    {t('overview.softwareModules')}
-                                </Text>
-                            </Flex>
+                            </MetricCardContent>
                         )}
                     </OverviewStatsCard>
                     <OverviewStatsCard
-                        $accentColor="linear-gradient(135deg, var(--ant-color-success) 0%, var(--ant-color-success-active) 100%)"
+                        $accentColor="var(--ant-color-success)"
                         $delay={3}
                         onClick={() => navigate('/distributions/sets')}
                     >
                         {isLoading ? <Skeleton.Avatar active size={40} /> : (
-                            <Flex vertical align="center" gap={4}>
-                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-success) 0%, var(--ant-color-success-active) 100%)">
+                            <MetricCardContent>
+                                <MetricCardCopy>
+                                    <MetricLabel>{t('overview.tags')}</MetricLabel>
+                                    <BigNumber>{tagsCount}</BigNumber>
+                                </MetricCardCopy>
+                                <IconBadge $color="var(--ant-color-success)" $size={32}>
                                     <TagsOutlined />
                                 </IconBadge>
-                                <BigNumber $color="var(--ant-color-success)">{tagsCount}</BigNumber>
-                                <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)', textAlign: 'center' }}>
-                                    {t('overview.tags')}
-                                </Text>
-                            </Flex>
+                            </MetricCardContent>
                         )}
                     </OverviewStatsCard>
                     <OverviewStatsCard
-                        $accentColor="linear-gradient(135deg, var(--ant-color-warning) 0%, var(--ant-color-warning-active) 100%)"
+                        $accentColor="var(--ant-color-warning)"
                         $delay={4}
                         onClick={() => navigate('/distributions/sets')}
                     >
                         {isLoading ? <Skeleton.Avatar active size={40} /> : (
-                            <Flex vertical align="center" gap={4}>
-                                <IconBadge $color="linear-gradient(135deg, var(--ant-color-warning) 0%, var(--ant-color-warning-active) 100%)">
+                            <MetricCardContent>
+                                <MetricCardCopy>
+                                    <MetricLabel>{t('overview.types')}</MetricLabel>
+                                    <BigNumber>{typesCount}</BigNumber>
+                                </MetricCardCopy>
+                                <IconBadge $color="var(--ant-color-warning)" $size={32}>
                                     <BlockOutlined />
                                 </IconBadge>
-                                <BigNumber $color="var(--ant-color-warning)">{typesCount}</BigNumber>
-                                <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)', textAlign: 'center' }}>
-                                    {t('overview.types')}
-                                </Text>
-                            </Flex>
+                            </MetricCardContent>
                         )}
                     </OverviewStatsCard>
                 </KPIGridContainer>

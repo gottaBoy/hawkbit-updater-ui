@@ -3,6 +3,12 @@ import styled, { css } from 'styled-components';
 import { Card, Typography } from 'antd';
 
 import { fadeInUp, pulse, shimmer, IconBadge as SharedIconBadge } from './CommonStyles';
+import {
+    interactiveCardStyles,
+    metricCardStyles,
+    surfaceCardHoverStyles,
+    surfaceCardStyles,
+} from './CardPrimitives';
 
 export { fadeInUp, pulse, shimmer };
 
@@ -137,7 +143,7 @@ export const BottomRow = styled.div`
 export const KPIGridContainer = styled.div`
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-auto-rows: minmax(104px, auto);
+    grid-auto-rows: minmax(77px, auto);
     gap: 12px;
     width: 100%;
 
@@ -146,8 +152,13 @@ export const KPIGridContainer = styled.div`
     }
 
     @media (max-width: 640px) {
-        grid-template-columns: minmax(0, 1fr);
-        grid-auto-rows: minmax(96px, auto);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: minmax(77px, auto);
+        gap: 10px;
+
+        .ant-card-body {
+            padding: 12px;
+        }
     }
 `;
 
@@ -171,54 +182,58 @@ export const ChartsContainer = styled.div`
 
 // Card Components - 심플하고 깔끔한 스타일
 export const OverviewStatsCard = styled(Card) <{ $accentColor?: string; $delay?: number; $pulse?: boolean }>`
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    background: var(--bg-container);
-    box-shadow: var(--shadow-sm);
-    transition: border-color var(--transition-normal) ease,
-        background-color var(--transition-normal) ease;
-    position: relative;
-    overflow: hidden;
+    ${metricCardStyles}
+    --card-accent-color: ${props => props.$accentColor || 'var(--ant-color-primary)'};
     animation: ${fadeInUp} 0.4s var(--transition-gentle) both;
     animation-delay: ${props => (props.$delay || 0) * 0.05}s;
-    cursor: pointer;
+    cursor: ${props => props.onClick ? 'pointer' : 'default'};
     height: 100%;
 
-    &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 3px;
-        background: ${props => props.$accentColor || 'var(--ant-color-primary)'};
-        opacity: 0.15;
-    }
-
-    &:hover {
-        border-color: var(--ant-color-primary-border);
-        
-        &::before {
-            opacity: 1;
-        }
-    }
+    ${props => props.onClick && interactiveCardStyles}
 
     .ant-card-body {
-        padding: 12px 16px;
+        padding: 12px 14px;
         height: 100%;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        align-items: center;
+        align-items: stretch;
         gap: 4px;
     }
 `;
 
+export const MetricCardContent = styled.div`
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 32px;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+
+    @media (max-width: 640px) {
+        gap: 8px;
+    }
+`;
+
+export const MetricCardCopy = styled.div`
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+`;
+
+export const MetricLabel = styled(Typography.Text)`
+    && {
+        color: var(--ant-color-text-secondary);
+        font-size: var(--ant-font-size-sm);
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+`;
+
 export const OverviewChartCard = styled(Card) <{ $delay?: number; $theme?: keyof typeof OVERVIEW_THEMES }>`
-    border: 1px solid var(--ant-color-border);
-    border-radius: 8px;
-    background: var(--ant-color-bg-container);
-    box-shadow: var(--shadow-sm);
+    ${surfaceCardStyles}
+    ${surfaceCardHoverStyles}
     animation: ${fadeInUp} 0.25s ease-out;
     animation-delay: ${props => (props.$delay || 0) * 0.03}s;
     animation-fill-mode: both;
@@ -229,13 +244,6 @@ export const OverviewChartCard = styled(Card) <{ $delay?: number; $theme?: keyof
     flex-direction: column;
     position: relative;
     overflow: hidden;
-    transition: border-color var(--transition-normal) ease,
-        background-color var(--transition-normal) ease;
-
-    &:hover {
-        border-color: var(--ant-color-primary-border);
-    }
-    
     .ant-card-head {
         border-bottom: 1px solid var(--ant-color-border-secondary);
         flex-shrink: 0;
@@ -270,7 +278,6 @@ export const BigNumber = styled.div<{ $color?: string }>`
     font-size: 1.5rem;
     font-weight: 600;
     line-height: 1.2;
-    margin-bottom: 2px;
     color: ${props => props.$color || 'var(--ant-color-text)'};
     letter-spacing: 0;
     font-variant-numeric: tabular-nums;

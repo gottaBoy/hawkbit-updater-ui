@@ -1,5 +1,5 @@
 import React from 'react';
-import { Typography, Button, Flex, Tag, Space, List, Popover, Skeleton, Empty } from 'antd';
+import { Typography, Button, Flex, Tag, Space, Popover, Skeleton, Empty } from 'antd';
 import {
     CheckCircleOutlined,
     ArrowRightOutlined,
@@ -114,12 +114,11 @@ const FinishedActionItem: React.FC<FinishedActionItemProps> = ({ item }) => {
                 {t('actions:history.title', 'Action History')}
             </Text>
             <div style={{ maxHeight: 200, overflowY: 'auto' }}>
-                <List
-                    size="small"
-                    dataSource={statusHistory}
-                    locale={{ emptyText: t('activeUpdates.noHistory') }}
-                    renderItem={(s: MgmtActionStatus) => (
-                        <List.Item style={{ padding: '6px 0', borderBottom: '1px dashed var(--ant-color-border-secondary)' }}>
+                {statusHistory.length > 0 ? statusHistory.map((s: MgmtActionStatus, index) => (
+                    <div
+                        key={`${s.type || 'status'}-${s.reportedAt || s.timestamp || index}`}
+                        style={{ padding: '6px 0', borderBottom: '1px dashed var(--ant-color-border-secondary)' }}
+                    >
                             <Flex vertical gap={2} style={{ width: '100%' }}>
                                 <Flex justify="space-between" align="center">
                                     <Tag color="blue" style={{ fontSize: 'var(--ant-font-size-sm)', margin: 0 }}>
@@ -137,9 +136,13 @@ const FinishedActionItem: React.FC<FinishedActionItemProps> = ({ item }) => {
                                     </Text>
                                 )}
                             </Flex>
-                        </List.Item>
-                    )}
-                />
+                    </div>
+                )) : (
+                    <Empty
+                        image={Empty.PRESENTED_IMAGE_SIMPLE}
+                        description={t('activeUpdates.noHistory')}
+                    />
+                )}
             </div>
         </div>
     );

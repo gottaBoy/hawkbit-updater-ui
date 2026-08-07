@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { Card, Typography, Space, Button, Tooltip, Tag, Progress,  Divider, Flex } from 'antd';
+import { Card, Typography, Space, Button, Tooltip, Tag, Progress, Divider } from 'antd';
 import { useMessage } from '@/hooks/useMessage';
 import {
     CopyOutlined,
     DownloadOutlined,
-    CheckCircleOutlined,
+    InfoCircleOutlined,
     SafetyCertificateOutlined,
     FileOutlined,
 } from '@ant-design/icons';
@@ -12,60 +12,140 @@ import { useTranslation } from 'react-i18next';
 import type { MgmtArtifact } from '@/api/generated/model';
 import styled from 'styled-components';
 import { axiosInstance } from '@/api/axios-instance';
+import { insetMetricStyles, surfaceCardStyles } from '@/components/shared/CardPrimitives';
 
 const { Text, Title } = Typography;
 
 const VerificationCard = styled(Card)`
-    background: var(--ant-color-success-bg);
-    border: 1px solid var(--ant-color-success-border);
-    border-radius: var(--ant-border-radius-lg);
-    
+    ${surfaceCardStyles}
+    overflow: hidden;
+
     .ant-card-head {
-border-bottom: 1px solid var(--ant-color-success-border);
+        min-height: 52px;
+        border-bottom: 1px solid var(--ant-color-border-secondary);
         background: transparent;
     }
-    
+
+    .ant-card-head-title {
+        font-weight: 600;
+    }
+
     .ant-card-body {
         padding: 20px;
     }
+
+    @media (max-width: 575px) {
+        .ant-card-head,
+        .ant-card-body {
+            padding-inline: 16px;
+        }
+    }
+`;
+
+const FileInfoSection = styled.div`
+    ${insetMetricStyles}
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    margin-bottom: 18px;
+
+    @media (max-width: 575px) {
+        grid-template-columns: auto minmax(0, 1fr);
+
+        .artifact-download-button {
+            grid-column: 1 / -1;
+            width: 100%;
+        }
+    }
+`;
+
+const FileIconBadge = styled.div`
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    flex: 0 0 auto;
+    color: var(--ant-color-primary);
+    background: var(--ant-color-primary-bg);
+    border: 1px solid var(--ant-color-primary-border);
+    border-radius: var(--ant-border-radius-lg);
+    font-size: 20px;
+`;
+
+const FileDetails = styled.div`
+    min-width: 0;
+
+    .ant-typography {
+        overflow-wrap: anywhere;
+    }
+`;
+
+const HashList = styled.div`
+    display: grid;
+    gap: 8px;
 `;
 
 const HashRow = styled.div`
-    display: flex;
+    ${insetMetricStyles}
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) 32px;
     align-items: center;
-    justify-content: space-between;
-    padding: 12px 16px;
+    gap: 12px;
+    min-width: 0;
+    padding: 11px 12px;
+
+    @media (max-width: 575px) {
+        grid-template-columns: 62px minmax(0, 1fr) 32px;
+        gap: 8px;
+        padding-inline: 10px;
+    }
+`;
+
+const HashType = styled(Tag)`
+    width: 100%;
+    margin: 0;
+    padding-inline: 6px;
+    color: var(--ant-color-text-secondary);
     background: var(--ant-color-bg-container);
-    border: 1px solid var(--ant-color-border-secondary);
-    border-radius: var(--ant-border-radius);
-    margin-bottom: 8px;
-    transition: all 0.2s ease;
-    
-    &:hover {
-        background: var(--ant-color-fill-tertiary);
-        border-color: var(--ant-color-border);
-    }
-    
-    &:last-child {
-        margin-bottom: 0;
-    }
+    border-color: var(--ant-color-border);
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
 `;
 
 const HashValue = styled.code`
     font-family: var(--font-mono);
     font-size: 12px;
-    color: var(--ant-color-text);
+    line-height: 1.55;
+    color: var(--ant-color-text-secondary);
     word-break: break-all;
-    flex: 1;
-    margin: 0 12px;
+    min-width: 0;
 `;
 
-const FileInfoSection = styled.div`
-    padding: 16px;
-    background: var(--ant-color-bg-container);
-    border: 1px solid var(--ant-color-border-secondary);
-    border-radius: var(--ant-border-radius);
-    margin-bottom: 16px;
+const VerificationTip = styled.div`
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 16px;
+    padding: 12px 14px;
+    color: var(--ant-color-info);
+    background: var(--ant-color-info-bg);
+    border: 1px solid var(--ant-color-info-border);
+    border-radius: var(--ant-border-radius-lg);
+
+    .ant-typography {
+        margin: 0;
+        font-size: var(--ant-font-size-sm);
+        line-height: 1.55;
+    }
+
+    > .anticon {
+        margin-top: 3px;
+        flex: 0 0 auto;
+    }
 `;
 
 interface ArtifactVerificationCardProps {
@@ -145,52 +225,49 @@ const ArtifactVerificationCard: React.FC<ArtifactVerificationCardProps> = ({
     };
 
     const hashes = [
-        { type: 'SHA256', value: artifact.hashes?.sha256, color: 'var(--ant-color-success)' },
-        { type: 'SHA1', value: artifact.hashes?.sha1, color: 'var(--ant-color-primary)' },
-        { type: 'MD5', value: artifact.hashes?.md5, color: 'var(--ant-color-purple)' },
+        { type: 'SHA256', value: artifact.hashes?.sha256 },
+        { type: 'SHA1', value: artifact.hashes?.sha1 },
+        { type: 'MD5', value: artifact.hashes?.md5 },
     ].filter(h => h.value);
 
     return (
         <VerificationCard
             title={
                 <Space>
-                    <SafetyCertificateOutlined style={{ color: 'var(--ant-color-success)' }} />
+                    <SafetyCertificateOutlined style={{ color: 'var(--ant-color-primary)' }} />
                     <span>{t('detail.verification.title')}</span>
                 </Space>
             }
         >
             {/* File Information */}
             <FileInfoSection>
-                <Flex align="center" gap={16}>
-                    <FileOutlined style={{ fontSize: 32, color: 'var(--ant-color-success)' }} />
-                    <div style={{ flex: 1 }}>
-                        <Title level={5} style={{ margin: 0 }}>
-                            {artifact.providedFilename || `artifact-${artifact.id}`}
-                        </Title>
-                        <Text type="secondary">
-                            {artifact.size ? formatFileSize(artifact.size) : '-'}
-                        </Text>
-                    </div>
-                    <Button
-                        type="primary"
-                        icon={<DownloadOutlined />}
-                        onClick={handleDownload}
-                        loading={isDownloading}
-                        style={{ background: 'var(--ant-color-success)', borderColor: 'var(--ant-color-success)' }}
-                    >
-                        {t('detail.verification.download')}
-                    </Button>
-                </Flex>
+                <FileIconBadge>
+                    <FileOutlined />
+                </FileIconBadge>
+                <FileDetails>
+                    <Title level={5} style={{ margin: 0 }}>
+                        {artifact.providedFilename || `artifact-${artifact.id}`}
+                    </Title>
+                    <Text type="secondary">
+                        {artifact.size ? formatFileSize(artifact.size) : '-'}
+                    </Text>
+                </FileDetails>
+                <Button
+                    className="artifact-download-button"
+                    type="primary"
+                    icon={<DownloadOutlined />}
+                    onClick={handleDownload}
+                    loading={isDownloading}
+                >
+                    {t('detail.verification.download')}
+                </Button>
 
                 {isDownloading && (
-                    <div style={{ marginTop: 16 }}>
+                    <div style={{ gridColumn: '1 / -1' }}>
                         <Progress
                             percent={downloadProgress}
                             status="active"
-                            strokeColor={{
-                                '0%': 'var(--ant-color-success)',
-                                '100%': 'var(--ant-color-success-active)',
-                            }}
+                            strokeColor="var(--ant-color-primary)"
                         />
                     </div>
                 )}
@@ -199,33 +276,28 @@ const ArtifactVerificationCard: React.FC<ArtifactVerificationCardProps> = ({
             <Divider style={{ margin: '16px 0' }}>{t('detail.verification.hashesTitle')}</Divider>
 
             {/* Hash Values */}
-            <Space orientation="vertical" style={{ width: '100%' }} size={0}>
-                {hashes.map(({ type, value, color }) => (
+            <HashList>
+                {hashes.map(({ type, value }) => (
                     <HashRow key={type}>
-                        <Tag color={color} style={{ minWidth: 70, textAlign: 'center' }}>
-                            {type}
-                        </Tag>
+                        <HashType>{type}</HashType>
                         <HashValue>{value}</HashValue>
                         <Tooltip title={t('detail.verification.copyHash', { hashType: type })}>
                             <Button
                                 type="text"
                                 icon={<CopyOutlined />}
+                                aria-label={t('detail.verification.copyHash', { hashType: type })}
                                 onClick={() => copyToClipboard(value!, type)}
                             />
                         </Tooltip>
                     </HashRow>
                 ))}
-            </Space>
+            </HashList>
 
             {/* Verification Tip */}
-            <div style={{ marginTop: 16, padding: 12, background: 'var(--ant-color-success-bg)', borderRadius: 'var(--ant-border-radius)' }}>
-                <Space>
-                    <CheckCircleOutlined style={{ color: 'var(--ant-color-success)' }} />
-                    <Text type="secondary" style={{ fontSize: 'var(--ant-font-size-sm)' }}>
-                        {t('detail.verification.tip')}
-                    </Text>
-                </Space>
-            </div>
+            <VerificationTip>
+                <InfoCircleOutlined />
+                <Text type="secondary">{t('detail.verification.tip')}</Text>
+            </VerificationTip>
         </VerificationCard>
     );
 };

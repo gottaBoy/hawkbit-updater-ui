@@ -17,7 +17,7 @@ import { useTranslation } from 'react-i18next';
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip as RechartsTooltip } from 'recharts';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 
 import { useGetActions } from '@/api/generated/actions/actions';
 import { useGetTargets } from '@/api/generated/targets/targets';
@@ -25,6 +25,12 @@ import { useGetTargetTypes } from '@/api/generated/target-types/target-types';
 import type { FilterValue } from '@/components/patterns';
 import DeviceCardGrid from '@/components/patterns/DeviceCardGrid';
 import { PageHeader, PageLayout } from '@/components/patterns';
+import {
+    interactiveCardStyles,
+    metricCardStyles,
+    surfaceCardHoverStyles,
+    surfaceCardStyles,
+} from '@/components/shared/CardPrimitives';
 import { isTargetOnline } from '@/entities';
 import { useListFilterStore } from '@/stores/useListFilterStore';
 
@@ -81,26 +87,10 @@ const MetricGrid = styled.div`
 `;
 
 const MetricCard = styled(Card)<{ $tone: Tone; $interactive?: boolean; $emphasized?: boolean }>`
-    border-radius: var(--ant-border-radius-lg, 8px);
+    ${metricCardStyles}
+    --card-accent-color: ${props => TONE_COLORS[props.$tone]};
     border-color: ${props => props.$emphasized ? 'var(--ant-color-error-border)' : 'var(--ant-color-border-secondary)'};
-    background: var(--ant-color-bg-container);
-    box-shadow: none;
-    transition: border-color var(--transition-normal) ease,
-        background-color var(--transition-normal) ease;
-
-    ${props => props.$interactive && css`
-        cursor: pointer;
-
-        &:hover {
-            border-color: var(--ant-color-primary-border-hover);
-            background: var(--ant-color-fill-quaternary);
-        }
-
-        &:focus-visible {
-            outline: 2px solid var(--ant-color-primary);
-            outline-offset: 2px;
-        }
-    `}
+    ${props => props.$interactive && interactiveCardStyles}
 
     .ant-card-body {
         padding: 12px 14px;
@@ -245,10 +235,9 @@ const ChartGrid = styled.div`
 `;
 
 const ChartCard = styled(Card)`
+    ${surfaceCardStyles}
+    ${surfaceCardHoverStyles}
     min-width: 0;
-    border-radius: var(--ant-border-radius, 8px);
-    border-color: var(--ant-color-border-secondary);
-    box-shadow: none;
 
     .ant-card-head {
         min-height: 44px;

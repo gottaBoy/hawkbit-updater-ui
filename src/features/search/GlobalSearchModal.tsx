@@ -25,7 +25,7 @@ import { useGetTargetTypes } from '@/api/generated/target-types/target-types';
 import { useGetDistributionSetTypes } from '@/api/generated/distribution-set-types/distribution-set-types';
 import { useGetTypes as useGetSoftwareModuleTypes } from '@/api/generated/software-module-types/software-module-types';
 import { useNavigate } from 'react-router-dom';
-import type { SearchableItem, GlobalSearchModalProps } from './components/SearchTypes';
+import type { CategoryColor, SearchableItem, GlobalSearchModalProps } from './components/SearchTypes';
 import { InfiniteSearchResults } from './components/InfiniteSearchResults';
 import {
     StyledModal,
@@ -145,7 +145,7 @@ const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onClose, in
         item: SearchableItem,
         pathPrefix: string,
         icon: React.ReactNode,
-        categoryColor: { bg: string; icon: string },
+        categoryColor: CategoryColor,
         showColor?: boolean
     ) => (
         <ResultCard
@@ -153,7 +153,12 @@ const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onClose, in
             $isClickable
             onClick={() => handleNavigate(`${pathPrefix}/${item.id}`)}
         >
-            <IconWrapper $bgColor={categoryColor.bg} $iconColor="white">{icon}</IconWrapper>
+            <IconWrapper
+                $bgColor={categoryColor.bg}
+                $iconColor={categoryColor.resultIcon || 'white'}
+            >
+                {icon}
+            </IconWrapper>
             <ResultInfo>
                 <ResultTitle>{item.name}</ResultTitle>
                 <ResultSubtitle>{item.description || t('noDescription')}</ResultSubtitle>
@@ -171,7 +176,7 @@ const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onClose, in
         data: SearchableItem[],
         pathPrefix: string,
         icon: React.ReactNode,
-        categoryColor: { bg: string; icon: string },
+        categoryColor: CategoryColor,
         tabKey?: string,
         showColor?: boolean
     ) => {

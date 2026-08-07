@@ -12,7 +12,8 @@ import {
     CheckCircleFilled,
     WarningFilled,
 } from '@ant-design/icons';
-import { DASHBOARD_COLORS, TYPOGRAPHY, SPACING, SHADOWS, TRANSITIONS, MEDIA_QUERIES } from '@/theme/dashboard-design-system';
+import { metricCardStyles } from '@/components/shared/CardPrimitives';
+import { DASHBOARD_COLORS, TYPOGRAPHY, SPACING, MEDIA_QUERIES } from '@/theme/dashboard-design-system';
 
 const { Text } = Typography;
 
@@ -25,32 +26,23 @@ const shimmerAnimation = keyframes`
     }
 `;
 
-const EnterpriseCard = styled.div`
-    position: relative;
-    background: var(--ant-color-bg-container);
-    border-radius: 8px;
+const EnterpriseCard = styled.div<{ $status?: 'healthy' | 'warning' | 'critical' }>`
+    ${metricCardStyles}
+    --card-accent-color: ${props => {
+        if (props.$status === 'critical') return DASHBOARD_COLORS.status.critical;
+        if (props.$status === 'warning') return DASHBOARD_COLORS.status.warning;
+        return DASHBOARD_COLORS.status.success;
+    }};
     padding: ${SPACING[4]};
     height: 100%;
     display: flex;
     flex-direction: column;
     gap: ${SPACING[3]};
-    border: 1px solid var(--ant-color-border);
-    box-shadow: ${SHADOWS.base};
-    transition: ${TRANSITIONS.default};
     overflow: hidden;
 
-    &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 4px;
-        background: ${DASHBOARD_COLORS.gradients.info};
-    }
-
     &:hover {
-        border-color: var(--ant-color-primary-border);
+        border-color: var(--ant-color-border);
+        box-shadow: var(--shadow-md);
     }
 
     ${MEDIA_QUERIES.maxMd} {
@@ -352,14 +344,14 @@ export const EnterpriseKPIHealthSummary: React.FC<EnterpriseKPIHealthSummaryProp
 
     if (isLoading) {
         return (
-            <EnterpriseCard>
+            <EnterpriseCard $status="healthy">
                 <Skeleton active paragraph={{ rows: 4 }} />
             </EnterpriseCard>
         );
     }
 
     return (
-        <EnterpriseCard>
+        <EnterpriseCard $status={overallStatus}>
             <CardHeader>
                 <HeaderTitle>
                     <IconBadge>

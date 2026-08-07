@@ -284,7 +284,11 @@ export const CATEGORY_COLORS = {
     targets: { bg: 'linear-gradient(135deg, var(--ant-color-primary) 0%, var(--ant-color-primary-active) 100%)', icon: 'var(--ant-color-primary)' },
     rollouts: { bg: 'linear-gradient(135deg, var(--ant-color-warning) 0%, var(--ant-color-warning-active) 100%)', icon: 'var(--ant-color-warning)' },
     distSets: { bg: 'linear-gradient(135deg, var(--ant-color-success) 0%, var(--ant-color-success-active) 100%)', icon: 'var(--ant-color-success)' },
-    modules: { bg: 'linear-gradient(135deg, var(--ant-color-purple) 0%, var(--ant-color-purple-active) 100%)', icon: 'var(--ant-color-purple)' },
+    modules: {
+        bg: 'var(--search-module-icon-bg)',
+        icon: 'var(--search-module-accent)',
+        resultIcon: 'var(--search-module-icon)'
+    },
     targetTags: { bg: 'linear-gradient(135deg, var(--ant-color-pink) 0%, var(--ant-color-pink-active) 100%)', icon: 'var(--ant-color-pink)' },
     dsTags: { bg: 'linear-gradient(135deg, var(--ant-color-cyan) 0%, var(--ant-color-cyan-active) 100%)', icon: 'var(--ant-color-cyan)' },
     targetTypes: { bg: 'linear-gradient(135deg, var(--ant-color-geekblue) 0%, var(--ant-color-geekblue-active) 100%)', icon: 'var(--ant-color-geekblue)' },

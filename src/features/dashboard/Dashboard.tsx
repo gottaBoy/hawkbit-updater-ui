@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Tabs, theme } from 'antd';
+import { Grid, Tabs, theme } from 'antd';
 import { isActive } from '@/entities';
 import { useWebSocketNotifications } from '@/hooks/useWebSocketNotifications';
 
@@ -32,6 +32,7 @@ import { UISettingsModal } from '@/components/modals/UISettingsModal';
 import { useAuthStore } from '@/stores/useAuthStore';
 
 const { useToken } = theme;
+const { useBreakpoint } = Grid;
 
 const Dashboard: React.FC = () => {
     const { t } = useTranslation('dashboard');
@@ -39,6 +40,7 @@ const Dashboard: React.FC = () => {
     const role = useAuthStore((state) => state.role);
     const navigate = useNavigate();
     const { token } = useToken();
+    const screens = useBreakpoint();
     const containerRef = useRef<HTMLDivElement>(null);
     const [activeTab, setActiveTab] = useState('overview');
     const [isFailureModalVisible, setIsFailureModalVisible] = useState(false);
@@ -356,7 +358,7 @@ const Dashboard: React.FC = () => {
                     padding: '0 4px',
                     background: 'transparent',
                 }}
-                tabBarGutter={20}
+                tabBarGutter={screens.md ? 20 : 8}
             />
 
             {/* Modals */}

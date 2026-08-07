@@ -55,6 +55,15 @@
     --color-error-rgb: 220, 38, 38;
     --color-info-rgb: 8, 145, 178;
 
+    /* Search Match Highlight */
+    --search-highlight-bg: rgba(var(--color-primary-rgb), 0.12);
+    --search-highlight-border: rgba(var(--color-primary-rgb), 0.35);
+
+    /* Global Search - Software Module Icon */
+    --search-module-accent: #7c3aed;
+    --search-module-icon: #6d28d9;
+    --search-module-icon-bg: rgba(124, 58, 237, 0.11);
+
     /* Semantic Colors - Gradients */
     --gradient-primary: #2563eb;
     --gradient-success: #059669;
@@ -173,6 +182,15 @@ body {
     --color-warning-rgb: 251, 146, 60;
     --color-error-rgb: 248, 113, 113;
     --color-info-rgb: 34, 211, 238;
+
+    /* Search Match Highlight - stronger contrast on dark surfaces */
+    --search-highlight-bg: rgba(var(--color-primary-rgb), 0.2);
+    --search-highlight-border: rgba(var(--color-primary-rgb), 0.5);
+
+    /* Global Search - Software Module Icon */
+    --search-module-accent: #7c3aed;
+    --search-module-icon: #c4b5fd;
+    --search-module-icon-bg: rgba(167, 139, 250, 0.16);
 
     /* Semantic Gradients - Dark Specific */
     --gradient-primary: #3b82f6;

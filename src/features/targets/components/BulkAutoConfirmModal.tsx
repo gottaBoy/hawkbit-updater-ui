@@ -135,7 +135,7 @@ open,
                 <>
                     <Alert
                         type={mode === 'activate' ? 'info' : 'warning'}
-                        message={
+                        title={
                             mode === 'activate'
                                 ? t('bulkAutoConfirm.activateDesc', {
                                     count: targetIds.length,
@@ -174,7 +174,7 @@ open,
                     {isComplete && results.failed.length > 0 && (
                         <Alert
                             type="warning"
-                            message={t('bulkAutoConfirm.partialCompleteTitle', {
+                            title={t('bulkAutoConfirm.partialCompleteTitle', {
                                 defaultValue: 'Completed with errors'
                             })}
                             description={
