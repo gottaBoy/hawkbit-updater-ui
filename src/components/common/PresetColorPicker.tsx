@@ -4,39 +4,59 @@ import { AggregationColor } from 'antd/es/color-picker/color';
 
 export type PresetColorPickerProps = Omit<ColorPickerProps, 'presets'>;
 
-const RECOMMENDED_COLORS = [
-    '#1677ff', // Blue (Primary)
-    'var(--ant-color-success)', // Green (Success)
-    'var(--ant-color-warning)', // Gold (Warning)
-    '#f5222d', // Red (Error)
-    '#722ed1', // Purple
-    '#eb2f96', // Magenta
-    '#13c2c2', // Cyan
-    '#fa8c16', // Orange
-];
+const CSS_VARIABLE_PATTERN = /^var\(\s*(--[\w-]+)(?:\s*,\s*([^)]+))?\s*\)$/;
 
 export const PresetColorPicker: React.FC<PresetColorPickerProps> = ({ value, onChange, ...props }) => {
     const { token } = theme.useToken();
 
+    const recommendedColors = useMemo(() => [
+        token.colorPrimary,
+        token.colorSuccess,
+        token.colorWarning,
+        token.colorError,
+        '#722ed1',
+        '#eb2f96',
+        '#13c2c2',
+        '#fa8c16',
+    ], [token.colorError, token.colorPrimary, token.colorSuccess, token.colorWarning]);
+
     const currentValue = useMemo(() => {
         if (value == null) return undefined;
-        if (typeof value === 'string') return value;
+        if (typeof value === 'string') {
+            const match = value.match(CSS_VARIABLE_PATTERN);
+            if (!match) return value;
+
+            const semanticColors: Record<string, string> = {
+                '--ant-color-primary': token.colorPrimary,
+                '--ant-color-success': token.colorSuccess,
+                '--ant-color-warning': token.colorWarning,
+                '--ant-color-error': token.colorError,
+                '--ant-color-info': token.colorInfo,
+            };
+
+            return semanticColors[match[1]] || match[2]?.trim() || value;
+        }
         if (value instanceof AggregationColor) return value.toHexString();
         return undefined;
-    }, [value]);
+    }, [
+        token.colorError,
+        token.colorInfo,
+        token.colorPrimary,
+        token.colorSuccess,
+        token.colorWarning,
+        value,
+    ]);
 
     const handlePresetClick = (colorHex: string) => {
-        if (!onChange || colorHex.startsWith('var(')) return;
+        if (!onChange) return;
         const agg = new AggregationColor(colorHex);
         onChange(agg, agg.toCssString());
     };
 
     return (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-            {RECOMMENDED_COLORS.map((color) => {
-                const isSelected = color.startsWith('var(')
-                    ? false
-                    : currentValue?.toLowerCase() === color.toLowerCase();
+            {recommendedColors.map((color) => {
+                const isSelected = currentValue?.toLowerCase() === color.toLowerCase();
                 return (
                     <Tooltip title={color} key={color}>
                         <div
@@ -46,7 +66,7 @@ export const PresetColorPicker: React.FC<PresetColorPickerProps> = ({ value, onC
                                 height: 24,
                                 borderRadius: 4,
                                 backgroundColor: color,
-                                cursor: color.startsWith('var(') ? 'default' : 'pointer',
+                                cursor: onChange ? 'pointer' : 'default',
                                 border: isSelected
                                     ? `2px solid ${token.colorPrimary}`
                                     : `1px solid ${token.colorSplit}`,
@@ -62,7 +82,7 @@ export const PresetColorPicker: React.FC<PresetColorPickerProps> = ({ value, onC
             })}
             <div style={{ paddingLeft: 8, borderLeft: `1px solid ${token.colorSplit}` }}>
                 <ColorPicker
-                    value={value}
+                    value={currentValue}
                     onChange={onChange}
                     format="hex"
                     {...props}
