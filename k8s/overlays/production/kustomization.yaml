@@ -9,7 +9,7 @@ resources:
 images:
   - name: zota-web
     newName: harbor.intra.zeron.ai/smartdrive/zota-web
-    newTag: 0.0.1
+    newTag: 0.0.2
 
 patches:
   - target:
