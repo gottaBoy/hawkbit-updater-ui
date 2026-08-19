@@ -4,7 +4,6 @@ metadata:
   name: zota-web
   namespace: zota
   annotations:
-    cert-manager.io/cluster-issuer: vault-fleet-issuer
     ingress.vke.volcengine.com/apig-instance-name: apig-dwrfhpnpp2q6
     ingress.vke.volcengine.com/loadbalancer-healthcheck-enabled: "true"
     ingress.vke.volcengine.com/loadbalancer-healthcheck-httpcode: http_2xx,http_3xx
@@ -29,7 +28,8 @@ spec:
   tls:
     - hosts:
         - zota-web.intra.zeron.ai
-      secretName: zota-web-tls
+     secretName: zota-web-tls
+      secretName: intra-zeron-ai-tls
   rules:
     - host: zota-web.intra.zeron.ai
       http:
