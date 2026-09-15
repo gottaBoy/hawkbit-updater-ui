@@ -94,7 +94,12 @@ const { id: targetId, tab: tabParam } = useParams<{ id: string; tab?: string }>(
     } = useGetTarget(targetId!, {
         query: {
             enabled: !!targetId,
-            refetchInterval: 10000, // 10s polling for general target info
+            // The actions tab does not need the general target record to
+            // refresh. Keeping this poll active made the whole page appear
+            // to reload even after the action history became stable.
+            refetchInterval: activeTab === 'actions' ? false : 10000,
+            refetchOnWindowFocus: false,
+            refetchOnReconnect: false,
         }
     });
 
@@ -108,7 +113,33 @@ const { id: targetId, tab: tabParam } = useParams<{ id: string; tab?: string }>(
         {
             query: {
                 enabled: !!targetId && activeTab === 'actions',
-                refetchInterval: 3000, // 3s polling for actions history
+                // Keep the actions tab live only while HawkBit still has work
+                // in progress. Finished/error/canceled actions are stable and
+                // should not make the page look like it is constantly
+                // refreshing.
+                refetchInterval: (query) => {
+                    const actions = query.state.data?.content || [];
+                    const hasActiveAction = actions.some((action) =>
+                        [
+                            'scheduled',
+                            'pending',
+                            'retrieving',
+                            'running',
+                            'waiting',
+                            'wait_for_confirmation',
+                            'waiting_for_confirmation',
+                            'downloading',
+                            'retrieved',
+                            'canceling',
+                            'cancelling',
+                        ].includes(
+                            (action.status || '').toLowerCase(),
+                        ),
+                    );
+                    return hasActiveAction ? 3000 : false;
+                },
+                refetchOnWindowFocus: false,
+                refetchOnReconnect: false,
             }
         }
     );

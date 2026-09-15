@@ -172,6 +172,8 @@ font-size: 12px;
 export interface EnhancedTableProps<T> extends Omit<TableProps<T>, 'rowSelection'> {
     /** Selection toolbar actions */
     selectionActions?: ToolbarAction[];
+    /** Whether to calculate scroll.y from the container size */
+    autoScrollHeight?: boolean;
     /** Selected row keys */
     selectedRowKeys?: React.Key[];
     /** Callback when selection changes */
@@ -196,6 +198,7 @@ export interface EnhancedTableProps<T> extends Omit<TableProps<T>, 'rowSelection
 
 export function EnhancedTable<T extends object>({
     selectionActions: _selectionActions = [],
+    autoScrollHeight = true,
     selectedRowKeys = [],
     onSelectionChange,
     rowKeyField = 'id',
@@ -253,6 +256,11 @@ export function EnhancedTable<T extends object>({
     }, [onFetchNextPage, hasNextPage, isFetchingNextPage, tableProps.dataSource?.length, t]);
 
     useEffect(() => {
+        if (!autoScrollHeight || tableProps.scroll?.y !== undefined) {
+            setScrollY(undefined);
+            return;
+        }
+
         const calculateScrollHeight = () => {
             if (containerRef.current) {
                 const containerHeight = containerRef.current.offsetHeight;
@@ -282,7 +290,15 @@ export function EnhancedTable<T extends object>({
         return () => {
             observer.disconnect();
         };
-    }, [selectedRowKeys.length, tableProps.pagination, tableProps.dataSource?.length, hasNextPage, isFetchingNextPage]);
+    }, [
+        autoScrollHeight,
+        selectedRowKeys.length,
+        tableProps.pagination,
+        tableProps.dataSource?.length,
+        tableProps.scroll?.y,
+        hasNextPage,
+        isFetchingNextPage,
+    ]);
 
     useEffect(() => {
         // Handle selection clear if needed, but usually handled by parent now
